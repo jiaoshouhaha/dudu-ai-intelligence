@@ -1,7 +1,892 @@
 {
-  "generatedAt": "2026-12-10T23:28:09.461Z",
+  "generatedAt": "2026-12-11T12:20:37.897Z",
   "date": "2026-12-11",
   "items": [
+    {
+      "id": "662f458f4b052a7a",
+      "normalizedUrl": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson",
+      "originalUrl": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+      "titleOriginal": "Unpatched critical vulnerabilities in orjson",
+      "summaryOriginal": "Unpatched critical vulnerabilities in orjson Trail of Bits found critical vulnerabilities in the orjson Python/C JSON parsing library, and were unable to get the maintainer to release a patched version. If you use it to handle JSON from untrusted sources (a very common use case for that library) you should act now. Removing it entirely or switching to the new meteorjson fork are two good options. You should also check that none of the software or libraries you use depend on orjson . According to gitranks it's the 155th most popular package on PyPI, with 227 million monthly downloads. Dependents include vLLM, AutoGPT, Streamlit, DSPy and many more. Tags: json , python , security",
+      "originalLanguage": "en",
+      "author": "",
+      "category": "tips",
+      "sourceType": "practitioner",
+      "authority": 90,
+      "sourcePriority": 90,
+      "images": [],
+      "resourceLinks": [
+        "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+        "https://github.com/trailofbits/meteorjson",
+        "https://gitranks.com/package/pypi/orjson",
+        "https://simonwillison.net/tags/json",
+        "https://simonwillison.net/tags/python",
+        "https://simonwillison.net/tags/security"
+      ],
+      "publishedAt": "2026-12-11T08:30:19.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "industry",
+      "evidenceLevel": "verified",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+          "publishedAt": "2026-12-11T08:30:19.000Z",
+          "title": "Unpatched critical vulnerabilities in orjson",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+            "https://github.com/trailofbits/meteorjson",
+            "https://gitranks.com/package/pypi/orjson",
+            "https://simonwillison.net/tags/json",
+            "https://simonwillison.net/tags/python",
+            "https://simonwillison.net/tags/security"
+          ]
+        }
+      ],
+      "importance": 82,
+      "importanceReasonZh": "orjson 月下载量达 2.27 亿次，被 vLLM、AutoGPT、Streamlit、DSPy 等广泛依赖，且漏洞未获官方修复，影响面大且需用户自行处置。",
+      "importanceReasonEn": "orjson has 227 million monthly downloads and is widely depended on by vLLM, AutoGPT, Streamlit, DSPy and others; with no official patch, the impact is broad and requires user action.",
+      "scoringMode": "ai",
+      "titleZh": "orjson 存在未修复的严重漏洞",
+      "titleEn": "Unpatched critical vulnerabilities in orjson",
+      "summaryZh": "Trail of Bits 在 Python/C JSON 解析库 orjson 中发现严重漏洞，但未能促使维护者发布修复版本。如果你用它处理来自不可信来源的 JSON（这是该库非常常见的用途），应立即采取行动。彻底移除它或切换到新的 meteorjson 分支是两个好选择。你还应检查所用软件或库是否依赖 orjson。据 gitranks，它是 PyPI 上第 155 个最受欢迎的包，月下载量达 2.27 亿次。依赖它的项目包括 vLLM、AutoGPT、Streamlit、DSPy 等。",
+      "summaryEn": "Trail of Bits found critical vulnerabilities in the orjson Python/C JSON parsing library, and were unable to get the maintainer to release a patched version. If you use it to handle JSON from untrusted sources (a very common use case for that library) you should act now. Removing it entirely or switching to the new meteorjson fork are two good options. You should also check that none of the software or libraries you use depend on orjson. According to gitranks it's the 155th most popular package on PyPI, with 227 million monthly downloads. Dependents include vLLM, AutoGPT, Streamlit, DSPy and many more.",
+      "keywords": [
+        "orjson",
+        "Trail of Bits",
+        "漏洞",
+        "PyPI",
+        "meteorjson",
+        "依赖安全"
+      ],
+      "topics": [
+        "security",
+        "python",
+        "json",
+        "open-source"
+      ],
+      "models": [],
+      "detailZh": "安全研究机构 Trail of Bits 在 Python/C 编写的 JSON 解析库 orjson 中发现了严重漏洞。据来源信息，研究方未能促使维护者发布修复版本，因此这些漏洞目前处于未修复状态。\n\norjson 是一个被广泛使用的 JSON 解析库，常见用途正是处理来自不可信来源的 JSON 数据，这使得漏洞风险尤为突出。据 gitranks 统计，它是 PyPI 上第 155 个最受欢迎的包，月下载量约 2.27 亿次。\n\n依赖 orjson 的项目包括 vLLM、AutoGPT、Streamlit、DSPy 等众多知名软件和库。来源建议，使用 orjson 处理不可信 JSON 的用户应立即行动，可选方案包括彻底移除该库，或切换到新的 meteorjson 分支。\n\n来源还提醒用户检查自己使用的软件或库是否依赖 orjson，以评估间接暴露风险。目前来源未披露漏洞的具体技术细节、编号或利用条件。",
+      "keyPointsZh": [
+        "Trail of Bits 在 orjson 中发现严重漏洞，维护者未发布修复版本。",
+        "orjson 月下载量约 2.27 亿次，是 PyPI 上第 155 个最受欢迎的包。",
+        "vLLM、AutoGPT、Streamlit、DSPy 等项目依赖 orjson。",
+        "建议移除 orjson 或切换到 meteorjson 分支，并检查间接依赖。"
+      ],
+      "impactZh": "该事件影响大量使用 orjson 处理不可信 JSON 的 Python 项目，尤其是 AI 与数据应用生态中的 vLLM、AutoGPT、Streamlit、DSPy 等。由于没有官方补丁，风险将持续存在，需要下游用户自行迁移或隔离。",
+      "readerImpactZh": "",
+      "userImpactZh": "使用 orjson 处理外部 JSON 的开发者应立即评估暴露面：可移除该库、切换到 meteorjson 分支，或检查项目依赖树中是否存在 orjson 的间接依赖。",
+      "howItWorksZh": "",
+      "interpretationZh": "来源明确的事实是：Trail of Bits 发现了漏洞，且未能推动维护者发布修复版本。来源建议移除 orjson 或改用 meteorjson 分支。至于漏洞的具体类型、严重程度评分和触发条件，来源未提供，因此无法进一步判断。",
+      "limitationsZh": "来源未披露漏洞编号、具体技术细节、影响版本范围或概念验证代码，也未说明维护者不发布修复版本的原因。meteorjson 分支的成熟度和兼容性同样未经验证。",
+      "actionStepsZh": [
+        "检查项目及依赖树中是否直接或间接使用 orjson。",
+        "若用 orjson 处理不可信 JSON，考虑移除该库或切换到 meteorjson 分支。",
+        "关注 Trail of Bits 后续披露和 orjson 维护者动态，以获取漏洞细节与修复进展。"
+      ],
+      "detailCompleteness": "summary",
+      "visual": {
+        "type": "bar",
+        "titleZh": "数据对比",
+        "unit": "",
+        "noteZh": "",
+        "insightZh": "orjson 月下载量约 2.27 亿次，在 PyPI 上排名第 155 位，说明其用户基数庞大，未修复漏洞的影响面广。",
+        "data": [
+          {
+            "label": "orjson 月下载量（百万）",
+            "value": 227,
+            "display": ""
+          },
+          {
+            "label": "PyPI 受欢迎排名",
+            "value": 155,
+            "display": ""
+          }
+        ]
+      },
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+          "publishedAt": "2026-12-11T08:30:19.000Z",
+          "title": "Unpatched critical vulnerabilities in orjson",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+            "https://github.com/trailofbits/meteorjson",
+            "https://gitranks.com/package/pypi/orjson",
+            "https://simonwillison.net/tags/json",
+            "https://simonwillison.net/tags/python",
+            "https://simonwillison.net/tags/security"
+          ]
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-11T08:30:19.000Z",
+        "endedAt": "2026-12-11T12:20:37.897Z",
+        "current": 70,
+        "peak": 70,
+        "history": [
+          {
+            "at": "2026-12-11T08:30:19.000Z",
+            "label": "12/11 16:30",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-11T09:27:53.724Z",
+            "label": "12/11 17:27",
+            "value": 28,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T10:25:28.448Z",
+            "label": "12/11 18:25",
+            "value": 42,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T11:23:03.172Z",
+            "label": "12/11 19:23",
+            "value": 56,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T12:20:37.897Z",
+            "label": "12/11 20:20",
+            "value": 70,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "26e0fb1bc850cab1",
+      "normalizedUrl": "https://arxiv.org/abs/2612.15625",
+      "originalUrl": "https://arxiv.org/abs/2612.15625",
+      "titleOriginal": "ChEBI2Logic: Natural Language to Logic Translation for Chemical Classification",
+      "summaryOriginal": "arXiv:2612.15625v1 Announce Type: new Abstract: Chemical ontologies such as the Chemical Entities of Biological Interest (ChEBI) provide structured taxonomies for organizing chemical knowledge, but manually extending these taxonomies to new molecules remains a scalability challenge. We propose ChEBI2Logic, a pipeline for automatically translating natural language definitions of chemical classes in ChEBI into formal logic for rule-based and explainable chemical classification. ChEBI2Logic uses multi-shot LLM prompts with multiple feedback loops to generate and automatically validate logical definitions. As logical formalisms, ChEBI2Logic uses first-order logic (FOL) with TPTP syntax or ASP with gringo syntax. The result is a classification system that is by design modular (auxiliary predicates are automatically generated and shared across definitions) and platform-independent (the definitions come in a standardized syntax which can be parsed by various tools). Besides classification, the definitions can also be used to verify ontological relations directly and identify new relations. We evaluate ChEBI2Logic on 367 ChEBI classes using different LLMs. Among these models, Claude Opus 5",
+      "originalLanguage": "en",
+      "author": "Aditya Ganesh Khedekar, Simon Fl\\\"ugel, Till Mossakowski",
+      "category": "research",
+      "sourceType": "paper",
+      "authority": 92,
+      "sourcePriority": 60,
+      "images": [],
+      "resourceLinks": [],
+      "publishedAt": "2026-12-11T05:00:00.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "paper",
+      "evidenceLevel": "unverified",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "arxiv-ai",
+          "name": "arXiv Artificial Intelligence",
+          "type": "paper",
+          "url": "https://arxiv.org/abs/2612.15625",
+          "publishedAt": "2026-12-11T05:00:00.000Z",
+          "title": "ChEBI2Logic: Natural Language to Logic Translation for Chemical Classification",
+          "authority": 92,
+          "sourcePriority": 60,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": []
+        }
+      ],
+      "importance": 55,
+      "importanceReasonZh": "该论文提出将化学本体自然语言定义自动翻译为形式逻辑的流水线，涉及 LLM 与知识工程的结合，对本体扩展和可解释分类有潜在价值，但摘要信息有限且评估细节不完整。",
+      "importanceReasonEn": "The paper proposes a pipeline for automatically translating natural-language chemical ontology definitions into formal logic, combining LLMs with knowledge engineering; it has potential value for ontology extension and explainable classification, but the abstract is limited and evaluation details ar",
+      "scoringMode": "ai",
+      "titleZh": "ChEBI2Logic：将自然语言翻译为逻辑以进行化学分类",
+      "titleEn": "ChEBI2Logic: Natural Language to Logic Translation for Chemical Classification",
+      "summaryZh": "arXiv:2612.15625v1 公告类型：新论文。摘要：ChEBI 等化学本体为组织化学知识提供了结构化分类体系，但手动将其扩展到新分子仍面临可扩展性挑战。我们提出 ChEBI2Logic，一个将 ChEBI 中化学类别的自然语言定义自动翻译为形式逻辑的流水线，用于基于规则且可解释的化学分类。ChEBI2Logic 使用多示例 LLM 提示与多个反馈循环来生成并自动验证逻辑定义。在逻辑形式化方面，ChEBI2Logic 使用一阶逻辑（FOL）配合 TPTP 语法，或使用 ASP 配合 gringo 语法。其结果是分类系统在设计上模块化（辅助谓词自动生成并在各定义间共享）且平台无关（定义采用标准化语法，可被多种工具解析）。除分类外，这些定义还可直接用于验证本体关系并识别新关系。我们在 367 个 ChEBI 类别上使用不同 LLM 评估了 ChEBI2Logic。在这些模型中，Claude Opus 5",
+      "summaryEn": "arXiv:2612.15625v1 Announce Type: new Abstract: Chemical ontologies such as the Chemical Entities of Biological Interest (ChEBI) provide structured taxonomies for organizing chemical knowledge, but manually extending these taxonomies to new molecules remains a scalability challenge. We propose ChEBI2Logic, a pipeline for automatically translating natural language definitions of chemical classes in ChEBI into formal logic for rule-based and explainable chemical classification. ChEBI2Logic uses multi-shot LLM prompts with multiple feedback loops to generate and automatically validate logical definitions. As logical formalisms, ChEBI2Logic uses first-order logic (FOL) with TPTP syntax or ASP with gringo syntax. The result is a classification system that is by design modular (auxiliary predica",
+      "keywords": [
+        "ChEBI",
+        "一阶逻辑",
+        "TPTP",
+        "ASP",
+        "gringo",
+        "本体分类",
+        "LLM 翻译"
+      ],
+      "topics": [
+        "化学本体",
+        "形式逻辑",
+        "LLM 提示工程",
+        "可解释分类",
+        "知识工程"
+      ],
+      "models": [
+        "Claude Opus 5"
+      ],
+      "detailZh": "该论文提出 ChEBI2Logic，一个将 ChEBI 化学类别自然语言定义自动翻译为形式逻辑的流水线，目标是解决手动扩展化学本体分类体系的可扩展性问题。\n\n方法上，ChEBI2Logic 使用多示例 LLM 提示并设置多个反馈循环，以生成并自动验证逻辑定义。逻辑形式化采用一阶逻辑（FOL）配合 TPTP 语法，或采用回答集编程（ASP）配合 gringo 语法。\n\n生成的分类系统具有模块化设计，辅助谓词会自动生成并在不同定义间共享；同时具有平台无关性，因为定义使用标准化语法，可被多种工具解析。除分类外，这些定义还可用于直接验证本体关系并识别新关系。\n\n评估方面，作者在 367 个 ChEBI 类别上使用不同 LLM 测试了 ChEBI2Logic。摘要提到 Claude Opus 5 是参与评估的模型之一，但摘要在此处截断，未给出完整结果。",
+      "keyPointsZh": [
+        "提出 ChEBI2Logic 流水线，将 ChEBI 化学类别的自然语言定义自动翻译为形式逻辑。",
+        "使用多示例 LLM 提示与多个反馈循环生成并自动验证逻辑定义。",
+        "支持一阶逻辑（TPTP 语法）和 ASP（gringo 语法）两种形式化方式。",
+        "在 367 个 ChEBI 类别上使用多个 LLM 进行评估，包括 Claude Opus 5。"
+      ],
+      "impactZh": "该方法若有效，可降低化学本体人工扩展的成本，并为基于规则、可解释的化学分类提供标准化逻辑定义，同时支持本体关系验证与新关系发现。",
+      "readerImpactZh": "",
+      "userImpactZh": "对知识工程和化学信息学开发者而言，该工作展示了用 LLM 将自然语言定义转换为可解析形式逻辑的可行路径，输出采用 TPTP 或 gringo 等标准语法，便于集成到现有推理工具链中。",
+      "howItWorksZh": "流程为：输入 ChEBI 中化学类别的自然语言定义；通过多示例 LLM 提示生成逻辑定义；利用多个反馈循环自动验证并修正；输出为一阶逻辑（TPTP 语法）或 ASP（gringo 语法）定义；辅助谓词自动生成并在定义间共享，形成模块化、平台无关的分类规则集。",
+      "interpretationZh": "据摘要，该研究属于方法学论文，核心贡献是 LLM 驱动的本体定义形式化流水线。摘要未披露具体准确率或对比结果，因此其实际效果尚不能从现有信息判断。",
+      "limitationsZh": "摘要在此处截断，未给出完整评估结果、准确率指标或与基线方法的对比；367 个类别的评估规模相对有限；LLM 生成逻辑定义的正确性与稳定性仍需完整论文数据验证。",
+      "actionStepsZh": [],
+      "detailCompleteness": "limited",
+      "visual": null,
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "arxiv-ai",
+          "name": "arXiv Artificial Intelligence",
+          "type": "paper",
+          "url": "https://arxiv.org/abs/2612.15625",
+          "publishedAt": "2026-12-11T05:00:00.000Z",
+          "title": "ChEBI2Logic: Natural Language to Logic Translation for Chemical Classification",
+          "authority": 92,
+          "sourcePriority": 60,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": []
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-11T05:00:00.000Z",
+        "endedAt": "2026-12-11T12:20:37.897Z",
+        "current": 55,
+        "peak": 55,
+        "history": [
+          {
+            "at": "2026-12-11T05:00:00.000Z",
+            "label": "12/11 13:00",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-11T05:55:04.737Z",
+            "label": "12/11 13:55",
+            "value": 19,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T06:50:09.474Z",
+            "label": "12/11 14:50",
+            "value": 24,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T07:45:14.211Z",
+            "label": "12/11 15:45",
+            "value": 30,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T08:40:18.948Z",
+            "label": "12/11 16:40",
+            "value": 35,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T09:35:23.685Z",
+            "label": "12/11 17:35",
+            "value": 40,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T10:30:28.422Z",
+            "label": "12/11 18:30",
+            "value": 45,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T11:25:33.159Z",
+            "label": "12/11 19:25",
+            "value": 50,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T12:20:37.897Z",
+            "label": "12/11 20:20",
+            "value": 55,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "0198cb09b7696d6c",
+      "normalizedUrl": "https://arxiv.org/abs/2612.15631",
+      "originalUrl": "https://arxiv.org/abs/2612.15631",
+      "titleOriginal": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+      "summaryOriginal": "arXiv:2612.15631v1 Announce Type: new Abstract: Language conveys meaning through characters, images and videos capture appearance and motion in pixels, and audio records sound as a waveform. Of these representations, only language has explicit semantics at the level of words and phrases. Multimodal models typically compress visual and acoustic signals into latent representations and then learn to align them with language. To bridge this semantic gap in different representations, we propose executable code as a shared representation. Its elements specify what to render and expose the parameters that control the result. Building on this insight, we introduce Qwen-SVG, which unifies vision, language, and audio generation in a single code generation problem. CodeLanguage represents multilingual text as typeset characters or calligraphic outlines. CodeImage describes objects with paths and gradients, and CodeVideo specifies how those objects move. To bring speech, sound effects, and music into the same code document, we introduce CodeAudio, a compact representation based on the modified discrete cosine transform. A JavaScript renderer synthesizes the waveform from quantized cosine coeff",
+      "originalLanguage": "en",
+      "author": "Zekai Zhang, Yanran Zhang, Shengming Yin, Kun Yan, Xiao Xu, Dayiheng Liu, Bo Zheng, Chenfei Wu",
+      "category": "research",
+      "sourceType": "paper",
+      "authority": 92,
+      "sourcePriority": 60,
+      "images": [],
+      "resourceLinks": [
+        "https://github.com/QwenLM/Qwen-SVG"
+      ],
+      "publishedAt": "2026-12-11T05:00:00.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "paper",
+      "evidenceLevel": "unverified",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "arxiv-ai",
+          "name": "arXiv Artificial Intelligence",
+          "type": "paper",
+          "url": "https://arxiv.org/abs/2612.15631",
+          "publishedAt": "2026-12-11T05:00:00.000Z",
+          "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+          "authority": 92,
+          "sourcePriority": 60,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://github.com/QwenLM/Qwen-SVG"
+          ]
+        }
+      ],
+      "importance": 55,
+      "importanceReasonZh": "该论文提出了一种统一的多模态生成思路，用可执行代码作为共享表示，但摘要信息有限，尚无基准结果或实际可用性证据。",
+      "importanceReasonEn": "The paper proposes a unified multimodal generation approach using executable code as a shared representation, but the abstract is limited and provides no benchmark results or evidence of practical usability.",
+      "scoringMode": "ai",
+      "titleZh": "Qwen-SVG：通过纯代码表示统一视觉-语言-音频生成",
+      "titleEn": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+      "summaryZh": "一篇 arXiv 论文提出以可执行代码作为视觉、语言与音频生成的共享表示，并介绍了 Qwen-SVG 模型，以及用于文本、图像、视频和音频的 CodeLanguage、CodeImage、CodeVideo 和 CodeAudio 等代码表示。",
+      "summaryEn": "An arXiv paper proposes executable code as a shared representation for vision, language and audio generation, introducing Qwen-SVG along with CodeLanguage, CodeImage, CodeVideo and CodeAudio representations for text, images, video and audio.",
+      "keywords": [
+        "Qwen-SVG",
+        "executable code",
+        "CodeAudio",
+        "MDCT",
+        "multimodal unification"
+      ],
+      "topics": [
+        "multimodal generation",
+        "code representation",
+        "vision-language-audio",
+        "SVG",
+        "audio synthesis"
+      ],
+      "models": [
+        "Qwen-SVG"
+      ],
+      "detailZh": "该论文摘要指出，语言通过字符传达意义，图像和视频以像素记录外观与运动，音频则以波形记录声音。在这些表示中，只有语言在词和短语层面具有明确的语义。多模态模型通常把视觉和声学信号压缩为潜在表示，再学习与语言对齐。\n\n为弥合不同表示之间的语义鸿沟，作者提出以可执行代码作为共享表示：代码元素既规定要渲染的内容，也暴露控制结果的参数。基于这一思路，作者提出 Qwen-SVG，把视觉、语言和音频生成统一为单一的代码生成问题。\n\n具体而言，CodeLanguage 将多语言文本表示为排版字符或书法轮廓；CodeImage 用路径和渐变描述对象；CodeVideo 规定这些对象如何运动。为把语音、音效和音乐纳入同一代码文档，作者引入基于改进离散余弦变换（MDCT）的紧凑表示 CodeAudio。一个 JavaScript 渲染器从量化后的余弦系数合成波形。\n\n摘要到此为止，未提供模型规模、训练数据、评测基准或生成质量对比等细节。",
+      "keyPointsZh": [
+        "提出以可执行代码作为视觉、语言和音频的统一共享表示",
+        "Qwen-SVG 将多模态生成建模为单一代码生成问题",
+        "CodeLanguage、CodeImage、CodeVideo 分别表示文本、图像和视频",
+        "CodeAudio 基于改进离散余弦变换（MDCT）表示音频",
+        "JavaScript 渲染器从量化余弦系数合成波形"
+      ],
+      "impactZh": "该工作探索了一条不同于潜在表示对齐的多模态统一路线，若成立，可能简化跨模态生成系统的表示层设计。",
+      "readerImpactZh": "",
+      "userImpactZh": "",
+      "howItWorksZh": "按摘要描述，系统把不同模态都编码为可执行代码：文本转为排版字符或书法轮廓，图像用路径和渐变描述对象，视频规定对象运动，音频则用基于 MDCT 的量化余弦系数表示。随后由 JavaScript 渲染器从这些系数合成音频波形，从而在同一代码文档中统一多模态内容。",
+      "interpretationZh": "摘要报告的核心主张是用代码作为共享表示来统一多模态生成。这属于作者提出的方法框架，尚无公开评测数据支持其生成质量或效率优于现有方法，相关效果需以论文全文和后续复现为准。",
+      "limitationsZh": "输入仅为论文摘要，缺少模型规模、训练数据、评测基准、定量结果和与基线方法的对比；CodeAudio 的压缩质量与渲染保真度、代码表示的表达能力上限均未验证。",
+      "actionStepsZh": [],
+      "detailCompleteness": "summary",
+      "visual": null,
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "arxiv-ai",
+          "name": "arXiv Artificial Intelligence",
+          "type": "paper",
+          "url": "https://arxiv.org/abs/2612.15631",
+          "publishedAt": "2026-12-11T05:00:00.000Z",
+          "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+          "authority": 92,
+          "sourcePriority": 60,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://github.com/QwenLM/Qwen-SVG"
+          ]
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-11T05:00:00.000Z",
+        "endedAt": "2026-12-11T12:20:37.897Z",
+        "current": 55,
+        "peak": 55,
+        "history": [
+          {
+            "at": "2026-12-11T05:00:00.000Z",
+            "label": "12/11 13:00",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-11T05:55:04.737Z",
+            "label": "12/11 13:55",
+            "value": 19,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T06:50:09.474Z",
+            "label": "12/11 14:50",
+            "value": 24,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T07:45:14.211Z",
+            "label": "12/11 15:45",
+            "value": 30,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T08:40:18.948Z",
+            "label": "12/11 16:40",
+            "value": 35,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T09:35:23.685Z",
+            "label": "12/11 17:35",
+            "value": 40,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T10:30:28.422Z",
+            "label": "12/11 18:30",
+            "value": 45,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T11:25:33.159Z",
+            "label": "12/11 19:25",
+            "value": 50,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T12:20:37.897Z",
+            "label": "12/11 20:20",
+            "value": 55,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "752e73c6ebb97d3c",
+      "normalizedUrl": "https://mp.weixin.qq.com/s/JQ46HMbVTNYuuIWl6LHPBQ",
+      "originalUrl": "https://mp.weixin.qq.com/s/JQ46HMbVTNYuuIWl6LHPBQ",
+      "titleOriginal": "从0到1速通 Google Antigravity：安装设置与 /swarm、/run-workflow 等进阶玩法攻略",
+      "summaryOriginal": "作者基于近3周高频更新后的实际使用，发布 Google Antigravity 完全攻略，覆盖安装、界面设置、权限与额度，并演示 /grill-me、/swarm、/run-workflow、/boost、/teamwork、/browser、/automation 等命令。",
+      "originalLanguage": "zh",
+      "author": "公众号：数字生命卡兹克",
+      "category": "tips",
+      "sourceType": "practitioner",
+      "authority": 76,
+      "sourcePriority": 96,
+      "images": [],
+      "resourceLinks": [
+        "https://aihot.news/items/xbkt87tgnsc7nky0oerty2rxs",
+        "https://mp.weixin.qq.com/s/JQ46HMbVTNYuuIWl6LHPBQ"
+      ],
+      "publishedAt": "2026-12-10T23:56:00.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": "2026-12-11T00:02:20.101Z",
+      "contentType": "practical",
+      "evidenceLevel": "practitioner",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/xbkt87tgnsc7nky0oerty2rxs"
+      },
+      "sources": [
+        {
+          "id": "aihot-selected:xbkt87tgnsc7nky0oerty2rxs",
+          "name": "公众号：数字生命卡兹克",
+          "type": "practitioner",
+          "url": "https://mp.weixin.qq.com/s/JQ46HMbVTNYuuIWl6LHPBQ",
+          "publishedAt": "2026-12-10T23:56:00.000Z",
+          "title": "从0到1速通 Google Antigravity：安装设置与 /swarm、/run-workflow 等进阶玩法攻略",
+          "authority": 76,
+          "sourcePriority": 96,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://aihot.news/items/xbkt87tgnsc7nky0oerty2rxs",
+            "https://mp.weixin.qq.com/s/JQ46HMbVTNYuuIWl6LHPBQ"
+          ]
+        }
+      ],
+      "importance": 55,
+      "importanceReasonZh": "这是一篇面向实际使用的工具攻略，覆盖安装配置与多个进阶命令，对正在使用或准备尝试 Google Antigravity 的开发者有直接参考价值，但属于个人实践经验而非官方信息。",
+      "importanceReasonEn": "This is a hands-on tool guide covering installation, configuration and several advanced commands. It is directly useful to developers using or trying Google Antigravity, but it reflects personal practice rather than official information.",
+      "scoringMode": "ai",
+      "titleZh": "从0到1速通 Google Antigravity：安装设置与 /swarm、/run-workflow 等进阶玩法攻略",
+      "titleEn": "A Complete Guide to Google Antigravity: Setup and Advanced Commands Like /swarm and /run-workflow",
+      "summaryZh": "作者基于近3周高频更新后的实际使用，发布 Google Antigravity 完全攻略，覆盖安装、界面设置、权限与额度，并演示 /grill-me、/swarm、/run-workflow、/boost、/teamwork、/browser、/automation 等命令。",
+      "summaryEn": "Based on hands-on use after nearly three weeks of frequent updates, the author publishes a complete Google Antigravity guide covering installation, interface settings, permissions and quotas, and demonstrating commands such as /grill-me, /swarm, /run-workflow, /boost, /teamwork, /browser and /automation.",
+      "keywords": [
+        "Google Antigravity",
+        "/swarm",
+        "/run-workflow",
+        "安装设置",
+        "权限额度",
+        "AI 编程工具"
+      ],
+      "topics": [
+        "Google Antigravity",
+        "AI coding tools",
+        "workflow automation",
+        "prompt commands"
+      ],
+      "models": [],
+      "detailZh": "该文章来自公众号“数字生命卡兹克”，作者称在 Google Antigravity 经历近 3 周高频更新后，基于自己的实际使用整理出一份完全攻略。文章定位为从 0 到 1 的速通指南，面向希望上手该工具的用户。\n\n内容结构上，攻略首先覆盖安装与界面设置，并涉及权限与额度相关配置，帮助读者完成初始环境搭建。随后进入进阶玩法部分，演示了 /grill-me、/swarm、/run-workflow、/boost、/teamwork、/browser、/automation 等一系列命令的用法。\n\n从命令命名看，这些功能分别指向提问追问、多智能体协作、工作流执行、能力增强、团队协作、浏览器操作与自动化等方向，但原文摘要未给出各命令的具体参数、示例输出或配置细节。\n\n由于来源为个人公众号实践分享，文章价值在于提供上手路径与命令清单，但具体效果、版本兼容性和额度规则仍需读者结合自身环境验证。",
+      "keyPointsZh": [
+        "文章基于作者近 3 周使用 Google Antigravity 的实践经验整理。",
+        "内容覆盖安装、界面设置、权限与额度等基础配置环节。",
+        "演示了 /grill-me、/swarm、/run-workflow、/boost、/teamwork、/browser、/automation 等命令。",
+        "属于个人实践型攻略，非官方文档。",
+        "原文摘要未披露各命令的具体参数与示例输出。"
+      ],
+      "impactZh": "为希望上手 Google Antigravity 的用户提供了一条从安装配置到进阶命令的使用路径，降低了初学者的摸索成本，也展示了该工具在多智能体协作、工作流与自动化方面的用法方向。",
+      "readerImpactZh": "",
+      "userImpactZh": "正在使用或准备尝试 Google Antigravity 的开发者可参考其中的安装设置流程与命令清单，快速了解 /swarm、/run-workflow 等进阶功能的用途，再结合自身环境验证实际效果。",
+      "howItWorksZh": "",
+      "interpretationZh": "据文章描述，作者在工具高频更新后整理了安装设置与进阶命令的使用方法。可以确定的是文章列出了若干命令名称及其大致用途方向；但各命令的具体机制、参数和效果属于作者个人实践，原文摘要未提供可核实的细节。",
+      "limitationsZh": "来源为个人公众号分享，非官方文档；摘要未给出各命令的参数、示例输出与版本号；权限与额度规则可能随版本更新变化；实际效果需读者自行验证。",
+      "actionStepsZh": [
+        "按攻略完成 Google Antigravity 的安装与界面设置。",
+        "检查权限与额度配置，确认可用范围。",
+        "逐个尝试 /grill-me、/swarm、/run-workflow 等命令，观察实际输出。",
+        "结合自身项目验证命令效果，并留意版本更新带来的变化。"
+      ],
+      "detailCompleteness": "summary",
+      "visual": null,
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "aihot-selected:xbkt87tgnsc7nky0oerty2rxs",
+          "name": "公众号：数字生命卡兹克",
+          "type": "practitioner",
+          "url": "https://mp.weixin.qq.com/s/JQ46HMbVTNYuuIWl6LHPBQ",
+          "publishedAt": "2026-12-10T23:56:00.000Z",
+          "title": "从0到1速通 Google Antigravity：安装设置与 /swarm、/run-workflow 等进阶玩法攻略",
+          "authority": 76,
+          "sourcePriority": 96,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://aihot.news/items/xbkt87tgnsc7nky0oerty2rxs",
+            "https://mp.weixin.qq.com/s/JQ46HMbVTNYuuIWl6LHPBQ"
+          ]
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-10T23:56:00.000Z",
+        "endedAt": "2026-12-11T12:20:37.897Z",
+        "current": 55,
+        "peak": 55,
+        "history": [
+          {
+            "at": "2026-12-10T23:56:00.000Z",
+            "label": "12/11 07:56",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-11T01:03:41.627Z",
+            "label": "12/11 09:03",
+            "value": 18,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T02:11:23.254Z",
+            "label": "12/11 10:11",
+            "value": 22,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T03:19:04.881Z",
+            "label": "12/11 11:19",
+            "value": 25,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T04:26:46.508Z",
+            "label": "12/11 12:26",
+            "value": 29,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T05:34:28.135Z",
+            "label": "12/11 13:34",
+            "value": 33,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T06:42:09.762Z",
+            "label": "12/11 14:42",
+            "value": 37,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T07:49:51.389Z",
+            "label": "12/11 15:49",
+            "value": 40,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T08:57:33.016Z",
+            "label": "12/11 16:57",
+            "value": 44,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T10:05:14.643Z",
+            "label": "12/11 18:05",
+            "value": 48,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T11:12:56.270Z",
+            "label": "12/11 19:12",
+            "value": 52,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T12:20:37.897Z",
+            "label": "12/11 20:20",
+            "value": 55,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "781227bf65710768",
+      "normalizedUrl": "https://simonwillison.net/2026/Dec/10/sqlite-utils",
+      "originalUrl": "https://simonwillison.net/2026/Dec/10/sqlite-utils/",
+      "titleOriginal": "sqlite-utils 4.3",
+      "summaryOriginal": "Release: sqlite-utils 4.3 As is increasingly the case this month, recording an advent calendar video about migrations in sqlite-utils inspired me to add a new feature: you can now create and update migration files using the CLI . Here's an example: sqlite-utils create-table creatures.db \\ creatures id integer name text --pk id -R sqlite-utils add-column creatures.db \\ creatures weight float --record -R is short for --record - in both cases it means that instead of applying the specified change to the database that change should instead be written to a migrations.py file. Having constructed that file, you can apply those migrations to a database like this: sqlite-utils migrate creatures.db Tags: sqlite-utils , schema-migrations , sqlite",
+      "originalLanguage": "en",
+      "author": "",
+      "category": "tips",
+      "sourceType": "practitioner",
+      "authority": 90,
+      "sourcePriority": 90,
+      "images": [],
+      "resourceLinks": [
+        "https://github.com/simonw/sqlite-utils/releases/tag/4.3",
+        "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/",
+        "https://sqlite-utils.datasette.io/en/latest/migrations.html#creating-migrations-from-the-cli",
+        "https://simonwillison.net/tags/sqlite-utils",
+        "https://simonwillison.net/tags/schema-migrations",
+        "https://simonwillison.net/tags/sqlite"
+      ],
+      "publishedAt": "2026-12-10T23:17:18.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "practical",
+      "evidenceLevel": "primary",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2026/Dec/10/sqlite-utils/",
+          "publishedAt": "2026-12-10T23:17:18.000Z",
+          "title": "sqlite-utils 4.3",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://github.com/simonw/sqlite-utils/releases/tag/4.3",
+            "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/",
+            "https://sqlite-utils.datasette.io/en/latest/migrations.html#creating-migrations-from-the-cli",
+            "https://simonwillison.net/tags/sqlite-utils",
+            "https://simonwillison.net/tags/schema-migrations",
+            "https://simonwillison.net/tags/sqlite"
+          ]
+        }
+      ],
+      "importance": 55,
+      "importanceReasonZh": "这是 sqlite-utils 的实用功能更新，把数据库结构变更纳入可版本管理的迁移文件，对使用该工具的开发者有直接价值。",
+      "importanceReasonEn": "This is a practical feature update to sqlite-utils that brings schema changes into version-controllable migration files, offering direct value to developers using the tool.",
+      "scoringMode": "ai",
+      "titleZh": "sqlite-utils 4.3 发布：新增命令行迁移文件生成功能",
+      "titleEn": "sqlite-utils 4.3 Released with CLI Migration File Generation",
+      "summaryZh": "sqlite-utils 4.3 发布，新增通过命令行创建和更新迁移文件的能力。使用 -R 或 --record 参数时，指定的表结构变更不会直接应用到数据库，而是写入 migrations.py 文件，之后可用 sqlite-utils migrate 命令将这些迁移应用到数据库。",
+      "summaryEn": "sqlite-utils 4.3 is released, adding the ability to create and update migration files via the CLI. With the -R or --record flag, the specified schema change is written to a migrations.py file instead of being applied to the database; the migrations can then be applied with the sqlite-utils migrate command.",
+      "keywords": [
+        "sqlite-utils",
+        "migrations",
+        "CLI",
+        "schema",
+        "--record"
+      ],
+      "topics": [
+        "sqlite-utils",
+        "schema-migrations",
+        "sqlite",
+        "CLI tooling"
+      ],
+      "models": [],
+      "detailZh": "sqlite-utils 作者 Simon Willison 发布了 4.3 版本。他在为 advent calendar 录制关于 sqlite-utils 迁移功能的视频时受到启发，决定新增一项功能：现在可以通过命令行创建和更新迁移文件。\n\n具体用法是，在 create-table 或 add-column 等命令后加上 -R 或 --record 参数。以创建表为例，命令为 sqlite-utils create-table creatures.db creatures id integer name text --pk id -R；添加列则为 sqlite-utils add-column creatures.db creatures weight float --record。\n\n-R 是 --record 的简写。在这两种情况下，它的含义都是：不把指定的变更直接应用到数据库，而是将该变更写入 migrations.py 文件。\n\n在构建好该文件后，可以通过 sqlite-utils migrate creatures.db 命令把这些迁移应用到数据库。该功能被归类为 schema-migrations 相关能力。",
+      "keyPointsZh": [
+        "sqlite-utils 4.3 新增通过 CLI 创建和更新迁移文件的功能",
+        "-R 是 --record 的简写，启用后变更写入 migrations.py 而非直接应用到数据库",
+        "示例命令包括 create-table 和 add-column 配合 --record",
+        "生成的迁移文件可通过 sqlite-utils migrate 命令应用到数据库"
+      ],
+      "impactZh": "该功能让数据库结构变更以迁移文件形式被记录和版本管理，使 sqlite-utils 的 schema 演进流程更规范、更可复现。",
+      "readerImpactZh": "",
+      "userImpactZh": "使用 sqlite-utils 的开发者可以在命令行中直接生成可版本控制的迁移文件，便于团队协作和变更追踪，并通过 migrate 命令统一应用。",
+      "howItWorksZh": "在 create-table、add-column 等命令后添加 -R 或 --record 参数，工具不会执行对数据库的实际变更，而是把对应的迁移操作写入 migrations.py 文件；随后运行 sqlite-utils migrate <数据库文件> 即可按文件内容应用这些迁移。",
+      "interpretationZh": "据来源描述，这是一项围绕迁移工作流的 CLI 增强，核心是把“直接改库”改为“先记录再应用”。来源未说明迁移文件的内部结构、执行顺序或冲突处理方式，这些属于未披露细节。",
+      "limitationsZh": "来源仅给出简短示例，未说明迁移文件的内部格式、多条迁移的执行顺序、回滚机制或与已有数据库的兼容处理，这些均未验证。",
+      "actionStepsZh": [
+        "使用 sqlite-utils create-table ... -R 生成建表迁移",
+        "使用 sqlite-utils add-column ... --record 生成加列迁移",
+        "运行 sqlite-utils migrate creatures.db 应用迁移文件"
+      ],
+      "detailCompleteness": "summary",
+      "visual": null,
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2026/Dec/10/sqlite-utils/",
+          "publishedAt": "2026-12-10T23:17:18.000Z",
+          "title": "sqlite-utils 4.3",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://github.com/simonw/sqlite-utils/releases/tag/4.3",
+            "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/",
+            "https://sqlite-utils.datasette.io/en/latest/migrations.html#creating-migrations-from-the-cli",
+            "https://simonwillison.net/tags/sqlite-utils",
+            "https://simonwillison.net/tags/schema-migrations",
+            "https://simonwillison.net/tags/sqlite"
+          ]
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-10T23:17:18.000Z",
+        "endedAt": "2026-12-11T12:20:37.897Z",
+        "current": 55,
+        "peak": 55,
+        "history": [
+          {
+            "at": "2026-12-10T23:17:18.000Z",
+            "label": "12/11 07:17",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-11T00:28:30.717Z",
+            "label": "12/11 08:28",
+            "value": 18,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T01:39:43.435Z",
+            "label": "12/11 09:39",
+            "value": 22,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T02:50:56.153Z",
+            "label": "12/11 10:50",
+            "value": 25,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T04:02:08.871Z",
+            "label": "12/11 12:02",
+            "value": 29,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T05:13:21.589Z",
+            "label": "12/11 13:13",
+            "value": 33,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T06:24:34.307Z",
+            "label": "12/11 14:24",
+            "value": 37,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T07:35:47.025Z",
+            "label": "12/11 15:35",
+            "value": 40,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T08:46:59.743Z",
+            "label": "12/11 16:46",
+            "value": 44,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T09:58:12.461Z",
+            "label": "12/11 17:58",
+            "value": 48,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T11:09:25.179Z",
+            "label": "12/11 19:09",
+            "value": 52,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T12:20:37.897Z",
+            "label": "12/11 20:20",
+            "value": 55,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
     {
       "id": "7b1c2aa95e5606be",
       "normalizedUrl": "https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors",
@@ -51,9 +936,9 @@
           ]
         }
       ],
-      "importance": 72,
-      "importanceReasonZh": "谷歌推出新一代语音识别模型，同时实现更低价格和更低错误率，并给出第三方基准排名，对语音转写类产品的成本与效果有直接影响。",
-      "importanceReasonEn": "Google's new speech recognition models combine lower pricing with lower error rates and come with a third-party benchmark ranking, directly affecting the cost and quality of transcription products.",
+      "importance": 62,
+      "importanceReasonZh": "谷歌推出新一代语音识别模型，同时强调更低价格和更低错误率，并给出第三方流式基准排名，对语音转写类产品的成本与选型有直接影响。",
+      "importanceReasonEn": "Google launched a new generation of speech recognition models with lower prices and lower error rates, plus a third-party streaming benchmark ranking, which directly affects cost and model choice for transcription products.",
       "scoringMode": "ai",
       "titleZh": "谷歌发布 Gemini Transcribe 1 与 Gemini Transcribe Live 1：价格更低、错误更少",
       "titleEn": "Google releases Gemini Transcribe 1 and Gemini Transcribe Live 1 with lower prices and fewer errors",
@@ -61,38 +946,38 @@
       "summaryEn": "Google has released Gemini Transcribe 1 and Gemini Transcribe Live 1, two speech recognition models that are faster, more accurate, and up to 36 percent cheaper than their predecessors. The live model ranks third on Artificial Analysis's streaming benchmark, with its word error rate down to 2.58 percent.",
       "keywords": [
         "Gemini Transcribe",
-        "语音识别",
-        "词错误率",
-        "流式基准",
-        "降价"
+        "speech recognition",
+        "word error rate",
+        "streaming benchmark",
+        "price cut"
       ],
       "topics": [
-        "语音识别",
+        "speech recognition",
         "Gemini",
-        "模型发布",
-        "定价"
+        "model pricing",
+        "streaming ASR"
       ],
       "models": [
         "Gemini Transcribe 1",
         "Gemini Transcribe Live 1"
       ],
-      "detailZh": "谷歌发布了 Gemini Transcribe 1 和 Gemini Transcribe Live 1 两款语音识别模型，作为其语音转写产品线的新一代版本。据 The Decoder 报道，这两款模型相比前代速度更快、准确率更高，价格最高降低 36%。\n\n其中 Gemini Transcribe Live 1 面向实时流式转写场景。在 Artificial Analysis 的流式基准测试中，该模型排名第三，词错误率降至 2.58%。\n\n目前公开信息主要集中在这两款模型的速度、准确率和价格改进，以及实时模型在第三方基准上的排名与词错误率数据。谷歌方面尚未在报道中披露更多技术细节或完整定价表。",
+      "detailZh": "谷歌发布了 Gemini Transcribe 1 和 Gemini Transcribe Live 1 两款语音识别模型。据 The Decoder 报道，这两款模型相比前代速度更快、准确率更高，价格最高降低 36%。\n\n其中 Gemini Transcribe Live 1 面向实时流式转写场景。在 Artificial Analysis 的流式基准测试中，该模型排名第三，词错误率降至 2.58%。\n\n目前公开信息集中在性能与价格对比，谷歌尚未在报道中披露更多技术细节或完整定价表。",
       "keyPointsZh": [
-        "谷歌发布 Gemini Transcribe 1 和 Gemini Transcribe Live 1 两款语音识别模型",
-        "新模型相比前代速度更快、更准确，价格最高降低 36%",
-        "Gemini Transcribe Live 1 在 Artificial Analysis 流式基准中排名第三",
-        "实时模型词错误率降至 2.58%"
+        "谷歌发布 Gemini Transcribe 1 和 Gemini Transcribe Live 1 两款语音识别模型。",
+        "两款模型相比前代速度更快、更准确，价格最高便宜 36%。",
+        "实时模型 Gemini Transcribe Live 1 在 Artificial Analysis 流式基准中排名第三。",
+        "该实时模型的词错误率降至 2.58%。"
       ],
-      "impactZh": "语音识别是转写、会议记录、客服和语音助手等产品的基础能力。更低的价格和更低的错误率意味着相关应用的运营成本下降、转写质量提升，同时也会加剧语音识别模型市场的价格与性能竞争。",
+      "impactZh": "语音识别是转写、会议记录、客服和实时字幕等产品的基础能力。更低的价格和更低的词错误率会降低这类产品的使用成本，并可能加剧语音识别模型之间的价格与准确率竞争。",
       "readerImpactZh": "",
-      "userImpactZh": "使用语音转写服务的开发者和团队可以用更低的成本获得更准确的转写结果，实时场景下的词错误率降至 2.58%，有助于改善会议记录、实时字幕等应用的体验。",
+      "userImpactZh": "使用语音转写服务的开发者和团队可以用更低的成本获得更准确的识别结果，实时场景下的词错误率降至 2.58%，有助于改善会议记录、实时字幕等应用的体验。",
       "howItWorksZh": "",
-      "interpretationZh": "报道披露的事实是：谷歌发布了两款新语音识别模型，价格最高降低 36%，实时模型在 Artificial Analysis 流式基准中排名第三、词错误率为 2.58%。可以合理推断，谷歌正通过降价和提升准确率来争夺语音转写市场份额，但具体技术方案和完整定价尚未公开。",
-      "limitationsZh": "报道未披露两款模型的完整定价、支持语言、延迟指标和上下文长度等细节；2.58% 的词错误率来自特定基准测试，实际表现可能因场景和音频质量而异。",
+      "interpretationZh": "报道明确给出的事实是：两款模型已发布，价格最高降低 36%，实时模型在第三方流式基准中排名第三、词错误率为 2.58%。至于具体在哪些语言、哪些音频条件下达到这一错误率，报道未说明，需以官方文档为准。",
+      "limitationsZh": "报道未披露完整定价、支持语言、延迟指标和基准测试的具体条件；2.58% 的词错误率与第三名排名仅来自 Artificial Analysis 的流式基准，不能直接外推到所有使用场景。",
       "actionStepsZh": [
-        "关注谷歌官方文档，确认两款模型的定价与支持语言",
-        "在实时转写场景中评估 Gemini Transcribe Live 1 的实际词错误率",
-        "将新模型与前代及其他语音识别方案做成本与准确率对比"
+        "查阅谷歌官方文档，确认两款模型的具体定价与支持语言。",
+        "在自有音频数据上对比新旧模型的词错误率与延迟。",
+        "对实时转写场景评估 Gemini Transcribe Live 1 是否满足延迟要求。"
       ],
       "detailCompleteness": "summary",
       "visual": {
@@ -100,7 +985,7 @@
         "titleZh": "数据对比",
         "unit": "",
         "noteZh": "",
-        "insightZh": "价格最高降低 36%，实时模型词错误率为 2.58%，在流式基准中排名第三。",
+        "insightZh": "价格最高降低 36%，实时模型词错误率降至 2.58%，两项数值单位不同，仅作并列展示。",
         "data": [
           {
             "label": "价格降幅",
@@ -108,13 +993,8 @@
             "display": ""
           },
           {
-            "label": "实时模型词错误率(%)",
+            "label": "词错误率",
             "value": 2.58,
-            "display": ""
-          },
-          {
-            "label": "流式基准排名",
-            "value": 3,
             "display": ""
           }
         ]
@@ -145,9 +1025,9 @@
       ],
       "heat": {
         "startedAt": "2026-12-10T20:55:33.000Z",
-        "endedAt": "2026-12-10T23:28:09.461Z",
-        "current": 65,
-        "peak": 65,
+        "endedAt": "2026-12-11T12:20:37.897Z",
+        "current": 59,
+        "peak": 59,
         "history": [
           {
             "at": "2026-12-10T20:55:33.000Z",
@@ -156,21 +1036,69 @@
             "reports": 0
           },
           {
-            "at": "2026-12-10T21:46:25.153Z",
-            "label": "12/11 05:46",
-            "value": 31,
+            "at": "2026-12-10T22:19:38.899Z",
+            "label": "12/11 06:19",
+            "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-10T22:37:17.307Z",
-            "label": "12/11 06:37",
-            "value": 48,
+            "at": "2026-12-10T23:43:44.799Z",
+            "label": "12/11 07:43",
+            "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-10T23:28:09.461Z",
-            "label": "12/11 07:28",
-            "value": 65,
+            "at": "2026-12-11T01:07:50.699Z",
+            "label": "12/11 09:07",
+            "value": 26,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T02:31:56.598Z",
+            "label": "12/11 10:31",
+            "value": 30,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T03:56:02.498Z",
+            "label": "12/11 11:56",
+            "value": 35,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T05:20:08.398Z",
+            "label": "12/11 13:20",
+            "value": 39,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T06:44:14.298Z",
+            "label": "12/11 14:44",
+            "value": 43,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T08:08:20.197Z",
+            "label": "12/11 16:08",
+            "value": 47,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T09:32:26.097Z",
+            "label": "12/11 17:32",
+            "value": 51,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T10:56:31.997Z",
+            "label": "12/11 18:56",
+            "value": 55,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T12:20:37.897Z",
+            "label": "12/11 20:20",
+            "value": 59,
             "reports": 1
           }
         ],
@@ -185,7 +1113,7 @@
       "summaryOriginal": "Anthropic is dropping the waitlist for Claude Duet, its proactive AI work agent, and launching it in more than 150 countries. The app runs on Claude Opus 5.5, includes its own cloud browser, and connects to more than 15,000 integrations. Users in the European Economic Area, the UK, and Switzerland are still left out for now. The article Anthropic officially launches Claude Duet in more than 150 countries without a waitlist appeared first on The Decoder .",
       "originalLanguage": "en",
       "author": "Matthias Bastian",
-      "category": "business",
+      "category": "products",
       "sourceType": "media",
       "authority": 84,
       "sourcePriority": 82,
@@ -222,49 +1150,50 @@
           ]
         }
       ],
-      "importance": 78,
-      "importanceReasonZh": "这是 Anthropic 面向全球市场正式推出主动式 AI 工作代理的重要产品动作，取消等待名单并覆盖 150 多个国家，意味着其代理产品从限量测试转向大规模商用。",
-      "importanceReasonEn": "This is a significant product move by Anthropic to formally launch its proactive AI work agent globally, removing the waitlist and covering more than 150 countries, marking a shift from limited testing to broad commercial availability.",
+      "importance": 72,
+      "importanceReasonZh": "这是 Anthropic 面向工作场景的主动式 AI 代理的正式大规模上线，取消等待名单并覆盖 150 多个国家，同时披露了底层模型、云浏览器和集成规模等关键产品信息，对 AI 代理市场格局有直接影响。",
+      "importanceReasonEn": "This is the official broad launch of Anthropic's proactive AI work agent, removing the waitlist and covering more than 150 countries, while disclosing key product details such as the underlying model, cloud browser and integration scale, with direct impact on the AI agent market.",
       "scoringMode": "ai",
       "titleZh": "Anthropic 正式在 150 多个国家推出 Claude Duet，无需等待名单",
       "titleEn": "Anthropic officially launches Claude Duet in more than 150 countries without a waitlist",
-      "summaryZh": "Anthropic 取消 Claude Duet 的等待名单，并在 150 多个国家推出这款主动式 AI 工作代理。该应用基于 Claude Opus 5.5 运行，内置自有云浏览器，并接入超过 15,000 个集成。欧洲经济区、英国和瑞士的用户暂时仍无法使用。",
+      "summaryZh": "Anthropic 取消了其主动式 AI 工作代理 Claude Duet 的等待名单，并在 150 多个国家上线。该应用基于 Claude Opus 5.5 运行，内置自有云浏览器，并接入超过 15,000 个集成。欧洲经济区、英国和瑞士的用户暂时仍无法使用。",
       "summaryEn": "Anthropic is dropping the waitlist for Claude Duet, its proactive AI work agent, and launching it in more than 150 countries. The app runs on Claude Opus 5.5, includes its own cloud browser, and connects to more than 15,000 integrations. Users in the European Economic Area, the UK, and Switzerland are still left out for now.",
       "keywords": [
         "Claude Duet",
         "Anthropic",
-        "waitlist removal",
-        "150 countries",
+        "Claude Opus 5.5",
+        "AI work agent",
         "cloud browser",
-        "integrations"
+        "integrations",
+        "waitlist removal"
       ],
       "topics": [
         "AI agents",
-        "product launch",
+        "Claude",
         "Anthropic",
-        "global availability"
+        "product launch",
+        "integrations"
       ],
       "models": [
         "Claude Opus 5.5"
       ],
-      "detailZh": "Anthropic 宣布正式推出其主动式 AI 工作代理 Claude Duet，并取消此前的等待名单机制。该产品现已在 150 多个国家上线，用户无需排队即可使用。\n\n根据报道，Claude Duet 基于 Claude Opus 5.5 模型运行，内置自有云浏览器，并接入超过 15,000 个集成，使其能够主动执行工作任务而非仅被动响应。\n\n不过，欧洲经济区、英国和瑞士的用户暂时仍无法使用该产品，Anthropic 未在现有信息中说明这些地区何时开放。\n\n此次发布标志着 Claude Duet 从限量测试阶段进入大规模商用阶段，是 Anthropic 在 AI 代理产品领域的重要市场动作。",
+      "detailZh": "Anthropic 宣布其主动式 AI 工作代理 Claude Duet 正式上线，不再需要等待名单，覆盖 150 多个国家。此前该产品处于等待名单阶段，此次是面向更大范围用户的正式发布。\n\n根据报道，Claude Duet 基于 Claude Opus 5.5 运行，并内置自有云浏览器，可接入超过 15,000 个集成。这些信息表明该产品定位为可主动执行工作任务的代理，而非单纯的对话助手。\n\n地域方面，欧洲经济区、英国和瑞士的用户暂时不在本次上线范围内，报道未说明具体原因或后续开放时间。\n\n目前披露的信息集中在发布范围、底层模型、云浏览器和集成数量，关于定价、具体功能细节和代理能力边界尚无更多说明。",
       "keyPointsZh": [
-        "Anthropic 取消 Claude Duet 的等待名单，正式向公众开放。",
-        "Claude Duet 已在 150 多个国家上线。",
-        "该产品基于 Claude Opus 5.5 运行，内置自有云浏览器。",
-        "Claude Duet 接入超过 15,000 个集成。",
-        "欧洲经济区、英国和瑞士暂不包含在此次发布范围内。"
+        "Anthropic 取消 Claude Duet 等待名单，在 150 多个国家正式上线",
+        "该应用基于 Claude Opus 5.5 运行",
+        "内置自有云浏览器，接入超过 15,000 个集成",
+        "欧洲经济区、英国和瑞士暂未开放"
       ],
-      "impactZh": "这表明 Anthropic 正将主动式 AI 代理推向大规模商用，可能加剧 AI 代理产品市场的竞争，并推动更多企业评估将代理工具纳入日常工作流程。",
+      "impactZh": "这标志着 Anthropic 将主动式 AI 工作代理推向大规模商用，与同类代理产品形成直接竞争，同时自有云浏览器和庞大集成生态可能改变用户完成工作任务的方式。",
       "readerImpactZh": "",
-      "userImpactZh": "150 多个国家的 AI 用户和团队现在可以直接使用 Claude Duet，无需等待名单，并可借助其云浏览器和 15,000 多个集成来执行主动式工作任务；欧洲经济区、英国和瑞士的用户暂时无法使用。",
-      "howItWorksZh": "根据现有信息，Claude Duet 基于 Claude Opus 5.5 模型运行，内置自有云浏览器，并接入超过 15,000 个集成，从而能够主动执行工作任务。更具体的技术实现细节未在来源中说明。",
-      "interpretationZh": "已报道的事实是：Anthropic 取消等待名单、在 150 多个国家上线、基于 Claude Opus 5.5、内置云浏览器、接入超过 15,000 个集成，且欧洲经济区、英国和瑞士暂不开放。合理推断是，这代表该产品从限量测试转向大规模商用，但具体定价、功能边界和地区开放时间尚未披露。",
-      "limitationsZh": "现有信息未说明 Claude Duet 的具体定价、完整功能列表、15,000 多个集成的具体范围，以及欧洲经济区、英国和瑞士的开放时间。",
+      "userImpactZh": "对 AI 用户和团队而言，Claude Duet 无需等待即可使用，并可通过云浏览器和大量集成让代理直接执行工作任务；但欧洲经济区、英国和瑞士的用户暂时无法使用。",
+      "howItWorksZh": "根据报道，Claude Duet 基于 Claude Opus 5.5 模型运行，内置自有云浏览器用于网页操作，并连接超过 15,000 个集成以执行工作任务。报道未披露更具体的技术实现细节。",
+      "interpretationZh": "已确认的事实是：Anthropic 取消等待名单、在 150 多个国家上线、基于 Claude Opus 5.5、内置云浏览器、接入超过 15,000 个集成，且欧洲经济区、英国和瑞士暂未开放。至于其代理能力的实际表现、定价和与竞品的差异，目前没有来源支持，属于待观察内容。",
+      "limitationsZh": "报道未提供定价、具体功能清单、代理自主程度、安全限制或欧洲经济区、英国和瑞士延迟开放的原因与时间表，集成数量的实际可用性也未经验证。",
       "actionStepsZh": [
-        "确认所在国家是否在 150 多个已开放国家范围内。",
-        "如所在地区可用，可直接注册使用 Claude Duet，无需等待名单。",
-        "评估其云浏览器和 15,000 多个集成是否匹配团队的工作流程需求。"
+        "确认所在国家是否在本次上线范围内",
+        "了解 Claude Duet 基于 Claude Opus 5.5 及内置云浏览器的能力",
+        "评估其 15,000 多个集成是否覆盖团队现有工作工具"
       ],
       "detailCompleteness": "summary",
       "visual": {
@@ -272,10 +1201,10 @@
         "titleZh": "数据对比",
         "unit": "",
         "noteZh": "",
-        "insightZh": "已开放国家超过 150 个，接入集成超过 15,000 个，体现此次发布的覆盖规模。",
+        "insightZh": "上线覆盖 150 多个国家，同时接入超过 15,000 个集成，体现发布范围与生态规模两个维度的量级差异。",
         "data": [
           {
-            "label": "已开放国家",
+            "label": "上线国家数",
             "value": 150,
             "display": ""
           },
@@ -310,9 +1239,9 @@
       ],
       "heat": {
         "startedAt": "2026-12-10T20:20:21.000Z",
-        "endedAt": "2026-12-10T23:28:09.461Z",
-        "current": 68,
-        "peak": 68,
+        "endedAt": "2026-12-11T12:20:37.897Z",
+        "current": 65,
+        "peak": 65,
         "history": [
           {
             "at": "2026-12-10T20:20:21.000Z",
@@ -321,27 +1250,69 @@
             "reports": 0
           },
           {
-            "at": "2026-12-10T21:07:18.115Z",
-            "label": "12/11 05:07",
+            "at": "2026-12-10T21:47:38.899Z",
+            "label": "12/11 05:47",
+            "value": 19,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-10T23:14:56.799Z",
+            "label": "12/11 07:14",
+            "value": 23,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T00:42:14.699Z",
+            "label": "12/11 08:42",
             "value": 28,
             "reports": 1
           },
           {
-            "at": "2026-12-10T21:54:15.230Z",
-            "label": "12/11 05:54",
-            "value": 41,
+            "at": "2026-12-11T02:09:32.598Z",
+            "label": "12/11 10:09",
+            "value": 32,
             "reports": 1
           },
           {
-            "at": "2026-12-10T22:41:12.345Z",
-            "label": "12/11 06:41",
-            "value": 55,
+            "at": "2026-12-11T03:36:50.498Z",
+            "label": "12/11 11:36",
+            "value": 37,
             "reports": 1
           },
           {
-            "at": "2026-12-10T23:28:09.461Z",
-            "label": "12/11 07:28",
-            "value": 68,
+            "at": "2026-12-11T05:04:08.398Z",
+            "label": "12/11 13:04",
+            "value": 42,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T06:31:26.298Z",
+            "label": "12/11 14:31",
+            "value": 46,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T07:58:44.197Z",
+            "label": "12/11 15:58",
+            "value": 51,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T09:26:02.097Z",
+            "label": "12/11 17:26",
+            "value": 56,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T10:53:19.997Z",
+            "label": "12/11 18:53",
+            "value": 60,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T12:20:37.897Z",
+            "label": "12/11 20:20",
+            "value": 65,
             "reports": 1
           }
         ],
@@ -466,7 +1437,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-10T19:35:48.000Z",
-        "endedAt": "2026-12-10T23:28:09.461Z",
+        "endedAt": "2026-12-11T12:20:37.897Z",
         "current": 65,
         "peak": 65,
         "history": [
@@ -477,26 +1448,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-10T20:33:53.365Z",
-            "label": "12/11 04:33",
-            "value": 27,
+            "at": "2026-12-10T21:07:08.899Z",
+            "label": "12/11 05:07",
+            "value": 19,
             "reports": 1
           },
           {
-            "at": "2026-12-10T21:31:58.730Z",
-            "label": "12/11 05:31",
-            "value": 39,
+            "at": "2026-12-10T22:38:29.799Z",
+            "label": "12/11 06:38",
+            "value": 23,
             "reports": 1
           },
           {
-            "at": "2026-12-10T22:30:04.095Z",
-            "label": "12/11 06:30",
-            "value": 52,
+            "at": "2026-12-11T00:09:50.699Z",
+            "label": "12/11 08:09",
+            "value": 28,
             "reports": 1
           },
           {
-            "at": "2026-12-10T23:28:09.461Z",
-            "label": "12/11 07:28",
+            "at": "2026-12-11T01:41:11.598Z",
+            "label": "12/11 09:41",
+            "value": 32,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T03:12:32.498Z",
+            "label": "12/11 11:12",
+            "value": 37,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T04:43:53.398Z",
+            "label": "12/11 12:43",
+            "value": 42,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T06:15:14.298Z",
+            "label": "12/11 14:15",
+            "value": 46,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T07:46:35.197Z",
+            "label": "12/11 15:46",
+            "value": 51,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T09:17:56.097Z",
+            "label": "12/11 17:17",
+            "value": 56,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T10:49:16.997Z",
+            "label": "12/11 18:49",
+            "value": 60,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T12:20:37.897Z",
+            "label": "12/11 20:20",
             "value": 65,
             "reports": 1
           }
@@ -596,7 +1609,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-10T19:15:09.000Z",
-        "endedAt": "2026-12-10T23:28:09.461Z",
+        "endedAt": "2026-12-11T12:20:37.897Z",
         "current": 58,
         "peak": 58,
         "history": [
@@ -607,32 +1620,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-10T20:05:45.092Z",
-            "label": "12/11 04:05",
-            "value": 23,
+            "at": "2026-12-10T20:48:22.536Z",
+            "label": "12/11 04:48",
+            "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-10T20:56:21.184Z",
-            "label": "12/11 04:56",
-            "value": 32,
+            "at": "2026-12-10T22:21:36.072Z",
+            "label": "12/11 06:21",
+            "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-10T21:46:57.276Z",
-            "label": "12/11 05:46",
-            "value": 41,
+            "at": "2026-12-10T23:54:49.608Z",
+            "label": "12/11 07:54",
+            "value": 26,
             "reports": 1
           },
           {
-            "at": "2026-12-10T22:37:33.368Z",
-            "label": "12/11 06:37",
-            "value": 49,
+            "at": "2026-12-11T01:28:03.144Z",
+            "label": "12/11 09:28",
+            "value": 30,
             "reports": 1
           },
           {
-            "at": "2026-12-10T23:28:09.461Z",
-            "label": "12/11 07:28",
+            "at": "2026-12-11T03:01:16.680Z",
+            "label": "12/11 11:01",
+            "value": 34,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T04:34:30.216Z",
+            "label": "12/11 12:34",
+            "value": 38,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T06:07:43.752Z",
+            "label": "12/11 14:07",
+            "value": 42,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T07:40:57.288Z",
+            "label": "12/11 15:40",
+            "value": 46,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T09:14:10.824Z",
+            "label": "12/11 17:14",
+            "value": 50,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T10:47:24.360Z",
+            "label": "12/11 18:47",
+            "value": 54,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T12:20:37.897Z",
+            "label": "12/11 20:20",
             "value": 58,
             "reports": 1
           }
@@ -751,7 +1800,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-10T19:01:31.000Z",
-        "endedAt": "2026-12-10T23:28:09.461Z",
+        "endedAt": "2026-12-11T12:20:37.897Z",
         "current": 65,
         "peak": 65,
         "history": [
@@ -762,32 +1811,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-10T19:54:50.692Z",
-            "label": "12/11 03:54",
-            "value": 24,
+            "at": "2026-12-10T20:35:58.899Z",
+            "label": "12/11 04:35",
+            "value": 19,
             "reports": 1
           },
           {
-            "at": "2026-12-10T20:48:10.384Z",
-            "label": "12/11 04:48",
-            "value": 34,
+            "at": "2026-12-10T22:10:26.799Z",
+            "label": "12/11 06:10",
+            "value": 23,
             "reports": 1
           },
           {
-            "at": "2026-12-10T21:41:30.076Z",
-            "label": "12/11 05:41",
-            "value": 44,
+            "at": "2026-12-10T23:44:54.699Z",
+            "label": "12/11 07:44",
+            "value": 28,
             "reports": 1
           },
           {
-            "at": "2026-12-10T22:34:49.768Z",
-            "label": "12/11 06:34",
-            "value": 55,
+            "at": "2026-12-11T01:19:22.598Z",
+            "label": "12/11 09:19",
+            "value": 32,
             "reports": 1
           },
           {
-            "at": "2026-12-10T23:28:09.461Z",
-            "label": "12/11 07:28",
+            "at": "2026-12-11T02:53:50.498Z",
+            "label": "12/11 10:53",
+            "value": 37,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T04:28:18.398Z",
+            "label": "12/11 12:28",
+            "value": 42,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T06:02:46.298Z",
+            "label": "12/11 14:02",
+            "value": 46,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T07:37:14.197Z",
+            "label": "12/11 15:37",
+            "value": 51,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T09:11:42.097Z",
+            "label": "12/11 17:11",
+            "value": 56,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T10:46:09.997Z",
+            "label": "12/11 18:46",
+            "value": 60,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T12:20:37.897Z",
+            "label": "12/11 20:20",
             "value": 65,
             "reports": 1
           }
@@ -899,7 +1984,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-10T17:00:00.000Z",
-        "endedAt": "2026-12-10T23:28:09.461Z",
+        "endedAt": "2026-12-11T12:20:37.897Z",
         "current": 59,
         "peak": 59,
         "history": [
@@ -910,44 +1995,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-10T17:55:27.065Z",
-            "label": "12/11 01:55",
-            "value": 20,
+            "at": "2026-12-10T18:45:30.717Z",
+            "label": "12/11 02:45",
+            "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-10T18:50:54.131Z",
-            "label": "12/11 02:50",
-            "value": 27,
+            "at": "2026-12-10T20:31:01.435Z",
+            "label": "12/11 04:31",
+            "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-10T19:46:21.197Z",
-            "label": "12/11 03:46",
-            "value": 33,
+            "at": "2026-12-10T22:16:32.153Z",
+            "label": "12/11 06:16",
+            "value": 26,
             "reports": 1
           },
           {
-            "at": "2026-12-10T20:41:48.263Z",
-            "label": "12/11 04:41",
-            "value": 40,
+            "at": "2026-12-11T00:02:02.871Z",
+            "label": "12/11 08:02",
+            "value": 30,
             "reports": 1
           },
           {
-            "at": "2026-12-10T21:37:15.329Z",
-            "label": "12/11 05:37",
-            "value": 46,
+            "at": "2026-12-11T01:47:33.589Z",
+            "label": "12/11 09:47",
+            "value": 35,
             "reports": 1
           },
           {
-            "at": "2026-12-10T22:32:42.395Z",
-            "label": "12/11 06:32",
-            "value": 53,
+            "at": "2026-12-11T03:33:04.307Z",
+            "label": "12/11 11:33",
+            "value": 39,
             "reports": 1
           },
           {
-            "at": "2026-12-10T23:28:09.461Z",
-            "label": "12/11 07:28",
+            "at": "2026-12-11T05:18:35.025Z",
+            "label": "12/11 13:18",
+            "value": 43,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T07:04:05.743Z",
+            "label": "12/11 15:04",
+            "value": 47,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T08:49:36.461Z",
+            "label": "12/11 16:49",
+            "value": 51,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T10:35:07.179Z",
+            "label": "12/11 18:35",
+            "value": 55,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T12:20:37.897Z",
+            "label": "12/11 20:20",
             "value": 59,
             "reports": 1
           }
@@ -1064,7 +2173,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-10T17:00:00.000Z",
-        "endedAt": "2026-12-10T23:28:09.461Z",
+        "endedAt": "2026-12-11T12:20:37.897Z",
         "current": 59,
         "peak": 59,
         "history": [
@@ -1075,44 +2184,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-10T17:55:27.065Z",
-            "label": "12/11 01:55",
-            "value": 20,
+            "at": "2026-12-10T18:45:30.717Z",
+            "label": "12/11 02:45",
+            "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-10T18:50:54.131Z",
-            "label": "12/11 02:50",
-            "value": 27,
+            "at": "2026-12-10T20:31:01.435Z",
+            "label": "12/11 04:31",
+            "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-10T19:46:21.197Z",
-            "label": "12/11 03:46",
-            "value": 33,
+            "at": "2026-12-10T22:16:32.153Z",
+            "label": "12/11 06:16",
+            "value": 26,
             "reports": 1
           },
           {
-            "at": "2026-12-10T20:41:48.263Z",
-            "label": "12/11 04:41",
-            "value": 40,
+            "at": "2026-12-11T00:02:02.871Z",
+            "label": "12/11 08:02",
+            "value": 30,
             "reports": 1
           },
           {
-            "at": "2026-12-10T21:37:15.329Z",
-            "label": "12/11 05:37",
-            "value": 46,
+            "at": "2026-12-11T01:47:33.589Z",
+            "label": "12/11 09:47",
+            "value": 35,
             "reports": 1
           },
           {
-            "at": "2026-12-10T22:32:42.395Z",
-            "label": "12/11 06:32",
-            "value": 53,
+            "at": "2026-12-11T03:33:04.307Z",
+            "label": "12/11 11:33",
+            "value": 39,
             "reports": 1
           },
           {
-            "at": "2026-12-10T23:28:09.461Z",
-            "label": "12/11 07:28",
+            "at": "2026-12-11T05:18:35.025Z",
+            "label": "12/11 13:18",
+            "value": 43,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T07:04:05.743Z",
+            "label": "12/11 15:04",
+            "value": 47,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T08:49:36.461Z",
+            "label": "12/11 16:49",
+            "value": 51,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T10:35:07.179Z",
+            "label": "12/11 18:35",
+            "value": 55,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T12:20:37.897Z",
+            "label": "12/11 20:20",
             "value": 59,
             "reports": 1
           }
@@ -1222,7 +2355,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-10T17:00:00.000Z",
-        "endedAt": "2026-12-10T23:28:09.461Z",
+        "endedAt": "2026-12-11T12:20:37.897Z",
         "current": 55,
         "peak": 55,
         "history": [
@@ -1233,44 +2366,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-10T17:55:27.065Z",
-            "label": "12/11 01:55",
-            "value": 20,
+            "at": "2026-12-10T18:45:30.717Z",
+            "label": "12/11 02:45",
+            "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-10T18:50:54.131Z",
-            "label": "12/11 02:50",
-            "value": 26,
+            "at": "2026-12-10T20:31:01.435Z",
+            "label": "12/11 04:31",
+            "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-10T19:46:21.197Z",
-            "label": "12/11 03:46",
-            "value": 32,
+            "at": "2026-12-10T22:16:32.153Z",
+            "label": "12/11 06:16",
+            "value": 25,
             "reports": 1
           },
           {
-            "at": "2026-12-10T20:41:48.263Z",
-            "label": "12/11 04:41",
-            "value": 38,
+            "at": "2026-12-11T00:02:02.871Z",
+            "label": "12/11 08:02",
+            "value": 29,
             "reports": 1
           },
           {
-            "at": "2026-12-10T21:37:15.329Z",
-            "label": "12/11 05:37",
+            "at": "2026-12-11T01:47:33.589Z",
+            "label": "12/11 09:47",
+            "value": 33,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T03:33:04.307Z",
+            "label": "12/11 11:33",
+            "value": 37,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T05:18:35.025Z",
+            "label": "12/11 13:18",
+            "value": 40,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T07:04:05.743Z",
+            "label": "12/11 15:04",
             "value": 44,
             "reports": 1
           },
           {
-            "at": "2026-12-10T22:32:42.395Z",
-            "label": "12/11 06:32",
-            "value": 50,
+            "at": "2026-12-11T08:49:36.461Z",
+            "label": "12/11 16:49",
+            "value": 48,
             "reports": 1
           },
           {
-            "at": "2026-12-10T23:28:09.461Z",
-            "label": "12/11 07:28",
+            "at": "2026-12-11T10:35:07.179Z",
+            "label": "12/11 18:35",
+            "value": 52,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T12:20:37.897Z",
+            "label": "12/11 20:20",
             "value": 55,
             "reports": 1
           }
@@ -1388,7 +2545,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-10T17:00:00.000Z",
-        "endedAt": "2026-12-10T23:28:09.461Z",
+        "endedAt": "2026-12-11T12:20:37.897Z",
         "current": 59,
         "peak": 59,
         "history": [
@@ -1399,44 +2556,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-10T17:55:27.065Z",
-            "label": "12/11 01:55",
-            "value": 20,
+            "at": "2026-12-10T18:45:30.717Z",
+            "label": "12/11 02:45",
+            "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-10T18:50:54.131Z",
-            "label": "12/11 02:50",
-            "value": 27,
+            "at": "2026-12-10T20:31:01.435Z",
+            "label": "12/11 04:31",
+            "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-10T19:46:21.197Z",
-            "label": "12/11 03:46",
-            "value": 33,
+            "at": "2026-12-10T22:16:32.153Z",
+            "label": "12/11 06:16",
+            "value": 26,
             "reports": 1
           },
           {
-            "at": "2026-12-10T20:41:48.263Z",
-            "label": "12/11 04:41",
-            "value": 40,
+            "at": "2026-12-11T00:02:02.871Z",
+            "label": "12/11 08:02",
+            "value": 30,
             "reports": 1
           },
           {
-            "at": "2026-12-10T21:37:15.329Z",
-            "label": "12/11 05:37",
-            "value": 46,
+            "at": "2026-12-11T01:47:33.589Z",
+            "label": "12/11 09:47",
+            "value": 35,
             "reports": 1
           },
           {
-            "at": "2026-12-10T22:32:42.395Z",
-            "label": "12/11 06:32",
-            "value": 53,
+            "at": "2026-12-11T03:33:04.307Z",
+            "label": "12/11 11:33",
+            "value": 39,
             "reports": 1
           },
           {
-            "at": "2026-12-10T23:28:09.461Z",
-            "label": "12/11 07:28",
+            "at": "2026-12-11T05:18:35.025Z",
+            "label": "12/11 13:18",
+            "value": 43,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T07:04:05.743Z",
+            "label": "12/11 15:04",
+            "value": 47,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T08:49:36.461Z",
+            "label": "12/11 16:49",
+            "value": 51,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T10:35:07.179Z",
+            "label": "12/11 18:35",
+            "value": 55,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-11T12:20:37.897Z",
+            "label": "12/11 20:20",
             "value": 59,
             "reports": 1
           }
