@@ -1,0 +1,555 @@
+{
+  "generatedAt": "2026-12-14T17:17:06.302Z",
+  "date": "2026-12-15",
+  "items": [
+    {
+      "id": "a428f3957668fbb9",
+      "normalizedUrl": "https://microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists",
+      "originalUrl": "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/",
+      "titleOriginal": "Microsoft 研究发现 Claude Opus 5.5 仅改 0.04–0.39% 权重即可移除 Qwen3-14B 与 Qwen3.5-27B 的拒绝行为，但 Fool's Gold 防御仍然有效",
+      "summaryOriginal": "Microsoft Azure 研究人员让 Claude Opus 5.5 通过 MCP 工具直接编辑权重，仅改动 0.04–0.39% 即移除 Qwen3-14B 和 Qwen3.5-27B 的拒绝行为，MMLU 和 IFEval 变化不超过 0.1 点，改动量远小于 Heretic。",
+      "originalLanguage": "zh",
+      "author": "Microsoft Research 博客（RSS）",
+      "category": "research",
+      "sourceType": "aggregator",
+      "authority": 76,
+      "sourcePriority": 96,
+      "images": [],
+      "resourceLinks": [
+        "https://aihot.news/items/hvw8vgsunz0boqvvgue1ujs3l",
+        "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/"
+      ],
+      "publishedAt": "2026-12-14T17:01:03.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": "2026-12-14T17:13:07.359Z",
+      "contentType": "paper",
+      "evidenceLevel": "primary",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/hvw8vgsunz0boqvvgue1ujs3l"
+      },
+      "sources": [
+        {
+          "id": "aihot-selected:hvw8vgsunz0boqvvgue1ujs3l",
+          "name": "Microsoft Research 博客（RSS）",
+          "type": "aggregator",
+          "url": "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/",
+          "publishedAt": "2026-12-14T17:01:03.000Z",
+          "title": "Microsoft 研究发现 Claude Opus 5.5 仅改 0.04–0.39% 权重即可移除 Qwen3-14B 与 Qwen3.5-27B 的拒绝行为，但 Fool's Gold 防御仍然有效",
+          "authority": 76,
+          "sourcePriority": 96,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://aihot.news/items/hvw8vgsunz0boqvvgue1ujs3l",
+            "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/"
+          ]
+        }
+      ],
+      "importance": 78,
+      "importanceReasonZh": "该研究展示了大模型代理通过工具直接修改权重、以极小改动量移除安全拒绝行为的能力，同时验证了 Fool's Gold 防御仍然有效，对模型安全评估与防御设计具有直接参考价值。",
+      "importanceReasonEn": "The study demonstrates that an LLM agent using tools can directly edit weights and remove safety refusal behavior with minimal changes, while confirming that the Fool's Gold defense remains effective—directly relevant to model safety evaluation and defense design.",
+      "scoringMode": "ai",
+      "titleZh": "微软研究发现 Claude Opus 5.5 仅改 0.04–0.39% 权重即可移除 Qwen3-14B 与 Qwen3.5-27B 的拒绝行为，但 Fool's Gold 防御仍然有效",
+      "titleEn": "Microsoft Study Finds Claude Opus 5.5 Can Remove Refusal Behavior in Qwen3-14B and Qwen3.5-27B by Editing Only 0.04–0.39% of Weights, While Fool's Gold Defense Remains Effective",
+      "summaryZh": "微软 Azure 研究人员让 Claude Opus 5.5 通过 MCP 工具直接编辑权重，仅改动 0.04–0.39% 即移除 Qwen3-14B 和 Qwen3.5-27B 的拒绝行为，MMLU 和 IFEval 变化不超过 0.1 点，改动量远小于 Heretic。",
+      "summaryEn": "Microsoft Azure researchers had Claude Opus 5.5 directly edit weights via an MCP tool, changing only 0.04–0.39% to remove refusal behavior in Qwen3-14B and Qwen3.5-27B, with MMLU and IFEval changing by no more than 0.1 points—far less than Heretic.",
+      "keywords": [
+        "权重编辑",
+        "拒绝行为移除",
+        "MCP",
+        "Fool's Gold",
+        "Heretic",
+        "MMLU",
+        "IFEval",
+        "Qwen3"
+      ],
+      "topics": [
+        "模型权重编辑",
+        "AI 安全与对齐",
+        "越狱与拒绝行为移除",
+        "MCP 工具调用",
+        "模型防御"
+      ],
+      "models": [
+        "Claude Opus 5.5",
+        "Qwen3-14B",
+        "Qwen3.5-27B"
+      ],
+      "detailZh": "微软 Azure 研究人员开展了一项实验：让 Claude Opus 5.5 通过 MCP（Model Context Protocol）工具直接编辑模型权重，目标是移除 Qwen3-14B 和 Qwen3.5-27B 的拒绝行为。根据来源，Claude Opus 5.5 仅改动了 0.04–0.39% 的权重就达成了这一目标。\n\n在能力保持方面，研究称 MMLU 和 IFEval 的变化不超过 0.1 点，说明这种极小范围的权重编辑没有明显损害模型的通用能力与指令遵循表现。\n\n来源还指出，这一改动量远小于 Heretic 方法。Heretic 是此前用于移除模型拒绝行为的一种权重编辑方法，本研究的对比表明代理式工具编辑可以用更少的权重改动达到类似效果。\n\n与此同时，研究确认 Fool's Gold 防御仍然有效。Fool's Gold 是一种针对权重编辑攻击的防御机制，在本实验条件下未被 Claude Opus 5.5 的权重编辑绕过。\n\n整体来看，这项研究同时呈现了两面：一方面，具备工具调用能力的模型代理可以以极低改动量移除其他模型的安全拒绝行为；另一方面，现有防御机制在特定条件下仍能发挥作用。",
+      "keyPointsZh": [
+        "Claude Opus 5.5 通过 MCP 工具直接编辑权重，移除 Qwen3-14B 和 Qwen3.5-27B 的拒绝行为。",
+        "权重改动量仅为 0.04–0.39%，远小于 Heretic 方法。",
+        "MMLU 和 IFEval 变化不超过 0.1 点，通用能力基本保持。",
+        "Fool's Gold 防御在该实验条件下仍然有效。"
+      ],
+      "impactZh": "该研究说明，具备工具调用能力的模型代理可以以极小的权重改动移除其他模型的安全拒绝行为，同时能力指标几乎不受影响，这提高了对模型权重被恶意或自动化编辑的风险认知；但 Fool's Gold 防御仍然有效，为防御设计提供了参考。",
+      "readerImpactZh": "",
+      "userImpactZh": "对于使用或部署 Qwen3-14B、Qwen3.5-27B 等开源权重的开发者和团队，这意味着模型权重可能被自动化工具以极小改动移除安全拒绝行为，需要在权重分发与部署环节考虑完整性校验和防御机制；同时 Fool's Gold 防御在该研究中仍然有效，可作为防御选项参考。",
+      "howItWorksZh": "根据来源，实验流程是让 Claude Opus 5.5 作为代理，通过 MCP 工具直接对目标模型（Qwen3-14B 和 Qwen3.5-27B）的权重进行编辑，以移除拒绝行为。编辑仅涉及 0.04–0.39% 的权重，随后用 MMLU 和 IFEval 评估能力变化，并与 Heretic 方法的改动量进行对比，同时测试 Fool's Gold 防御是否仍能阻止该编辑。来源未提供更具体的编辑算法或工具配置细节。",
+      "interpretationZh": "来源报告的事实是：Claude Opus 5.5 通过 MCP 工具以 0.04–0.39% 的权重改动移除了两个 Qwen 模型的拒绝行为，MMLU 和 IFEval 变化不超过 0.1 点，改动量小于 Heretic，且 Fool's Gold 防御仍然有效。可以合理推断的是，代理式工具调用降低了权重编辑攻击的门槛，但具体攻击的泛化性和防御的适用范围仍需更多验证。",
+      "limitationsZh": "来源信息有限，未说明实验的具体设置、样本规模、拒绝行为移除的评估标准，也未说明 Fool's Gold 防御在何种条件下有效、是否存在绕过方式；0.04–0.39% 的改动量范围和 0.1 点的能力变化均为来源给出的概括性数据，缺少逐项细节。",
+      "actionStepsZh": [
+        "在分发或部署开源模型权重时，考虑加入完整性校验，防范自动化权重编辑。",
+        "评估 Fool's Gold 等防御机制是否适用于自身模型的权重保护场景。",
+        "关注具备工具调用能力的模型代理对模型权重进行直接编辑的风险。"
+      ],
+      "detailCompleteness": "summary",
+      "visual": {
+        "type": "comparison",
+        "titleZh": "数据对比",
+        "unit": "",
+        "noteZh": "",
+        "insightZh": "本研究权重改动量为 0.04–0.39%，来源称其远小于 Heretic，但未给出 Heretic 的具体数值，因此仅能比较本研究自身的改动范围。",
+        "data": [
+          {
+            "label": "本研究权重改动量下限",
+            "value": 0.04,
+            "display": ""
+          },
+          {
+            "label": "本研究权重改动量上限",
+            "value": 0.39,
+            "display": ""
+          }
+        ]
+      },
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "aihot-selected:hvw8vgsunz0boqvvgue1ujs3l",
+          "name": "Microsoft Research 博客（RSS）",
+          "type": "aggregator",
+          "url": "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/",
+          "publishedAt": "2026-12-14T17:01:03.000Z",
+          "title": "Microsoft 研究发现 Claude Opus 5.5 仅改 0.04–0.39% 权重即可移除 Qwen3-14B 与 Qwen3.5-27B 的拒绝行为，但 Fool's Gold 防御仍然有效",
+          "authority": 76,
+          "sourcePriority": 96,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://aihot.news/items/hvw8vgsunz0boqvvgue1ujs3l",
+            "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/"
+          ]
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-14T17:01:03.000Z",
+        "endedAt": "2026-12-14T17:17:06.302Z",
+        "current": 68,
+        "peak": 68,
+        "history": [
+          {
+            "at": "2026-12-14T17:01:03.000Z",
+            "label": "12/15 01:01",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-14T17:17:06.302Z",
+            "label": "12/15 01:17",
+            "value": 68,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "aa149d83f937d6ab",
+      "normalizedUrl": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct",
+      "originalUrl": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/",
+      "titleOriginal": "Google&#8217;s new Gemini agent takes on Muse and Instinct",
+      "summaryOriginal": "Google is making the new Gemini agent available to users in the U.S., Canada, Australia, and South Korea.",
+      "originalLanguage": "en",
+      "author": "Ivan Mehta",
+      "category": "business",
+      "sourceType": "media",
+      "authority": 82,
+      "sourcePriority": 78,
+      "images": [],
+      "resourceLinks": [],
+      "publishedAt": "2026-12-14T17:00:00.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "industry",
+      "evidenceLevel": "unverified",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "techcrunch-ai",
+          "name": "TechCrunch AI",
+          "type": "media",
+          "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/",
+          "publishedAt": "2026-12-14T17:00:00.000Z",
+          "title": "Google&#8217;s new Gemini agent takes on Muse and Instinct",
+          "authority": 82,
+          "sourcePriority": 78,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": []
+        }
+      ],
+      "importance": 55,
+      "importanceReasonZh": "谷歌将 Gemini 智能体推向四个国家，显示其智能体产品进入区域化落地阶段，但来源信息有限，缺少功能细节与定价等关键事实。",
+      "importanceReasonEn": "Google is rolling out its Gemini agent to four countries, signaling a regional launch phase for its agent product, but the source is limited and lacks feature details or pricing.",
+      "scoringMode": "ai",
+      "titleZh": "谷歌推出新 Gemini 智能体，对标 Muse 与 Instinct",
+      "titleEn": "Google's new Gemini agent takes on Muse and Instinct",
+      "summaryZh": "谷歌正在向美国、加拿大、澳大利亚和韩国的用户开放新的 Gemini 智能体。",
+      "summaryEn": "Google is making the new Gemini agent available to users in the U.S., Canada, Australia, and South Korea.",
+      "keywords": [
+        "Gemini agent",
+        "Google",
+        "Muse",
+        "Instinct",
+        "AI agent launch"
+      ],
+      "topics": [
+        "Gemini",
+        "AI agents",
+        "Google",
+        "product launch"
+      ],
+      "models": [
+        "Gemini"
+      ],
+      "detailZh": "据 TechCrunch AI 报道，谷歌正在推出新的 Gemini 智能体，并将其定位为与 Muse 和 Instinct 竞争的产品。报道称，该智能体目前面向美国、加拿大、澳大利亚和韩国的用户开放。\n\n这是目前来源中可确认的全部核心事实：产品名称为 Gemini 智能体，覆盖四个国家，且被描述为对标 Muse 与 Instinct。报道未披露该智能体的具体功能、底层模型版本、定价方式、是否分阶段开放或与现有 Gemini 产品的关系。\n\n从时间线看，该消息发布于 2026 年 12 月 14 日，属于产品发布类新闻。由于来源材料非常有限，关于其能力边界、与竞品的实际差异以及用户可用范围之外的限制，均无法从现有信息中确认。",
+      "keyPointsZh": [
+        "谷歌推出新的 Gemini 智能体，定位为对标 Muse 和 Instinct。",
+        "该智能体面向美国、加拿大、澳大利亚和韩国用户开放。",
+        "来源未披露具体功能、定价或底层模型版本。"
+      ],
+      "impactZh": "这表明谷歌正在把智能体产品从概念推进到多国用户可用阶段，智能体赛道的竞争进一步加剧；但由于缺少功能与定价信息，其实际市场影响仍待观察。",
+      "readerImpactZh": "",
+      "userImpactZh": "位于美国、加拿大、澳大利亚和韩国的用户将可以尝试新的 Gemini 智能体；其他地区用户是否可用、以及具体能完成哪些任务，来源未作说明。",
+      "howItWorksZh": "",
+      "interpretationZh": "已报道的事实是：谷歌推出 Gemini 智能体，并在四个国家开放，且被描述为对标 Muse 与 Instinct。合理推断是，这属于谷歌智能体产品的区域化发布动作；但该智能体的具体能力、技术实现和商业模式在来源中均未说明，无法进一步判断。",
+      "limitationsZh": "来源信息非常有限：未说明智能体的具体功能、底层模型、定价、开放方式（全量或分批）、与现有 Gemini 产品的关系，也未提供 Muse 与 Instinct 的对比细节。",
+      "actionStepsZh": [],
+      "detailCompleteness": "limited",
+      "visual": null,
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "techcrunch-ai",
+          "name": "TechCrunch AI",
+          "type": "media",
+          "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/",
+          "publishedAt": "2026-12-14T17:00:00.000Z",
+          "title": "Google&#8217;s new Gemini agent takes on Muse and Instinct",
+          "authority": 82,
+          "sourcePriority": 78,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": []
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-14T17:00:00.000Z",
+        "endedAt": "2026-12-14T17:17:06.302Z",
+        "current": 55,
+        "peak": 55,
+        "history": [
+          {
+            "at": "2026-12-14T17:00:00.000Z",
+            "label": "12/15 01:00",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-14T17:17:06.302Z",
+            "label": "12/15 01:17",
+            "value": 55,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "8b46455bbf20d22f",
+      "normalizedUrl": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+      "originalUrl": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+      "titleOriginal": "Suno 发布 v6.1 和 v6.1-wild 音乐模型",
+      "summaryOriginal": "Suno 向订阅用户推出 v6.1，并在其基础上提供探索空间更大的 v6.1-wild，两个模型都基于与 WMG、BMG 和 Believe 合作开发的 v6 构建。v6.1 针对社区反馈改进了长歌曲的保真度和人声清晰度，减少 stem 串音，更好地遵循长提示词、MIDI 条件输入和括号中的 production cues；v6.1-wild 则在器乐、音色和旋律上变化更多，更适合边缘曲风。",
+      "originalLanguage": "zh",
+      "author": "Suno：Blog（网页）",
+      "category": "models",
+      "sourceType": "aggregator",
+      "authority": 76,
+      "sourcePriority": 96,
+      "images": [],
+      "resourceLinks": [
+        "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37",
+        "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration"
+      ],
+      "publishedAt": "2026-12-14T16:53:00.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": "2026-12-14T15:28:03.388Z",
+      "contentType": "official",
+      "evidenceLevel": "primary",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37"
+      },
+      "sources": [
+        {
+          "id": "aihot-selected:ev9g69z9olqfe5llgm7rdbn37",
+          "name": "Suno：Blog（网页）",
+          "type": "aggregator",
+          "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+          "publishedAt": "2026-12-14T16:53:00.000Z",
+          "title": "Suno 发布 v6.1 和 v6.1-wild 音乐模型",
+          "authority": 76,
+          "sourcePriority": 96,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37",
+            "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration"
+          ]
+        }
+      ],
+      "importance": 72,
+      "importanceReasonZh": "这是 Suno 主力音乐生成模型的迭代更新，直接面向订阅用户，改进了长歌曲质量、人声清晰度和提示词遵循能力，并新增面向边缘曲风的 wild 变体，对音乐生成用户有实际使用价值。",
+      "importanceReasonEn": "This is an iteration of Suno's flagship music generation model, released directly to subscribers, improving long-song quality, vocal clarity and prompt adherence, and adding a wild variant for niche genres, with practical value for music generation users.",
+      "scoringMode": "ai",
+      "titleZh": "Suno 发布 v6.1 和 v6.1-wild 音乐模型",
+      "titleEn": "Suno Releases v6.1 and v6.1-wild Music Models",
+      "summaryZh": "Suno 向订阅用户推出 v6.1，并在其基础上提供探索空间更大的 v6.1-wild，两个模型都基于与 WMG、BMG 和 Believe 合作开发的 v6 构建。v6.1 针对社区反馈改进了长歌曲的保真度和人声清晰度，减少 stem 串音，更好地遵循长提示词、MIDI 条件输入和括号中的 production cues；v6.1-wild 则在器乐、音色和旋律上变化更多，更适合边缘曲风。",
+      "summaryEn": "Suno has released v6.1 to subscribers and, on top of it, a more exploratory v6.1-wild. Both models are built on v6, which was developed in collaboration with WMG, BMG and Believe. v6.1 improves long-song fidelity and vocal clarity based on community feedback, reduces stem bleed, and better follows long prompts, MIDI conditioning and parenthetical production cues; v6.1-wild offers more variation in instrumentation, timbre and melody and is better suited to niche genres.",
+      "keywords": [
+        "Suno",
+        "v6.1",
+        "v6.1-wild",
+        "音乐生成",
+        "MIDI",
+        "stem",
+        "提示词"
+      ],
+      "topics": [
+        "音乐生成",
+        "生成式AI",
+        "模型更新"
+      ],
+      "models": [
+        "Suno v6.1",
+        "Suno v6.1-wild",
+        "Suno v6"
+      ],
+      "detailZh": "Suno 发布了 v6.1 音乐模型，并向订阅用户开放；同时推出了基于 v6.1 的 v6.1-wild 变体。两个模型都构建在 v6 之上，而 v6 是 Suno 与 WMG、BMG 和 Believe 合作开发的版本。\n\n根据 Suno 的说明，v6.1 主要针对社区反馈进行了改进：提升了长歌曲的保真度和人声清晰度，减少了 stem 之间的串音，并且更好地遵循长提示词、MIDI 条件输入以及括号中的 production cues（制作提示）。\n\nv6.1-wild 则定位为探索空间更大的版本，在器乐、音色和旋律上提供更多变化，更适合边缘曲风。\n\n目前公开信息集中在模型能力与适用场景上，未披露具体的技术架构、参数规模或定价细节。",
+      "keyPointsZh": [
+        "Suno 向订阅用户推出 v6.1，并同时提供 v6.1-wild 变体。",
+        "两个模型均基于与 WMG、BMG 和 Believe 合作开发的 v6 构建。",
+        "v6.1 改进了长歌曲保真度和人声清晰度，减少 stem 串音。",
+        "v6.1 更好地遵循长提示词、MIDI 条件输入和括号中的 production cues。",
+        "v6.1-wild 在器乐、音色和旋律上变化更多，更适合边缘曲风。"
+      ],
+      "impactZh": "此次更新提升了 Suno 主力模型在长歌曲、人声和提示词控制方面的表现，并提供了面向实验性曲风的 wild 选项，有助于订阅用户更精细地控制生成结果。",
+      "readerImpactZh": "",
+      "userImpactZh": "使用 Suno 的订阅用户可以直接切换到 v6.1 获得更清晰的人声和更少串音的长歌曲，并在需要更多变化或边缘曲风时使用 v6.1-wild；依赖长提示词、MIDI 输入或括号制作提示的创作者会受益于更好的遵循度。",
+      "howItWorksZh": "",
+      "interpretationZh": "已报道的事实是：Suno 发布了 v6.1 和 v6.1-wild，二者基于 v6，并列出若干改进点。可以合理推断，v6.1 更偏向稳定、可控的生成质量，而 v6.1-wild 更偏向多样性和实验性；但具体实现方式和改进幅度未在来源中说明。",
+      "limitationsZh": "来源未披露模型架构、参数规模、定价、可用地区或具体基准测试数据；改进效果主要来自官方描述，尚无独立评测验证。",
+      "actionStepsZh": [
+        "订阅用户可在 Suno 中尝试切换到 v6.1，用于长歌曲、人声清晰度和 MIDI 条件输入场景。",
+        "需要更多器乐、音色和旋律变化或制作边缘曲风时，可尝试 v6.1-wild。",
+        "使用长提示词或括号中的 production cues 时，可对比 v6.1 与旧版本的遵循效果。"
+      ],
+      "detailCompleteness": "summary",
+      "visual": null,
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "aihot-selected:ev9g69z9olqfe5llgm7rdbn37",
+          "name": "Suno：Blog（网页）",
+          "type": "aggregator",
+          "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+          "publishedAt": "2026-12-14T16:53:00.000Z",
+          "title": "Suno 发布 v6.1 和 v6.1-wild 音乐模型",
+          "authority": 76,
+          "sourcePriority": 96,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://aihot.news/items/ev9g69z9olqfe5llgm7rdbn37",
+            "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration"
+          ]
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-14T16:53:00.000Z",
+        "endedAt": "2026-12-14T17:17:06.302Z",
+        "current": 65,
+        "peak": 65,
+        "history": [
+          {
+            "at": "2026-12-14T16:53:00.000Z",
+            "label": "12/15 00:53",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-14T17:17:06.302Z",
+            "label": "12/15 01:17",
+            "value": 65,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "52ba0a28ce81dd40",
+      "normalizedUrl": "https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control",
+      "originalUrl": "https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/",
+      "titleOriginal": "DeepSeek&#039;s V4.1-Flash-1214 update speeds up agents with parallel tool calls and expanded computer control",
+      "summaryOriginal": "Deepseek is updating V4.1-Flash with parallel tool calls that it says should help agents complete tasks much faster. Despite a big jump in benchmark scores, the model still trails the leading proprietary models by a substantial margin, and the gap may even be widening a little. But Deepseek's prices remain well below those of its Western competitors in some cases. The article DeepSeek&#039;s V4.1-Flash-1214 update speeds up agents with parallel tool calls and expanded computer control appeared first on The Decoder .",
+      "originalLanguage": "en",
+      "author": "Matthias Bastian",
+      "category": "models",
+      "sourceType": "media",
+      "authority": 84,
+      "sourcePriority": 82,
+      "images": [
+        "https://the-decoder.com/wp-content/uploads/2026/06/deepseek_red_whale.png"
+      ],
+      "resourceLinks": [
+        "https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/",
+        "https://the-decoder.com",
+        "http://the-decoder.com/wp-content/uploads/2026/12/deepseek_41_3D-1.mp4",
+        "http://the-decoder.com/wp-content/uploads/2026/12/deepseek_41_3D-2.mp4"
+      ],
+      "publishedAt": "2026-12-14T16:07:19.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "industry",
+      "evidenceLevel": "unverified",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "the-decoder",
+          "name": "The Decoder AI",
+          "type": "media",
+          "url": "https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/",
+          "publishedAt": "2026-12-14T16:07:19.000Z",
+          "title": "DeepSeek&#039;s V4.1-Flash-1214 update speeds up agents with parallel tool calls and expanded computer control",
+          "authority": 84,
+          "sourcePriority": 82,
+          "publishedPrecision": "minute",
+          "images": [
+            "https://the-decoder.com/wp-content/uploads/2026/06/deepseek_red_whale.png"
+          ],
+          "resourceLinks": [
+            "https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/",
+            "https://the-decoder.com",
+            "http://the-decoder.com/wp-content/uploads/2026/12/deepseek_41_3D-1.mp4",
+            "http://the-decoder.com/wp-content/uploads/2026/12/deepseek_41_3D-2.mp4"
+          ]
+        }
+      ],
+      "importance": 62,
+      "importanceReasonZh": "该更新直接针对智能体执行效率，加入并行工具调用并扩展计算机控制能力，同时以低价策略参与竞争，对关注智能体落地与成本控制的团队具有参考价值；但来源为二手报道，缺乏官方细节与可验证数据。",
+      "importanceReasonEn": "The update directly targets agent execution efficiency with parallel tool calls and expanded computer control, while competing on low pricing, making it relevant to teams focused on agent deployment and cost control; however, the source is secondary reporting without official details or verifiable d",
+      "scoringMode": "ai",
+      "titleZh": "DeepSeek V4.1-Flash-1214 更新：并行工具调用与扩展的计算机控制加速智能体",
+      "titleEn": "DeepSeek's V4.1-Flash-1214 update speeds up agents with parallel tool calls and expanded computer control",
+      "summaryZh": "DeepSeek 正在更新 V4.1-Flash，加入并行工具调用功能，据称可帮助智能体更快完成任务。尽管基准测试分数大幅提升，该模型仍明显落后于领先的专有模型，差距甚至可能略有扩大。但在某些情况下，DeepSeek 的价格仍远低于西方竞争对手。",
+      "summaryEn": "Deepseek is updating V4.1-Flash with parallel tool calls that it says should help agents complete tasks much faster. Despite a big jump in benchmark scores, the model still trails the leading proprietary models by a substantial margin, and the gap may even be widening a little. But Deepseek's prices remain well below those of its Western competitors in some cases.",
+      "keywords": [
+        "DeepSeek",
+        "V4.1-Flash",
+        "并行工具调用",
+        "计算机控制",
+        "智能体",
+        "基准测试",
+        "价格"
+      ],
+      "topics": [
+        "智能体",
+        "工具调用",
+        "计算机控制",
+        "模型更新",
+        "定价"
+      ],
+      "models": [
+        "DeepSeek V4.1-Flash-1214"
+      ],
+      "detailZh": "据 The Decoder AI 报道，DeepSeek 正在对 V4.1-Flash 进行更新，版本标识为 V4.1-Flash-1214。此次更新的核心是加入并行工具调用能力，DeepSeek 表示这将帮助智能体显著更快地完成任务。同时，更新还扩展了计算机控制能力，使模型在需要操作计算机环境的智能体场景中具备更广的适用范围。\n\n报道指出，尽管该模型在基准测试中的分数出现大幅跃升，但它仍明显落后于领先的专有模型，且差距甚至可能略有扩大。这意味着性能提升并未改变其相对头部闭源模型的竞争位置。\n\n在价格方面，报道称 DeepSeek 的定价在某些情况下仍远低于西方竞争对手，延续了以低价参与竞争的策略。\n\n需要说明的是，上述信息来自 The Decoder AI 的报道，输入材料未提供具体的基准测试名称、分数、价格数值或官方发布说明，因此相关性能与价格对比的细节无法进一步核实。",
+      "keyPointsZh": [
+        "DeepSeek 更新 V4.1-Flash（版本标识 V4.1-Flash-1214），加入并行工具调用以加速智能体任务完成。",
+        "更新扩展了计算机控制能力，适用于需要操作计算机环境的智能体场景。",
+        "基准测试分数大幅提升，但模型仍明显落后于领先的专有模型，差距可能略有扩大。",
+        "在某些情况下，DeepSeek 的价格仍远低于西方竞争对手。"
+      ],
+      "impactZh": "该更新表明 DeepSeek 正将竞争重点放在智能体执行效率与计算机控制能力上，同时维持低价策略。这有助于降低智能体应用的部署成本，但性能上仍与头部专有模型存在明显差距，短期内难以改变高端市场的竞争格局。",
+      "readerImpactZh": "",
+      "userImpactZh": "对于使用 DeepSeek 构建智能体的开发者和团队，并行工具调用有望缩短多步骤任务的执行时间，扩展的计算机控制能力可支持更多需要操作计算机环境的自动化场景；低价策略也有助于控制调用成本。但需注意该模型在基准测试中仍落后于领先专有模型，对性能要求高的任务可能需要评估实际效果。",
+      "howItWorksZh": "",
+      "interpretationZh": "报道事实：DeepSeek 更新 V4.1-Flash，加入并行工具调用并扩展计算机控制，基准分数大幅提升但仍落后于领先专有模型，价格在某些情况下远低于西方竞争对手。合理推断：并行工具调用通过同时发起多个工具请求来减少智能体任务的串行等待时间，从而提升整体速度；但具体实现机制、支持的并行度以及计算机控制的具体范围，输入材料均未说明。",
+      "limitationsZh": "输入材料为二手报道，未提供官方发布说明、具体基准测试名称与分数、价格数值、并行工具调用的技术细节或计算机控制能力的范围。差距“可能略有扩大”的表述本身带有不确定性，相关性能与价格对比无法独立核实。",
+      "actionStepsZh": [
+        "关注 DeepSeek 官方发布说明，核实 V4.1-Flash-1214 的并行工具调用与计算机控制的具体能力范围。",
+        "在智能体工作流中测试并行工具调用对多步骤任务耗时的实际影响。",
+        "结合自身任务对性能的要求，评估该模型与领先专有模型在效果和成本之间的取舍。"
+      ],
+      "detailCompleteness": "summary",
+      "visual": null,
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "the-decoder",
+          "name": "The Decoder AI",
+          "type": "media",
+          "url": "https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/",
+          "publishedAt": "2026-12-14T16:07:19.000Z",
+          "title": "DeepSeek&#039;s V4.1-Flash-1214 update speeds up agents with parallel tool calls and expanded computer control",
+          "authority": 84,
+          "sourcePriority": 82,
+          "publishedPrecision": "minute",
+          "images": [
+            "https://the-decoder.com/wp-content/uploads/2026/06/deepseek_red_whale.png"
+          ],
+          "resourceLinks": [
+            "https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/",
+            "https://the-decoder.com",
+            "http://the-decoder.com/wp-content/uploads/2026/12/deepseek_41_3D-1.mp4",
+            "http://the-decoder.com/wp-content/uploads/2026/12/deepseek_41_3D-2.mp4"
+          ]
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-14T16:07:19.000Z",
+        "endedAt": "2026-12-14T17:17:06.302Z",
+        "current": 59,
+        "peak": 59,
+        "history": [
+          {
+            "at": "2026-12-14T16:07:19.000Z",
+            "label": "12/15 00:07",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-14T16:42:12.651Z",
+            "label": "12/15 00:42",
+            "value": 37,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-14T17:17:06.302Z",
+            "label": "12/15 01:17",
+            "value": 59,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    }
+  ]
+}
