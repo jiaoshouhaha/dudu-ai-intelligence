@@ -1,0 +1,1366 @@
+{
+  "generatedAt": "2026-12-16T06:49:59.688Z",
+  "date": "2026-12-16",
+  "items": [
+    {
+      "id": "603302508d064f5e",
+      "normalizedUrl": "https://simonwillison.net/2026/Dec/16/datasette",
+      "originalUrl": "https://simonwillison.net/2026/Dec/16/datasette/",
+      "titleOriginal": "datasette 1.0a49",
+      "summaryOriginal": "Release: datasette 1.0a49 I covered the biggest feature in this release in this advent video a couple of days ago: column extraction, allowing you to select one or more columns in a table and extract them out to another table, referenced by a foreign key. The release also features a new API explorer - try that out here - as well as an improved system for tracking and then debugging permission checks. Datasette tracks the 200 most recent permission checks that were performed, so users with the permissions-debug permission can debug permissions policies. This interface was pretty noisy, since a page might run dozens of permission checks just for things like seeing if the user should have a visible \"edit\" button or not. Datasette core now marks permission checks as \"used\" when they gate a real action that the user has performed - like updating or deleting a row. Plugins can then use the new request_permission_checks() hook to take custom actions against the list of checks used during a request. Tags: datasette , annotated-release-notes",
+      "originalLanguage": "en",
+      "author": "",
+      "category": "products",
+      "sourceType": "practitioner",
+      "authority": 90,
+      "sourcePriority": 90,
+      "images": [],
+      "resourceLinks": [
+        "https://github.com/simonw/datasette/releases/tag/1.0a49",
+        "https://simonwillison.net/2026/Dec/14/refactoring-tables/",
+        "https://latest.datasette.io/-/api",
+        "https://docs.datasette.io/en/latest/plugin_hooks.html#request-permission-checks-datasette-request-checks-status-code",
+        "https://simonwillison.net/tags/datasette",
+        "https://simonwillison.net/tags/annotated-release-notes"
+      ],
+      "publishedAt": "2026-12-16T05:30:37.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "official",
+      "evidenceLevel": "primary",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2026/Dec/16/datasette/",
+          "publishedAt": "2026-12-16T05:30:37.000Z",
+          "title": "datasette 1.0a49",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://github.com/simonw/datasette/releases/tag/1.0a49",
+            "https://simonwillison.net/2026/Dec/14/refactoring-tables/",
+            "https://latest.datasette.io/-/api",
+            "https://docs.datasette.io/en/latest/plugin_hooks.html#request-permission-checks-datasette-request-checks-status-code",
+            "https://simonwillison.net/tags/datasette",
+            "https://simonwillison.net/tags/annotated-release-notes"
+          ]
+        }
+      ],
+      "importance": 55,
+      "importanceReasonZh": "这是 Datasette 1.0 预发布系列中的一个版本，包含列提取这一重要数据建模功能、API 浏览器以及权限调试机制的实质性改进，对使用 Datasette 的开发者有直接价值，但影响范围限于该工具的用户群体。",
+      "importanceReasonEn": "This is a release in the Datasette 1.0 pre-release series with a significant data-modeling feature (column extraction), an API explorer, and substantive improvements to permission debugging. It is directly valuable to Datasette developers but its impact is limited to that user base.",
+      "scoringMode": "ai",
+      "titleZh": "datasette 1.0a49 发布：列提取、API 浏览器与权限调试改进",
+      "titleEn": "datasette 1.0a49 Released: Column Extraction, API Explorer, and Permission Debugging Improvements",
+      "summaryZh": "Datasette 1.0a49 版本发布，主要新增列提取功能（可将表中一列或多列提取到另一张表并通过外键引用）、新的 API 浏览器，以及改进的权限检查跟踪与调试系统。Datasette 会记录最近 200 次权限检查，拥有 permissions-debug 权限的用户可借此调试权限策略；核心现在会将真正用于门控用户实际操作（如更新或删除行）的权限检查标记为“已使用”，插件可通过新的 request_permission_checks() 钩子对请求期间使用的检查列表采取自定义操作。",
+      "summaryEn": "Datasette 1.0a49 is released with column extraction (select one or more columns in a table and extract them to another table referenced by a foreign key), a new API explorer, and an improved system for tracking and debugging permission checks. Datasette tracks the 200 most recent permission checks, and users with the permissions-debug permission can debug permission policies. Core now marks permission checks as \"used\" when they gate a real action the user has performed, such as updating or deleting a row, and plugins can use the new request_permission_checks() hook to take custom actions against the list of checks used during a request.",
+      "keywords": [
+        "datasette",
+        "1.0a49",
+        "column extraction",
+        "API explorer",
+        "permission checks",
+        "request_permission_checks",
+        "permissions-debug"
+      ],
+      "topics": [
+        "datasette",
+        "release",
+        "permissions",
+        "api",
+        "plugins"
+      ],
+      "models": [],
+      "detailZh": "Datasette 发布了 1.0a49 版本。作者在几天前的 advent 视频中介绍了本次发布的最大功能——列提取（column extraction）：用户可以在表中选择一列或多列，将它们提取到另一张表中，并通过外键进行引用。\n\n该版本还包含一个新的 API 浏览器（API explorer），可供用户试用。\n\n此外，本次发布改进了权限检查的跟踪与调试系统。Datasette 会记录最近执行的 200 次权限检查，拥有 permissions-debug 权限的用户可以借此调试权限策略。作者指出，这一界面此前相当嘈杂，因为一个页面可能仅仅为了判断是否显示“编辑”按钮就执行数十次权限检查。\n\n为解决这一问题，Datasette 核心现在会在权限检查真正门控用户已执行的实际操作（例如更新或删除某一行）时，将其标记为“已使用”（used）。插件随后可以使用新的 request_permission_checks() 钩子，针对一次请求期间使用的检查列表采取自定义操作。",
+      "keyPointsZh": [
+        "新增列提取功能：可选择表中一列或多列提取到另一张表，并通过外键引用。",
+        "新增 API 浏览器，可供用户试用。",
+        "Datasette 记录最近 200 次权限检查，拥有 permissions-debug 权限的用户可调试权限策略。",
+        "核心会将门控真实用户操作（如更新或删除行）的权限检查标记为“已使用”。",
+        "插件可通过新的 request_permission_checks() 钩子对请求期间使用的检查列表采取自定义操作。"
+      ],
+      "impactZh": "列提取功能为 Datasette 用户提供了更便捷的数据规范化手段，API 浏览器降低了探索 API 的门槛，而权限检查的“已使用”标记与插件钩子则让权限调试从嘈杂的日志变为可操作的信号，有助于开发者排查权限策略问题。",
+      "readerImpactZh": "",
+      "userImpactZh": "使用 Datasette 的开发者可以借助列提取功能重构数据表结构，通过 API 浏览器快速探索接口，并利用 permissions-debug 权限和 request_permission_checks() 钩子更精准地调试权限策略，减少无关权限检查带来的干扰。",
+      "howItWorksZh": "列提取：在表中选择一列或多列，将其提取到另一张表，并通过外键建立引用关系。权限调试：Datasette 记录最近 200 次权限检查；当某次检查真正门控了用户执行的实际操作（如更新或删除行）时，核心将其标记为“已使用”；拥有 permissions-debug 权限的用户可查看这些检查以调试权限策略；插件可通过 request_permission_checks() 钩子获取一次请求期间使用的检查列表并采取自定义操作。",
+      "interpretationZh": "根据发布说明，本次更新的核心是列提取、API 浏览器和权限调试改进。权限检查此前因页面渲染时的大量检查（如判断是否显示编辑按钮）而显得嘈杂，新的“已使用”标记机制旨在区分真正门控操作的检查。以上均为发布说明中明确陈述的内容。",
+      "limitationsZh": "发布说明未提供列提取的具体操作步骤、API 浏览器的详细功能、request_permission_checks() 钩子的参数与返回值，以及权限检查记录的存储方式等细节，需查阅完整文档。",
+      "actionStepsZh": [
+        "升级到 datasette 1.0a49 以使用列提取和 API 浏览器。",
+        "为需要调试权限策略的用户授予 permissions-debug 权限。",
+        "在插件中实现 request_permission_checks() 钩子，以处理请求期间使用的权限检查列表。"
+      ],
+      "detailCompleteness": "summary",
+      "visual": null,
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2026/Dec/16/datasette/",
+          "publishedAt": "2026-12-16T05:30:37.000Z",
+          "title": "datasette 1.0a49",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://github.com/simonw/datasette/releases/tag/1.0a49",
+            "https://simonwillison.net/2026/Dec/14/refactoring-tables/",
+            "https://latest.datasette.io/-/api",
+            "https://docs.datasette.io/en/latest/plugin_hooks.html#request-permission-checks-datasette-request-checks-status-code",
+            "https://simonwillison.net/tags/datasette",
+            "https://simonwillison.net/tags/annotated-release-notes"
+          ]
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-16T05:30:37.000Z",
+        "endedAt": "2026-12-16T06:49:59.688Z",
+        "current": 55,
+        "peak": 55,
+        "history": [
+          {
+            "at": "2026-12-16T05:30:37.000Z",
+            "label": "12/16 13:30",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-16T06:10:18.344Z",
+            "label": "12/16 14:10",
+            "value": 35,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T06:49:59.688Z",
+            "label": "12/16 14:49",
+            "value": 55,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "846835537df51a80",
+      "normalizedUrl": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent",
+      "originalUrl": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+      "titleOriginal": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
+      "summaryOriginal": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15) Fly.io released Sprites 2.0 today - the upgraded version of their Sprites sandboxing product, which I first wrote about back in January . I've been looking for ways to add sandboxed code execution to Datasette Agent , to support things like importing arbitrary data and running data cleanup operations that can't be expressed using just SQL queries. Today's video is a demo of the brand new datasette-agent-sandbox-sprites plugin, the first backend for my planned general datasette-agent-sandbox abstraction. Disclaimer: Fly.io have sponsored my work in the past, but I am independently excited about Sprites and have not been compensated for this video. I don't do sponsored content. Tags: sandboxing , datasette , fly , datasette-agent",
+      "originalLanguage": "en",
+      "author": "",
+      "category": "tips",
+      "sourceType": "practitioner",
+      "authority": 90,
+      "sourcePriority": 90,
+      "images": [],
+      "resourceLinks": [
+        "https://datasette.io/videos/day-15-fly-sprites",
+        "https://fly.io/",
+        "https://fly.io/blog/sprites-2/",
+        "https://simonwillison.net/2026/Jan/9/sprites-dev/",
+        "https://agent.datasette.io/",
+        "https://github.com/datasette/datasette-agent-sandbox-sprites",
+        "https://github.com/datasette/datasette-agent-sandbox",
+        "https://simonwillison.net/tags/sandboxing",
+        "https://simonwillison.net/tags/datasette",
+        "https://simonwillison.net/tags/fly",
+        "https://simonwillison.net/tags/datasette-agent"
+      ],
+      "publishedAt": "2026-12-15T23:54:07.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "practical",
+      "evidenceLevel": "practitioner",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+          "publishedAt": "2026-12-15T23:54:07.000Z",
+          "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://datasette.io/videos/day-15-fly-sprites",
+            "https://fly.io/",
+            "https://fly.io/blog/sprites-2/",
+            "https://simonwillison.net/2026/Jan/9/sprites-dev/",
+            "https://agent.datasette.io/",
+            "https://github.com/datasette/datasette-agent-sandbox-sprites",
+            "https://github.com/datasette/datasette-agent-sandbox",
+            "https://simonwillison.net/tags/sandboxing",
+            "https://simonwillison.net/tags/datasette",
+            "https://simonwillison.net/tags/fly",
+            "https://simonwillison.net/tags/datasette-agent"
+          ]
+        }
+      ],
+      "importance": 62,
+      "importanceReasonZh": "该内容展示了一个可复用的沙箱抽象设计及其首个后端实现，对需要为 AI Agent 添加安全代码执行能力的数据工具开发者具有直接参考价值，且作者明确披露了利益关系。",
+      "importanceReasonEn": "It presents a reusable sandbox abstraction design with its first backend implementation, offering direct reference value for data-tool developers who need to add safe code execution to AI agents, with the author explicitly disclosing potential conflicts of interest.",
+      "scoringMode": "ai",
+      "titleZh": "使用 Fly Sprites 作为 Datasette Agent 的沙箱代码执行环境（Advent 第15天）",
+      "titleEn": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
+      "summaryZh": "Fly.io 今日发布 Sprites 2.0，这是其 Sprites 沙箱产品的升级版。Simon Willison 演示了全新的 datasette-agent-sandbox-sprites 插件，作为其计划中的通用 datasette-agent-sandbox 抽象的第一个后端，用于为 Datasette Agent 添加沙箱代码执行能力，以支持导入任意数据和执行无法仅用 SQL 表达的数据清理操作。",
+      "summaryEn": "Fly.io released Sprites 2.0 today, an upgraded version of its Sprites sandboxing product. Simon Willison demos the brand new datasette-agent-sandbox-sprites plugin, the first backend for his planned general datasette-agent-sandbox abstraction, adding sandboxed code execution to Datasette Agent for importing arbitrary data and running data cleanup operations that can't be expressed with SQL alone.",
+      "keywords": [
+        "Fly Sprites",
+        "Sprites 2.0",
+        "Datasette Agent",
+        "沙箱代码执行",
+        "datasette-agent-sandbox-sprites",
+        "数据导入",
+        "数据清理"
+      ],
+      "topics": [
+        "sandboxing",
+        "datasette",
+        "fly",
+        "datasette-agent",
+        "code-execution"
+      ],
+      "models": [],
+      "detailZh": "Fly.io 于今日发布 Sprites 2.0，这是其 Sprites 沙箱产品的升级版本。作者 Simon Willison 曾在今年一月首次介绍过 Sprites。\n\nWillison 一直在寻找为 Datasette Agent 添加沙箱代码执行能力的方法，以支持导入任意数据以及执行无法仅用 SQL 查询表达的数据清理操作。\n\n在今日的视频中，他演示了全新的 datasette-agent-sandbox-sprites 插件。该插件是他计划中的通用 datasette-agent-sandbox 抽象的第一个后端，意味着未来可以接入其他沙箱执行环境。\n\n作者声明：Fly.io 过去曾赞助过他的工作，但他对 Sprites 的兴奋是独立的，并未因该视频获得报酬，且他不做赞助内容。",
+      "keyPointsZh": [
+        "Fly.io 发布 Sprites 2.0，为其 Sprites 沙箱产品的升级版。",
+        "Simon Willison 演示了 datasette-agent-sandbox-sprites 插件，为 Datasette Agent 提供沙箱代码执行能力。",
+        "该插件是计划中的通用 datasette-agent-sandbox 抽象的第一个后端。",
+        "用途包括导入任意数据和执行无法仅用 SQL 表达的数据清理操作。",
+        "作者声明未因该视频获得报酬，且不做赞助内容。"
+      ],
+      "impactZh": "该演示为 AI Agent 工具链提供了一种将代码执行隔离到沙箱的可行模式，并展示了通过抽象层支持多后端的架构思路，有助于推动数据工具在安全前提下扩展非 SQL 操作能力。",
+      "readerImpactZh": "",
+      "userImpactZh": "对于使用 Datasette Agent 的开发者，该插件提供了一种在沙箱中执行代码的途径，可用于导入任意数据和执行复杂数据清理；通用抽象的设计也便于未来切换或扩展沙箱后端。",
+      "howItWorksZh": "Datasette Agent 通过 datasette-agent-sandbox-sprites 插件将代码执行委托给 Fly Sprites 沙箱环境。该插件实现了一个通用的 datasette-agent-sandbox 抽象接口，使 Agent 能够在隔离环境中运行无法仅用 SQL 表达的操作，例如导入任意数据和数据清理。具体配置与调用细节在视频演示中展示，文本来源未提供可复现的步骤或代码。",
+      "interpretationZh": "已报道的事实是：Fly.io 发布了 Sprites 2.0，Willison 演示了 datasette-agent-sandbox-sprites 插件，并说明它是通用沙箱抽象的第一个后端。合理推断是：该设计旨在让 Datasette Agent 安全地执行非 SQL 操作，并为未来接入其他沙箱后端留出空间。",
+      "limitationsZh": "文本来源仅为视频简介，未包含具体配置、代码示例或性能数据；Sprites 2.0 的具体新特性未在文本中详述；插件的成熟度和通用抽象的完整范围尚不明确。",
+      "actionStepsZh": [
+        "观看演示视频以了解 datasette-agent-sandbox-sprites 插件的具体用法。",
+        "关注 datasette-agent-sandbox 通用抽象的后续进展，以便未来接入其他沙箱后端。"
+      ],
+      "detailCompleteness": "summary",
+      "visual": null,
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+          "publishedAt": "2026-12-15T23:54:07.000Z",
+          "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://datasette.io/videos/day-15-fly-sprites",
+            "https://fly.io/",
+            "https://fly.io/blog/sprites-2/",
+            "https://simonwillison.net/2026/Jan/9/sprites-dev/",
+            "https://agent.datasette.io/",
+            "https://github.com/datasette/datasette-agent-sandbox-sprites",
+            "https://github.com/datasette/datasette-agent-sandbox",
+            "https://simonwillison.net/tags/sandboxing",
+            "https://simonwillison.net/tags/datasette",
+            "https://simonwillison.net/tags/fly",
+            "https://simonwillison.net/tags/datasette-agent"
+          ]
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-15T23:54:07.000Z",
+        "endedAt": "2026-12-16T06:49:59.688Z",
+        "current": 59,
+        "peak": 59,
+        "history": [
+          {
+            "at": "2026-12-15T23:54:07.000Z",
+            "label": "12/16 07:54",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-16T00:53:31.669Z",
+            "label": "12/16 08:53",
+            "value": 20,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T01:52:56.339Z",
+            "label": "12/16 09:52",
+            "value": 27,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T02:52:21.009Z",
+            "label": "12/16 10:52",
+            "value": 33,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T03:51:45.678Z",
+            "label": "12/16 11:51",
+            "value": 40,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T04:51:10.348Z",
+            "label": "12/16 12:51",
+            "value": 46,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T05:50:35.018Z",
+            "label": "12/16 13:50",
+            "value": 53,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T06:49:59.688Z",
+            "label": "12/16 14:49",
+            "value": 59,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "a7a8d60a7c5cf62b",
+      "normalizedUrl": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites",
+      "originalUrl": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/",
+      "titleOriginal": "datasette-agent-sandbox-sprites 0.1a0",
+      "summaryOriginal": "Release: datasette-agent-sandbox-sprites 0.1a0 A new plugin for Datasette Agent that lets your agent sessions execute code in a sandbox powered by Fly's new Sprites 2.0 . See today's video demo for details. Tags: datasette-agent , datasette , fly , sandboxing",
+      "originalLanguage": "en",
+      "author": "",
+      "category": "tips",
+      "sourceType": "practitioner",
+      "authority": 90,
+      "sourcePriority": 90,
+      "images": [],
+      "resourceLinks": [
+        "https://github.com/datasette/datasette-agent-sandbox-sprites/releases/tag/0.1a0",
+        "https://agent.datasette.io/",
+        "https://fly.io/blog/sprites-2/",
+        "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+        "https://simonwillison.net/tags/datasette-agent",
+        "https://simonwillison.net/tags/datasette",
+        "https://simonwillison.net/tags/fly",
+        "https://simonwillison.net/tags/sandboxing",
+        "https://github.com/datasette/datasette-agent-sandbox/releases/tag/0.1a0",
+        "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/"
+      ],
+      "publishedAt": "2026-12-15T22:58:14.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "opensource",
+      "evidenceLevel": "primary",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/",
+          "publishedAt": "2026-12-15T22:58:14.000Z",
+          "title": "datasette-agent-sandbox-sprites 0.1a0",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://github.com/datasette/datasette-agent-sandbox-sprites/releases/tag/0.1a0",
+            "https://agent.datasette.io/",
+            "https://fly.io/blog/sprites-2/",
+            "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+            "https://simonwillison.net/tags/datasette-agent",
+            "https://simonwillison.net/tags/datasette",
+            "https://simonwillison.net/tags/fly",
+            "https://simonwillison.net/tags/sandboxing"
+          ]
+        },
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/",
+          "publishedAt": "2026-12-15T22:50:58.000Z",
+          "title": "datasette-agent-sandbox 0.1a0",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://github.com/datasette/datasette-agent-sandbox/releases/tag/0.1a0",
+            "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/",
+            "https://simonwillison.net/tags/datasette-agent",
+            "https://simonwillison.net/tags/sandboxing",
+            "https://simonwillison.net/tags/datasette"
+          ]
+        }
+      ],
+      "importance": 55,
+      "importanceReasonZh": "这是 Datasette Agent 生态中的首个沙箱执行插件，为智能体提供隔离的代码运行环境，对使用 Datasette 构建数据智能体的开发者有直接实用价值，但版本仍为 0.1a0 早期阶段。",
+      "importanceReasonEn": "This is an early sandbox-execution plugin for the Datasette Agent ecosystem, giving agents an isolated code runtime; it is directly useful to developers building data agents with Datasette, though it is still at 0.1a0.",
+      "scoringMode": "ai",
+      "titleZh": "datasette-agent-sandbox-sprites 0.1a0 发布",
+      "titleEn": "datasette-agent-sandbox-sprites 0.1a0",
+      "summaryZh": "Datasette Agent 的新插件 datasette-agent-sandbox-sprites 0.1a0 发布，可让智能体会话在由 Fly 的 Sprites 2.0 驱动的沙箱中执行代码。",
+      "summaryEn": "Release: datasette-agent-sandbox-sprites 0.1a0 — a new plugin for Datasette Agent that lets agent sessions execute code in a sandbox powered by Fly's new Sprites 2.0.",
+      "keywords": [
+        "datasette-agent",
+        "datasette",
+        "fly",
+        "sandboxing",
+        "Sprites 2.0"
+      ],
+      "topics": [
+        "Datasette",
+        "AI Agent",
+        "代码沙箱",
+        "Fly.io"
+      ],
+      "models": [],
+      "detailZh": "Simon Willison 发布了 datasette-agent-sandbox-sprites 0.1a0，这是一个面向 Datasette Agent 的新插件。根据发布说明，该插件让智能体会话能够在沙箱中执行代码，而沙箱由 Fly 新推出的 Sprites 2.0 提供支持。\n\nDatasette Agent 是 Datasette 生态中用于构建智能体会话的组件，此前智能体若要运行代码，需要自行解决隔离与执行环境问题。该插件把 Fly 的 Sprites 2.0 接入为执行后端，使代码运行被限制在沙箱内。\n\n发布信息同时提到当天有一段视频演示可供查看细节，但输入材料未包含演示内容、安装方式或配置参数。版本号 0.1a0 表明这是早期 alpha 版本，接口与行为可能变化。",
+      "keyPointsZh": [
+        "datasette-agent-sandbox-sprites 0.1a0 是 Datasette Agent 的新插件",
+        "插件让智能体会话在沙箱中执行代码",
+        "沙箱由 Fly 的 Sprites 2.0 提供支持",
+        "发布说明提到当天有视频演示，但材料未包含具体内容",
+        "版本号为 0.1a0，属于早期 alpha 阶段"
+      ],
+      "impactZh": "该插件把沙箱代码执行能力带入 Datasette Agent，降低了构建数据智能体时自行搭建隔离执行环境的成本，也体现了 Fly Sprites 2.0 作为智能体沙箱后端的应用方向。",
+      "readerImpactZh": "",
+      "userImpactZh": "使用 Datasette Agent 的开发者可以通过该插件让智能体在隔离环境中运行代码，减少直接在本机或主进程执行代码的风险；但需注意这是 0.1a0 早期版本，配置与稳定性尚未充分验证。",
+      "howItWorksZh": "",
+      "interpretationZh": "已报道的事实是：该插件为 Datasette Agent 提供基于 Fly Sprites 2.0 的沙箱代码执行能力，并处于 0.1a0 版本。合理推断是：它把代码执行从智能体主流程中隔离出来，适合需要运行生成代码的数据分析场景；但具体隔离机制、资源限制和接入方式在现有材料中未说明。",
+      "limitationsZh": "输入材料仅为简短的发布说明，未提供安装方法、配置参数、沙箱隔离机制、资源限制或安全模型；视频演示内容未包含在内；0.1a0 为早期 alpha 版本，功能与接口可能变动。",
+      "actionStepsZh": [
+        "关注该插件的发布说明与配套视频演示以了解接入方式",
+        "在 Datasette Agent 项目中评估是否需要用沙箱隔离智能体生成的代码",
+        "由于是 0.1a0 早期版本，先在非生产环境试用"
+      ],
+      "detailCompleteness": "summary",
+      "visual": null,
+      "processingError": null,
+      "reportCount": 2,
+      "reportTimeline": [
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/",
+          "publishedAt": "2026-12-15T22:58:14.000Z",
+          "title": "datasette-agent-sandbox-sprites 0.1a0",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://github.com/datasette/datasette-agent-sandbox-sprites/releases/tag/0.1a0",
+            "https://agent.datasette.io/",
+            "https://fly.io/blog/sprites-2/",
+            "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+            "https://simonwillison.net/tags/datasette-agent",
+            "https://simonwillison.net/tags/datasette",
+            "https://simonwillison.net/tags/fly",
+            "https://simonwillison.net/tags/sandboxing"
+          ]
+        },
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/",
+          "publishedAt": "2026-12-15T22:50:58.000Z",
+          "title": "datasette-agent-sandbox 0.1a0",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://github.com/datasette/datasette-agent-sandbox/releases/tag/0.1a0",
+            "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/",
+            "https://simonwillison.net/tags/datasette-agent",
+            "https://simonwillison.net/tags/sandboxing",
+            "https://simonwillison.net/tags/datasette"
+          ]
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-15T22:58:14.000Z",
+        "endedAt": "2026-12-16T06:49:59.688Z",
+        "current": 81,
+        "peak": 81,
+        "history": [
+          {
+            "at": "2026-12-15T22:58:14.000Z",
+            "label": "12/16 06:58",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-15T23:57:12.211Z",
+            "label": "12/16 07:57",
+            "value": 35,
+            "reports": 2
+          },
+          {
+            "at": "2026-12-16T00:56:10.422Z",
+            "label": "12/16 08:56",
+            "value": 41,
+            "reports": 2
+          },
+          {
+            "at": "2026-12-16T01:55:08.633Z",
+            "label": "12/16 09:55",
+            "value": 48,
+            "reports": 2
+          },
+          {
+            "at": "2026-12-16T02:54:06.844Z",
+            "label": "12/16 10:54",
+            "value": 54,
+            "reports": 2
+          },
+          {
+            "at": "2026-12-16T03:53:05.055Z",
+            "label": "12/16 11:53",
+            "value": 61,
+            "reports": 2
+          },
+          {
+            "at": "2026-12-16T04:52:03.266Z",
+            "label": "12/16 12:52",
+            "value": 67,
+            "reports": 2
+          },
+          {
+            "at": "2026-12-16T05:51:01.477Z",
+            "label": "12/16 13:51",
+            "value": 74,
+            "reports": 2
+          },
+          {
+            "at": "2026-12-16T06:49:59.688Z",
+            "label": "12/16 14:49",
+            "value": 81,
+            "reports": 2
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "c4885579cb69c9c4",
+      "normalizedUrl": "https://simonwillison.net/2026/Dec/15/datasette-secrets",
+      "originalUrl": "https://simonwillison.net/2026/Dec/15/datasette-secrets/",
+      "titleOriginal": "datasette-secrets 0.3a1",
+      "summaryOriginal": "Release: datasette-secrets 0.3a1 This plugin allows you to manage secrets (API keys and suchlike) directly in the Datasette instance, storing them as encrypted values in your internal.db database. The new release fixes one minor bug and upgrades the UI. Tags: datasette",
+      "originalLanguage": "en",
+      "author": "",
+      "category": "opensource",
+      "sourceType": "practitioner",
+      "authority": 90,
+      "sourcePriority": 90,
+      "images": [
+        "https://static.simonwillison.net/static/2026/datasette-secrets-ui.webp"
+      ],
+      "resourceLinks": [
+        "https://github.com/datasette/datasette-secrets/releases/tag/0.3a1",
+        "https://simonwillison.net/tags/datasette"
+      ],
+      "publishedAt": "2026-12-15T22:27:05.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "opensource",
+      "evidenceLevel": "primary",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2026/Dec/15/datasette-secrets/",
+          "publishedAt": "2026-12-15T22:27:05.000Z",
+          "title": "datasette-secrets 0.3a1",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [
+            "https://static.simonwillison.net/static/2026/datasette-secrets-ui.webp"
+          ],
+          "resourceLinks": [
+            "https://github.com/datasette/datasette-secrets/releases/tag/0.3a1",
+            "https://simonwillison.net/tags/datasette"
+          ]
+        }
+      ],
+      "importance": 35,
+      "importanceReasonZh": "这是一次小版本插件更新，仅包含一个 bug 修复和界面升级，影响范围限于使用 Datasette 并需要管理机密的用户，属于实用但影响面较窄的开源工具更新。",
+      "importanceReasonEn": "This is a minor plugin release containing only one bug fix and a UI upgrade. Its impact is limited to Datasette users who need to manage secrets, making it a practical but narrow open-source tool update.",
+      "scoringMode": "ai",
+      "titleZh": "datasette-secrets 0.3a1 发布",
+      "titleEn": "datasette-secrets 0.3a1",
+      "summaryZh": "Datasette 插件 datasette-secrets 发布 0.3a1 版本，允许在 Datasette 实例中直接管理 API 密钥等机密信息，并将其以加密值形式存储在内部数据库 internal.db 中。本次更新修复了一个小 bug 并升级了界面。",
+      "summaryEn": "Release of datasette-secrets 0.3a1. This plugin lets you manage secrets such as API keys directly inside a Datasette instance, storing them as encrypted values in the internal.db database. The release fixes one minor bug and upgrades the UI.",
+      "keywords": [
+        "datasette-secrets",
+        "Datasette",
+        "API keys",
+        "encrypted storage",
+        "internal.db",
+        "plugin release"
+      ],
+      "topics": [
+        "datasette",
+        "secrets-management",
+        "plugins"
+      ],
+      "models": [],
+      "detailZh": "Datasette 插件 datasette-secrets 发布了 0.3a1 版本。该插件的作用是让用户可以直接在 Datasette 实例中管理机密信息，例如 API 密钥等，并将这些机密以加密值的形式存储在实例内部的 internal.db 数据库中。\n\n根据发布说明，本次 0.3a1 版本包含两项变更：修复了一个小 bug，以及对用户界面进行了升级。\n\n该插件归属于 Datasette 生态，标签为 datasette。发布信息由 Simon Willison 提供，发布时间为 2026 年 12 月 15 日。\n\n由于这是 alpha 版本且发布说明非常简短，除上述内容外没有更多关于具体 bug 内容、界面改动细节或加密实现方式的公开信息。",
+      "keyPointsZh": [
+        "datasette-secrets 发布 0.3a1 版本，属于 alpha 预发布版本。",
+        "插件允许在 Datasette 实例中直接管理 API 密钥等机密信息。",
+        "机密以加密值形式存储在内部数据库 internal.db 中。",
+        "本次更新修复了一个小 bug 并升级了用户界面。"
+      ],
+      "impactZh": "该更新为 Datasette 用户提供了一种在实例内部集中管理 API 密钥等机密的插件方案，并改善了使用体验，但作为小版本更新，其整体影响范围有限。",
+      "readerImpactZh": "",
+      "userImpactZh": "对于在 Datasette 实例中需要管理 API 密钥等机密的开发者和团队，该插件提供了将机密加密存储在 internal.db 中的方式；0.3a1 版本修复了一个小 bug 并升级了界面，但作为 alpha 版本，建议在非关键环境中评估使用。",
+      "howItWorksZh": "",
+      "interpretationZh": "已报告的事实是：datasette-secrets 0.3a1 发布，修复了一个小 bug 并升级了界面，插件将机密以加密值存储在 internal.db 中。合理推断：该版本属于 alpha 阶段的迭代更新，适合关注 Datasette 机密管理能力的用户试用，但发布说明未披露具体 bug 和界面改动内容。",
+      "limitationsZh": "发布说明非常简短，未说明修复的具体 bug 内容、界面升级的细节、所使用的加密方式或密钥管理机制；0.3a1 为 alpha 版本，稳定性和兼容性尚未得到充分验证。",
+      "actionStepsZh": [
+        "如需要在 Datasette 实例中管理 API 密钥等机密，可查看 datasette-secrets 0.3a1 的发布说明并评估是否试用。",
+        "由于是 alpha 版本，建议先在非生产环境中测试，再决定是否用于正式实例。"
+      ],
+      "detailCompleteness": "summary",
+      "visual": null,
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2026/Dec/15/datasette-secrets/",
+          "publishedAt": "2026-12-15T22:27:05.000Z",
+          "title": "datasette-secrets 0.3a1",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [
+            "https://static.simonwillison.net/static/2026/datasette-secrets-ui.webp"
+          ],
+          "resourceLinks": [
+            "https://github.com/datasette/datasette-secrets/releases/tag/0.3a1",
+            "https://simonwillison.net/tags/datasette"
+          ]
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-15T22:27:05.000Z",
+        "endedAt": "2026-12-16T06:49:59.688Z",
+        "current": 44,
+        "peak": 44,
+        "history": [
+          {
+            "at": "2026-12-15T22:27:05.000Z",
+            "label": "12/16 06:27",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-15T23:22:57.743Z",
+            "label": "12/16 07:22",
+            "value": 17,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T00:18:50.486Z",
+            "label": "12/16 08:18",
+            "value": 21,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T01:14:43.229Z",
+            "label": "12/16 09:14",
+            "value": 24,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T02:10:35.972Z",
+            "label": "12/16 10:10",
+            "value": 28,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T03:06:28.715Z",
+            "label": "12/16 11:06",
+            "value": 31,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T04:02:21.458Z",
+            "label": "12/16 12:02",
+            "value": 34,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T04:58:14.201Z",
+            "label": "12/16 12:58",
+            "value": 38,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T05:54:06.944Z",
+            "label": "12/16 13:54",
+            "value": 41,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T06:49:59.688Z",
+            "label": "12/16 14:49",
+            "value": 44,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "29b8e9413da11665",
+      "normalizedUrl": "https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price",
+      "originalUrl": "https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/",
+      "titleOriginal": "Deepseek&#039;s newest model beat rivals on hacking performance and price",
+      "summaryOriginal": "Deepseek V4.1 Flash 1214 tops the Blackbox Arena leaderboard. The open-weights model solved 37 of 100 hacking tasks, beating Amazon's Ergo 1.0 and Anthropic's Claude Opus 5. At $1.08 per solution, it's also the cheapest model in the ranking. It didn't refuse a single request on safety grounds. The article Deepseek&#039;s newest model beat rivals on hacking performance and price appeared first on The Decoder .",
+      "originalLanguage": "en",
+      "author": "Matthias Bastian",
+      "category": "models",
+      "sourceType": "media",
+      "authority": 84,
+      "sourcePriority": 82,
+      "images": [
+        "https://the-decoder.com/wp-content/uploads/2026/12/deepseek_whale_cyber.png"
+      ],
+      "resourceLinks": [
+        "https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/",
+        "https://the-decoder.com"
+      ],
+      "publishedAt": "2026-12-15T18:47:30.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "benchmark",
+      "evidenceLevel": "unverified",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "the-decoder",
+          "name": "The Decoder AI",
+          "type": "media",
+          "url": "https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/",
+          "publishedAt": "2026-12-15T18:47:30.000Z",
+          "title": "Deepseek&#039;s newest model beat rivals on hacking performance and price",
+          "authority": 84,
+          "sourcePriority": 82,
+          "publishedPrecision": "minute",
+          "images": [
+            "https://the-decoder.com/wp-content/uploads/2026/12/deepseek_whale_cyber.png"
+          ],
+          "resourceLinks": [
+            "https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/",
+            "https://the-decoder.com"
+          ]
+        }
+      ],
+      "importance": 72,
+      "importanceReasonZh": "该消息显示一个开放权重模型在黑客类任务基准上同时取得性能领先和最低成本，并报告零安全拒绝，这对模型能力评测、成本竞争和安全对齐讨论都有参考价值。但来源为单一媒体报道，缺少完整榜单数据与独立验证。",
+      "importanceReasonEn": "The report indicates an open-weights model leading a hacking-task benchmark while also being the cheapest, with zero safety refusals reported. This is relevant to model capability evaluation, cost competition and safety alignment discussions, though it comes from a single media report without full l",
+      "scoringMode": "ai",
+      "titleZh": "DeepSeek 最新模型在黑客任务性能与价格上击败对手",
+      "titleEn": "Deepseek's newest model beat rivals on hacking performance and price",
+      "summaryZh": "DeepSeek V4.1 Flash 1214 登顶 Blackbox Arena 排行榜。该开放权重模型在 100 项黑客任务中解决了 37 项，击败亚马逊的 Ergo 1.0 和 Anthropic 的 Claude Opus 5。其每个解决方案成本为 1.08 美元，也是榜单中最便宜的模型。它没有因安全原因拒绝任何请求。",
+      "summaryEn": "Deepseek V4.1 Flash 1214 tops the Blackbox Arena leaderboard. The open-weights model solved 37 of 100 hacking tasks, beating Amazon's Ergo 1.0 and Anthropic's Claude Opus 5. At $1.08 per solution, it's also the cheapest model in the ranking. It didn't refuse a single request on safety grounds.",
+      "keywords": [
+        "DeepSeek",
+        "Blackbox Arena",
+        "黑客任务",
+        "开放权重",
+        "模型价格",
+        "安全拒绝"
+      ],
+      "topics": [
+        "模型评测",
+        "网络安全",
+        "开放权重模型",
+        "成本效率"
+      ],
+      "models": [
+        "DeepSeek V4.1 Flash 1214",
+        "Amazon Ergo 1.0",
+        "Anthropic Claude Opus 5"
+      ],
+      "detailZh": "据 The Decoder AI 报道，DeepSeek 的新模型 V4.1 Flash 1214 登上了 Blackbox Arena 排行榜首位。该榜单以黑客类任务为评测内容，报道称该模型在 100 项任务中成功解决了 37 项。\n\n报道指出，这一成绩超过了亚马逊的 Ergo 1.0 和 Anthropic 的 Claude Opus 5。DeepSeek V4.1 Flash 1214 被描述为开放权重模型，即其权重可被外部获取和使用。\n\n在成本方面，报道称该模型每个解决方案的成本为 1.08 美元，是榜单中最便宜的模型。报道还提到，该模型没有因安全原因拒绝任何请求。\n\n目前公开信息仅来自这一篇报道，未提供完整排行榜、各对手的具体得分、任务构成或评测方法细节，因此相关结论仍需结合原始榜单和独立复现来理解。",
+      "keyPointsZh": [
+        "DeepSeek V4.1 Flash 1214 登顶 Blackbox Arena 黑客任务排行榜。",
+        "该模型在 100 项黑客任务中解决了 37 项，报道称超过 Amazon Ergo 1.0 和 Anthropic Claude Opus 5。",
+        "该模型为开放权重模型，每个解决方案成本 1.08 美元，是榜单中最便宜的。",
+        "报道称该模型未因安全原因拒绝任何请求。"
+      ],
+      "impactZh": "如果报道属实，这表明开放权重模型可以在特定高风险任务基准上同时具备性能与成本优势，可能加剧模型厂商在能力、价格和安全策略上的竞争，也会引发对黑客类能力评测与安全拒绝机制的讨论。",
+      "readerImpactZh": "",
+      "userImpactZh": "对开发者和团队而言，该报道提示在黑客类或安全相关任务中，开放权重模型可能提供更低的单次解决成本；但零安全拒绝也意味着在敏感场景部署时需要自行增加防护与审核措施。",
+      "howItWorksZh": "",
+      "interpretationZh": "报道事实是：DeepSeek V4.1 Flash 1214 在 Blackbox Arena 上排名第一，解决 37/100 项任务，单次解决成本 1.08 美元，且未拒绝请求。合理推断是：该模型在黑客类任务上具有较强能力和价格竞争力，但其安全行为需要额外关注。由于缺少完整榜单和方法说明，不能据此推断其在其他任务上的整体表现。",
+      "limitationsZh": "信息仅来自单一媒体报道，未提供完整排行榜、对手具体分数、任务类型、评测环境、成本计算方式及安全拒绝的判定标准；37/100 的成绩和 1.08 美元成本均未经过独立验证。",
+      "actionStepsZh": [
+        "查阅 Blackbox Arena 原始排行榜，核对各模型的具体得分与任务构成。",
+        "在敏感或安全相关场景使用该模型前，自行测试其拒绝行为并配置额外安全防护。",
+        "结合自身任务复现成本与成功率，再评估是否采用该模型。"
+      ],
+      "detailCompleteness": "summary",
+      "visual": {
+        "type": "metrics",
+        "titleZh": "数据对比",
+        "unit": "",
+        "noteZh": "",
+        "insightZh": "该模型在 100 项黑客任务中解决 37 项，单次解决成本为 1.08 美元；报道称这两项指标分别领先和低于榜单对手。",
+        "data": [
+          {
+            "label": "解决任务数（/100）",
+            "value": 37,
+            "display": ""
+          },
+          {
+            "label": "每个解决方案成本（美元）",
+            "value": 1.08,
+            "display": ""
+          }
+        ]
+      },
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "the-decoder",
+          "name": "The Decoder AI",
+          "type": "media",
+          "url": "https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/",
+          "publishedAt": "2026-12-15T18:47:30.000Z",
+          "title": "Deepseek&#039;s newest model beat rivals on hacking performance and price",
+          "authority": 84,
+          "sourcePriority": 82,
+          "publishedPrecision": "minute",
+          "images": [
+            "https://the-decoder.com/wp-content/uploads/2026/12/deepseek_whale_cyber.png"
+          ],
+          "resourceLinks": [
+            "https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/",
+            "https://the-decoder.com"
+          ]
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-15T18:47:30.000Z",
+        "endedAt": "2026-12-16T06:49:59.688Z",
+        "current": 65,
+        "peak": 65,
+        "history": [
+          {
+            "at": "2026-12-15T18:47:30.000Z",
+            "label": "12/16 02:47",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-15T19:53:10.880Z",
+            "label": "12/16 03:53",
+            "value": 19,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-15T20:58:51.761Z",
+            "label": "12/16 04:58",
+            "value": 23,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-15T22:04:32.642Z",
+            "label": "12/16 06:04",
+            "value": 28,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-15T23:10:13.522Z",
+            "label": "12/16 07:10",
+            "value": 32,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T00:15:54.403Z",
+            "label": "12/16 08:15",
+            "value": 37,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T01:21:35.284Z",
+            "label": "12/16 09:21",
+            "value": 42,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T02:27:16.165Z",
+            "label": "12/16 10:27",
+            "value": 46,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T03:32:57.045Z",
+            "label": "12/16 11:32",
+            "value": 51,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T04:38:37.926Z",
+            "label": "12/16 12:38",
+            "value": 56,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T05:44:18.807Z",
+            "label": "12/16 13:44",
+            "value": 60,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T06:49:59.688Z",
+            "label": "12/16 14:49",
+            "value": 65,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "470c3da240f30e89",
+      "normalizedUrl": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+      "originalUrl": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+      "titleOriginal": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+      "summaryOriginal": "",
+      "originalLanguage": "en",
+      "author": "",
+      "category": "opensource",
+      "sourceType": "official",
+      "authority": 94,
+      "sourcePriority": 95,
+      "images": [],
+      "resourceLinks": [],
+      "publishedAt": "2026-12-15T18:00:53.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "opensource",
+      "evidenceLevel": "unverified",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "huggingface",
+          "name": "Hugging Face",
+          "type": "official",
+          "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+          "publishedAt": "2026-12-15T18:00:53.000Z",
+          "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+          "authority": 94,
+          "sourcePriority": 95,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": []
+        }
+      ],
+      "importance": 55,
+      "importanceReasonZh": "该模型将表格上下文学习能力引入大语言模型，面向表格数据这一常见但处理难度较高的场景，且以开源形式在 Hugging Face 发布，对数据科学和 AI 应用团队具有潜在实用价值；但当前来源信息有限，缺少性能与使用细节。",
+      "importanceReasonEn": "The model brings tabular in-context learning to LLMs, targeting a common but challenging data modality, and is released as open source on Hugging Face, offering potential practical value for data science and AI application teams; however, source information is limited and lacks performance and usage",
+      "scoringMode": "ai",
+      "titleZh": "NVIDIA Kumo-Labs 表格语言预测模型将表格上下文学习引入大语言模型",
+      "titleEn": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+      "summaryZh": "NVIDIA 的 Kumo-Labs 表格语言预测模型在 Hugging Face 上发布，旨在让大语言模型具备表格上下文学习能力。",
+      "summaryEn": "NVIDIA's Kumo-Labs tabular language prediction model has been released on Hugging Face, aiming to bring tabular in-context learning capabilities to large language models.",
+      "keywords": [
+        "NVIDIA",
+        "Kumo-Labs",
+        "tabular language prediction",
+        "tabular in-context learning",
+        "LLM",
+        "Hugging Face"
+      ],
+      "topics": [
+        "tabular data",
+        "in-context learning",
+        "large language models",
+        "open-source models"
+      ],
+      "models": [
+        "Kumo-Labs Tabular Language Prediction Model"
+      ],
+      "detailZh": "NVIDIA 的 Kumo-Labs 表格语言预测模型（Tabular Language Prediction Model）已在 Hugging Face 上发布。根据现有信息，该模型的核心目标是将表格上下文学习（tabular in-context learning）能力引入大语言模型，使 LLM 能够直接处理表格类数据任务。\n\n表格数据广泛存在于企业业务、金融、科研和运营分析中，但传统上多依赖梯度提升树等专用模型，而大语言模型在结构化表格上的上下文学习能力一直是研究与应用关注的方向。Kumo-Labs 模型正是针对这一方向推出的开源模型。\n\n目前公开信息仅包含模型名称、发布平台和核心定位，尚未披露模型规模、训练数据、基准测试结果、许可证或具体调用方式等细节。因此，其实际效果、适用任务范围以及与现有表格模型的对比表现仍有待进一步验证。",
+      "keyPointsZh": [
+        "NVIDIA 的 Kumo-Labs 表格语言预测模型已在 Hugging Face 发布。",
+        "该模型定位为将表格上下文学习能力引入大语言模型。",
+        "模型以开源形式提供，面向表格数据相关任务。",
+        "当前公开信息有限，尚未披露性能指标、模型规模或使用细节。"
+      ],
+      "impactZh": "该发布表明大语言模型正在向表格数据这一结构化场景扩展，若模型效果得到验证，可能为表格预测、分析和自动化数据处理提供新的开源工具选择，并推动表格上下文学习方向的发展。",
+      "readerImpactZh": "",
+      "userImpactZh": "对 AI 开发者和数据团队而言，该模型提供了一个可探索的开源选项，可用于尝试让 LLM 直接处理表格数据任务；但在缺少基准测试和使用文档的情况下，建议先在小规模场景中验证效果，再考虑集成到生产流程。",
+      "howItWorksZh": "",
+      "interpretationZh": "可以确认的是，NVIDIA 在 Hugging Face 上发布了名为 Kumo-Labs 的表格语言预测模型，并将其定位为面向大语言模型的表格上下文学习方案。至于其具体架构、训练方式和实际性能，目前来源未提供，不能据此推断其效果优于现有表格模型。",
+      "limitationsZh": "当前来源信息非常有限，缺少模型参数规模、训练数据、基准测试结果、许可证、推理方式和实际使用案例；模型的实际性能与适用边界尚未经过独立验证。",
+      "actionStepsZh": [
+        "在 Hugging Face 上查看该模型的模型卡，确认许可证、输入输出格式和推荐用法。",
+        "在小规模表格任务上进行试点测试，并与现有表格模型进行对比。",
+        "关注后续是否发布基准测试结果和使用文档，再评估生产环境集成。"
+      ],
+      "detailCompleteness": "limited",
+      "visual": null,
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "huggingface",
+          "name": "Hugging Face",
+          "type": "official",
+          "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+          "publishedAt": "2026-12-15T18:00:53.000Z",
+          "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+          "authority": 94,
+          "sourcePriority": 95,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": []
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-15T18:00:53.000Z",
+        "endedAt": "2026-12-16T06:49:59.688Z",
+        "current": 55,
+        "peak": 55,
+        "history": [
+          {
+            "at": "2026-12-15T18:00:53.000Z",
+            "label": "12/16 02:00",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-15T19:10:48.153Z",
+            "label": "12/16 03:10",
+            "value": 18,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-15T20:20:43.306Z",
+            "label": "12/16 04:20",
+            "value": 22,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-15T21:30:38.460Z",
+            "label": "12/16 05:30",
+            "value": 25,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-15T22:40:33.613Z",
+            "label": "12/16 06:40",
+            "value": 29,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-15T23:50:28.767Z",
+            "label": "12/16 07:50",
+            "value": 33,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T01:00:23.920Z",
+            "label": "12/16 09:00",
+            "value": 37,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T02:10:19.074Z",
+            "label": "12/16 10:10",
+            "value": 40,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T03:20:14.227Z",
+            "label": "12/16 11:20",
+            "value": 44,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T04:30:09.381Z",
+            "label": "12/16 12:30",
+            "value": 48,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T05:40:04.534Z",
+            "label": "12/16 13:40",
+            "value": 52,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T06:49:59.688Z",
+            "label": "12/16 14:49",
+            "value": 55,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "e77b64fd43265927",
+      "normalizedUrl": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks",
+      "originalUrl": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+      "titleOriginal": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+      "summaryOriginal": "In a new analysis with Microsoft's AI for Good Lab, Copilot Fusion used an estimated 41% less energy per attempt than the runner-up on Terminal-Bench 4.1. The post How GitHub Copilot Fusion can save energy on coding agent tasks appeared first on The GitHub Blog .",
+      "originalLanguage": "en",
+      "author": "",
+      "category": "agent",
+      "sourceType": "official",
+      "authority": 94,
+      "sourcePriority": 94,
+      "images": [
+        "https://blog.github.com/media/blog/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/cost-and-energy-per-attempt.png",
+        "https://blog.github.com/media/blog/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/resolution-rate-versus-cost-and-energy.png",
+        "https://blog.github.com/media/blog/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/energy-equation.png"
+      ],
+      "resourceLinks": [
+        "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+        "https://blog.github.com",
+        "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+        "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#ref1",
+        "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#ref5",
+        "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#ref3",
+        "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#what-copilot-fusion-does",
+        "https://docs.github.com/en/copilot/concepts/models/copilot-fusion",
+        "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#ref4",
+        "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#the-results-lower-estimated-energy-and-the-best-performance",
+        "https://github.blog/news-insights/research/developers-want-more-efficient-software-heres-what-over-1000-github-users-told-us-they-need/",
+        "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#ref2"
+      ],
+      "publishedAt": "2026-12-15T16:00:00.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "benchmark",
+      "evidenceLevel": "primary",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "github-ai-blog",
+          "name": "GitHub AI & ML",
+          "type": "official",
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+          "publishedAt": "2026-12-15T16:00:00.000Z",
+          "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+          "authority": 94,
+          "sourcePriority": 94,
+          "publishedPrecision": "minute",
+          "images": [
+            "https://blog.github.com/media/blog/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/cost-and-energy-per-attempt.png",
+            "https://blog.github.com/media/blog/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/resolution-rate-versus-cost-and-energy.png",
+            "https://blog.github.com/media/blog/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/energy-equation.png"
+          ],
+          "resourceLinks": [
+            "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+            "https://blog.github.com",
+            "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+            "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#ref1",
+            "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#ref5",
+            "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#ref3",
+            "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#what-copilot-fusion-does",
+            "https://docs.github.com/en/copilot/concepts/models/copilot-fusion",
+            "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#ref4",
+            "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#the-results-lower-estimated-energy-and-the-best-performance",
+            "https://github.blog/news-insights/research/developers-want-more-efficient-software-heres-what-over-1000-github-users-told-us-they-need/",
+            "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#ref2"
+          ]
+        }
+      ],
+      "importance": 62,
+      "importanceReasonZh": "该分析首次将编码智能体的能耗作为与任务表现并列的评估维度，并给出可量化的对比结果，对关注智能体成本与可持续性的团队有参考价值。",
+      "importanceReasonEn": "The analysis treats energy use as an evaluation dimension alongside task performance for coding agents and provides a quantified comparison, which is useful for teams weighing agent cost and sustainability.",
+      "scoringMode": "ai",
+      "titleZh": "GitHub Copilot Fusion 如何在编码智能体任务中节省能源",
+      "titleEn": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+      "summaryZh": "GitHub 与微软 AI for Good Lab 的一项新分析显示，在 Terminal-Bench 4.1 上，Copilot Fusion 每次尝试的能耗估计比第二名低 41%。",
+      "summaryEn": "In a new analysis with Microsoft's AI for Good Lab, Copilot Fusion used an estimated 41% less energy per attempt than the runner-up on Terminal-Bench 4.1.",
+      "keywords": [
+        "GitHub Copilot Fusion",
+        "Terminal-Bench 4.1",
+        "能耗",
+        "编码智能体",
+        "微软 AI for Good Lab"
+      ],
+      "topics": [
+        "coding-agents",
+        "energy-efficiency",
+        "benchmarks",
+        "github-copilot"
+      ],
+      "models": [
+        "GitHub Copilot Fusion"
+      ],
+      "detailZh": "GitHub 发布了一篇分析文章，介绍 GitHub Copilot Fusion 在编码智能体任务中的能耗表现。该分析由 GitHub 与微软 AI for Good Lab 合作完成。\n\n文章给出的核心数据是：在 Terminal-Bench 4.1 基准上，Copilot Fusion 每次尝试的能耗估计比排名第二的方案低 41%。Terminal-Bench 是一个面向终端环境任务的基准，用于评估智能体在命令行场景下完成编码与操作任务的能力。\n\n需要说明的是，来源材料仅包含标题与摘要，未披露参与对比的其他方案名称、能耗的测量方法、样本规模或任务通过率等细节。因此，41% 这一数字应理解为该分析给出的估计值，而非经过独立复现的结论。\n\n从背景看，编码智能体通常需要多轮推理与工具调用，单次任务的算力消耗显著高于普通对话式使用，因此能耗逐渐成为评估智能体方案时的一个新维度。",
+      "keyPointsZh": [
+        "GitHub 与微软 AI for Good Lab 合作完成了这项能耗分析。",
+        "在 Terminal-Bench 4.1 上，Copilot Fusion 每次尝试的能耗估计比第二名低 41%。",
+        "Terminal-Bench 4.1 是面向终端任务的智能体基准。",
+        "来源未披露对比方案名称、测量方法与任务通过率等细节。"
+      ],
+      "impactZh": "该分析把能耗引入编码智能体的评估维度，提示业界在比较智能体方案时，除任务成功率外也应关注每次尝试的能源开销。",
+      "readerImpactZh": "",
+      "userImpactZh": "对使用或评估编码智能体的开发者和团队而言，这一结果提示在选型时可把每次尝试的能耗与成本纳入考量，但需注意该数据为估计值且缺少方法细节。",
+      "howItWorksZh": "",
+      "interpretationZh": "已报道的事实是：GitHub 与微软 AI for Good Lab 的分析称，Copilot Fusion 在 Terminal-Bench 4.1 上每次尝试的能耗估计比第二名低 41%。合理推断是：该结果可能与其在任务中减少无效尝试或工具调用有关，但来源未说明具体机制，因此这一推断无法证实。",
+      "limitationsZh": "来源仅有标题与摘要，未提供能耗测量方法、硬件与环境、样本量、任务通过率以及参与对比的其他方案名称；41% 为估计值，尚未见独立复现。",
+      "actionStepsZh": [],
+      "detailCompleteness": "summary",
+      "visual": null,
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "github-ai-blog",
+          "name": "GitHub AI & ML",
+          "type": "official",
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+          "publishedAt": "2026-12-15T16:00:00.000Z",
+          "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+          "authority": 94,
+          "sourcePriority": 94,
+          "publishedPrecision": "minute",
+          "images": [
+            "https://blog.github.com/media/blog/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/cost-and-energy-per-attempt.png",
+            "https://blog.github.com/media/blog/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/resolution-rate-versus-cost-and-energy.png",
+            "https://blog.github.com/media/blog/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/energy-equation.png"
+          ],
+          "resourceLinks": [
+            "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+            "https://blog.github.com",
+            "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+            "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#ref1",
+            "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#ref5",
+            "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#ref3",
+            "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#what-copilot-fusion-does",
+            "https://docs.github.com/en/copilot/concepts/models/copilot-fusion",
+            "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#ref4",
+            "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#the-results-lower-estimated-energy-and-the-best-performance",
+            "https://github.blog/news-insights/research/developers-want-more-efficient-software-heres-what-over-1000-github-users-told-us-they-need/",
+            "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#ref2"
+          ]
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-15T16:00:00.000Z",
+        "endedAt": "2026-12-16T06:49:59.688Z",
+        "current": 59,
+        "peak": 59,
+        "history": [
+          {
+            "at": "2026-12-15T16:00:00.000Z",
+            "label": "12/16 00:00",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-15T17:20:54.517Z",
+            "label": "12/16 01:20",
+            "value": 18,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-15T18:41:49.034Z",
+            "label": "12/16 02:41",
+            "value": 22,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-15T20:02:43.551Z",
+            "label": "12/16 04:02",
+            "value": 26,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-15T21:23:38.068Z",
+            "label": "12/16 05:23",
+            "value": 30,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-15T22:44:32.585Z",
+            "label": "12/16 06:44",
+            "value": 35,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T00:05:27.102Z",
+            "label": "12/16 08:05",
+            "value": 39,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T01:26:21.619Z",
+            "label": "12/16 09:26",
+            "value": 43,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T02:47:16.136Z",
+            "label": "12/16 10:47",
+            "value": 47,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T04:08:10.653Z",
+            "label": "12/16 12:08",
+            "value": 51,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T05:29:05.170Z",
+            "label": "12/16 13:29",
+            "value": 55,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-16T06:49:59.688Z",
+            "label": "12/16 14:49",
+            "value": 59,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    }
+  ]
+}
