@@ -1,7 +1,184 @@
 {
-  "generatedAt": "2026-12-18T19:43:24.993Z",
+  "generatedAt": "2026-12-18T23:36:31.094Z",
   "date": "2026-12-18",
   "items": [
+    {
+      "id": "c8b759bbf9024fbb",
+      "normalizedUrl": "https://simonwillison.net/2026/Dec/18/datasette-unsafe-root-for-all",
+      "originalUrl": "https://simonwillison.net/2026/Dec/18/datasette-unsafe-root-for-all/",
+      "titleOriginal": "datasette-unsafe-root-for-all 0.1a0",
+      "summaryOriginal": "Release: datasette-unsafe-root-for-all 0.1a0 A really simple Datasette plugin - here's the full implementation: from datasette import hookimpl @ hookimpl def actor_from_request (): return { \"id\" : \"root\" } I found myself wanting this for my local development servers - running this to get a root session for all requests is useful for testing new plugins: uvx --with datasette-unsafe-root-for-all datasette Tags: datasette , uv",
+      "originalLanguage": "en",
+      "author": "",
+      "category": "tips",
+      "sourceType": "practitioner",
+      "authority": 90,
+      "sourcePriority": 90,
+      "images": [],
+      "resourceLinks": [
+        "https://github.com/datasette/datasette-unsafe-root-for-all/releases/tag/0.1a0",
+        "https://simonwillison.net/tags/datasette",
+        "https://simonwillison.net/tags/uv"
+      ],
+      "publishedAt": "2026-12-18T15:33:37.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "opensource",
+      "evidenceLevel": "primary",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2026/Dec/18/datasette-unsafe-root-for-all/",
+          "publishedAt": "2026-12-18T15:33:37.000Z",
+          "title": "datasette-unsafe-root-for-all 0.1a0",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://github.com/datasette/datasette-unsafe-root-for-all/releases/tag/0.1a0",
+            "https://simonwillison.net/tags/datasette",
+            "https://simonwillison.net/tags/uv"
+          ]
+        }
+      ],
+      "importance": 38,
+      "importanceReasonZh": "这是一个面向 Datasette 插件开发者的实用小工具，展示了如何用几行代码让本地开发服务器对所有请求授予 root 身份，便于测试新插件；但它明确标注为 unsafe，仅适用于本地开发场景，影响范围有限。",
+      "importanceReasonEn": "A small practical utility for Datasette plugin developers showing how a few lines can grant root identity to every request on a local dev server for testing new plugins. It is explicitly labeled unsafe and limited to local development, so its scope is narrow.",
+      "scoringMode": "ai",
+      "titleZh": "datasette-unsafe-root-for-all 0.1a0 发布",
+      "titleEn": "datasette-unsafe-root-for-all 0.1a0",
+      "summaryZh": "Simon Willison 发布了一个极简的 Datasette 插件 datasette-unsafe-root-for-all 0.1a0，其全部实现只是通过 hookimpl 定义 actor_from_request，让所有请求都返回 id 为 root 的 actor。作者表示这是为本地开发服务器准备的，用于在测试新插件时让每个请求都获得 root 会话，并给出了 uvx --with datasette-unsafe-root-for-all datasette 的运行方式。",
+      "summaryEn": "Simon Willison released datasette-unsafe-root-for-all 0.1a0, a minimal Datasette plugin whose entire implementation is an actor_from_request hookimpl that returns an actor with id \"root\" for every request. The author says it is intended for local development servers, to get a root session on all requests when testing new plugins, and shows running it via uvx --with datasette-unsafe-root-for-all datasette.",
+      "keywords": [
+        "datasette",
+        "datasette-unsafe-root-for-all",
+        "actor_from_request",
+        "uvx",
+        "本地开发",
+        "root 会话"
+      ],
+      "topics": [
+        "Datasette",
+        "插件开发",
+        "本地开发",
+        "权限测试"
+      ],
+      "models": [],
+      "detailZh": "Simon Willison 发布了名为 datasette-unsafe-root-for-all 的 Datasette 插件，版本号为 0.1a0。该插件的完整实现只有几行：从 datasette 导入 hookimpl，并用 @hookimpl 装饰一个 actor_from_request 函数，该函数直接返回 {\"id\": \"root\"}。\n\n在 Datasette 中，actor_from_request 钩子用于根据请求确定当前 actor（即请求所代表的用户身份）。这个插件让所有请求都被识别为 id 为 root 的 actor，因此每个请求都会获得 root 会话。\n\n作者说明，他是在本地开发服务器上需要这一功能：在测试新插件时，让所有请求都拥有 root 会话会很有用。文中给出的使用方式是 uvx --with datasette-unsafe-root-for-all datasette，即通过 uvx 临时安装该插件并启动 Datasette。\n\n插件名称中的 unsafe 表明它并不适合生产环境，其定位是本地开发与测试辅助工具。",
+      "keyPointsZh": [
+        "插件完整实现仅为通过 hookimpl 定义的 actor_from_request，返回 {\"id\": \"root\"}。",
+        "所有请求都会被识别为 root actor，从而获得 root 会话。",
+        "作者用途是在本地开发服务器上测试新插件。",
+        "可通过 uvx --with datasette-unsafe-root-for-all datasette 运行。",
+        "插件名称标注 unsafe，定位为本地开发辅助。"
+      ],
+      "impactZh": "它降低了 Datasette 插件开发者在本地测试权限相关功能时的门槛，无需手动配置登录或权限即可让所有请求以 root 身份运行；但由于会绕过身份区分，只适合本地开发环境。",
+      "readerImpactZh": "",
+      "userImpactZh": "对 Datasette 插件开发者而言，可以在本地开发服务器上直接以 root 会话测试新插件，省去配置认证的步骤；但不应在对外暴露或生产环境中使用。",
+      "howItWorksZh": "插件通过 Datasette 的 hookimpl 机制注册 actor_from_request 钩子。该钩子函数不检查请求内容，直接返回 {\"id\": \"root\"}，因此 Datasette 会把每个请求都视为 root actor。使用时通过 uvx --with datasette-unsafe-root-for-all datasette 启动，uvx 会临时安装该插件并运行 Datasette。",
+      "interpretationZh": "已报道的事实是：插件实现只有 actor_from_request 返回 root actor，作者说明其用途是本地开发测试，并给出了 uvx 运行命令。可以合理推断：由于所有请求都被视为同一 root 身份，该插件会消除请求之间的身份区分，因此不适合任何需要真实权限隔离的场景。",
+      "limitationsZh": "来源仅为作者发布的简短说明，未提供更多测试细节或兼容性信息；插件版本为 0.1a0 预发布版，且名称明确标注 unsafe，未说明在生产或共享环境中的风险细节。",
+      "actionStepsZh": [
+        "在本地开发环境中使用 uvx --with datasette-unsafe-root-for-all datasette 启动 Datasette，以便所有请求获得 root 会话。",
+        "仅在测试新插件等本地开发场景使用该插件，避免在对外暴露或生产环境中启用。"
+      ],
+      "detailCompleteness": "full",
+      "visual": null,
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2026/Dec/18/datasette-unsafe-root-for-all/",
+          "publishedAt": "2026-12-18T15:33:37.000Z",
+          "title": "datasette-unsafe-root-for-all 0.1a0",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://github.com/datasette/datasette-unsafe-root-for-all/releases/tag/0.1a0",
+            "https://simonwillison.net/tags/datasette",
+            "https://simonwillison.net/tags/uv"
+          ]
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-18T15:33:37.000Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
+        "current": 46,
+        "peak": 46,
+        "history": [
+          {
+            "at": "2026-12-18T15:33:37.000Z",
+            "label": "12/18 23:33",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-18T16:27:16.343Z",
+            "label": "12/19 00:27",
+            "value": 18,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T17:20:55.687Z",
+            "label": "12/19 01:20",
+            "value": 21,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T18:14:35.031Z",
+            "label": "12/19 02:14",
+            "value": 25,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T19:08:14.375Z",
+            "label": "12/19 03:08",
+            "value": 28,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T20:01:53.718Z",
+            "label": "12/19 04:01",
+            "value": 32,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T20:55:33.062Z",
+            "label": "12/19 04:55",
+            "value": 35,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T21:49:12.406Z",
+            "label": "12/19 05:49",
+            "value": 39,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T22:42:51.750Z",
+            "label": "12/19 06:42",
+            "value": 43,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
+            "value": 46,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
     {
       "id": "d6ec904a5160653a",
       "normalizedUrl": "https://the-decoder.com/personal-ai-agents-stumble-on-social-cues-and-honesty-in-scale-labs-new-psi-bench-tests",
@@ -114,7 +291,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-18T13:22:46.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 63,
         "peak": 63,
         "history": [
@@ -125,44 +302,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-18T14:17:08.713Z",
-            "label": "12/18 22:17",
-            "value": 21,
+            "at": "2026-12-18T14:18:33.735Z",
+            "label": "12/18 22:18",
+            "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:11:31.426Z",
-            "label": "12/18 23:11",
-            "value": 28,
+            "at": "2026-12-18T15:14:21.471Z",
+            "label": "12/18 23:14",
+            "value": 23,
             "reports": 1
           },
           {
-            "at": "2026-12-18T16:05:54.139Z",
-            "label": "12/19 00:05",
-            "value": 35,
+            "at": "2026-12-18T16:10:09.207Z",
+            "label": "12/19 00:10",
+            "value": 27,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:00:16.853Z",
-            "label": "12/19 01:00",
-            "value": 42,
+            "at": "2026-12-18T17:05:56.943Z",
+            "label": "12/19 01:05",
+            "value": 32,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:54:39.566Z",
-            "label": "12/19 01:54",
+            "at": "2026-12-18T18:01:44.679Z",
+            "label": "12/19 02:01",
+            "value": 36,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T18:57:32.414Z",
+            "label": "12/19 02:57",
+            "value": 41,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T19:53:20.150Z",
+            "label": "12/19 03:53",
+            "value": 45,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T20:49:07.886Z",
+            "label": "12/19 04:49",
             "value": 49,
             "reports": 1
           },
           {
-            "at": "2026-12-18T18:49:02.279Z",
-            "label": "12/19 02:49",
-            "value": 56,
+            "at": "2026-12-18T21:44:55.622Z",
+            "label": "12/19 05:44",
+            "value": 54,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T22:40:43.358Z",
+            "label": "12/19 06:40",
+            "value": 58,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 63,
             "reports": 1
           }
@@ -299,7 +500,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-18T11:49:29.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 65,
         "peak": 65,
         "history": [
@@ -310,50 +511,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-18T12:48:43.499Z",
-            "label": "12/18 20:48",
-            "value": 20,
+            "at": "2026-12-18T12:53:45.554Z",
+            "label": "12/18 20:53",
+            "value": 19,
             "reports": 1
           },
           {
-            "at": "2026-12-18T13:47:57.998Z",
-            "label": "12/18 21:47",
-            "value": 27,
+            "at": "2026-12-18T13:58:02.108Z",
+            "label": "12/18 21:58",
+            "value": 23,
             "reports": 1
           },
           {
-            "at": "2026-12-18T14:47:12.497Z",
-            "label": "12/18 22:47",
-            "value": 33,
+            "at": "2026-12-18T15:02:18.662Z",
+            "label": "12/18 23:02",
+            "value": 28,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:46:26.996Z",
-            "label": "12/18 23:46",
-            "value": 39,
+            "at": "2026-12-18T16:06:35.216Z",
+            "label": "12/19 00:06",
+            "value": 32,
             "reports": 1
           },
           {
-            "at": "2026-12-18T16:45:41.495Z",
-            "label": "12/19 00:45",
+            "at": "2026-12-18T17:10:51.770Z",
+            "label": "12/19 01:10",
+            "value": 37,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T18:15:08.324Z",
+            "label": "12/19 02:15",
+            "value": 42,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T19:19:24.878Z",
+            "label": "12/19 03:19",
             "value": 46,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:44:55.994Z",
-            "label": "12/19 01:44",
-            "value": 52,
+            "at": "2026-12-18T20:23:41.432Z",
+            "label": "12/19 04:23",
+            "value": 51,
             "reports": 1
           },
           {
-            "at": "2026-12-18T18:44:10.493Z",
-            "label": "12/19 02:44",
-            "value": 58,
+            "at": "2026-12-18T21:27:57.986Z",
+            "label": "12/19 05:27",
+            "value": 56,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T22:32:14.540Z",
+            "label": "12/19 06:32",
+            "value": 60,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 65,
             "reports": 1
           }
@@ -477,7 +696,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-18T11:05:32.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 55,
         "peak": 55,
         "history": [
@@ -488,56 +707,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-18T12:03:04.554Z",
-            "label": "12/18 20:03",
-            "value": 19,
+            "at": "2026-12-18T12:13:48.281Z",
+            "label": "12/18 20:13",
+            "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-18T13:00:37.109Z",
-            "label": "12/18 21:00",
-            "value": 23,
+            "at": "2026-12-18T13:22:04.562Z",
+            "label": "12/18 21:22",
+            "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-18T13:58:09.664Z",
-            "label": "12/18 21:58",
-            "value": 28,
+            "at": "2026-12-18T14:30:20.843Z",
+            "label": "12/18 22:30",
+            "value": 25,
             "reports": 1
           },
           {
-            "at": "2026-12-18T14:55:42.219Z",
-            "label": "12/18 22:55",
-            "value": 32,
+            "at": "2026-12-18T15:38:37.125Z",
+            "label": "12/18 23:38",
+            "value": 29,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:53:14.773Z",
-            "label": "12/18 23:53",
+            "at": "2026-12-18T16:46:53.406Z",
+            "label": "12/19 00:46",
+            "value": 33,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T17:55:09.687Z",
+            "label": "12/19 01:55",
             "value": 37,
             "reports": 1
           },
           {
-            "at": "2026-12-18T16:50:47.328Z",
-            "label": "12/19 00:50",
-            "value": 42,
+            "at": "2026-12-18T19:03:25.968Z",
+            "label": "12/19 03:03",
+            "value": 40,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:48:19.883Z",
-            "label": "12/19 01:48",
-            "value": 46,
+            "at": "2026-12-18T20:11:42.250Z",
+            "label": "12/19 04:11",
+            "value": 44,
             "reports": 1
           },
           {
-            "at": "2026-12-18T18:45:52.438Z",
-            "label": "12/19 02:45",
-            "value": 51,
+            "at": "2026-12-18T21:19:58.531Z",
+            "label": "12/19 05:19",
+            "value": 48,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T22:28:14.812Z",
+            "label": "12/19 06:28",
+            "value": 52,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 55,
             "reports": 1
           }
@@ -655,7 +886,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-18T10:39:24.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 55,
         "peak": 55,
         "history": [
@@ -666,62 +897,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-18T11:33:48.099Z",
-            "label": "12/18 19:33",
+            "at": "2026-12-18T11:50:02.826Z",
+            "label": "12/18 19:50",
             "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-18T12:28:12.198Z",
-            "label": "12/18 20:28",
+            "at": "2026-12-18T13:00:41.653Z",
+            "label": "12/18 21:00",
             "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-18T13:22:36.297Z",
-            "label": "12/18 21:22",
-            "value": 26,
+            "at": "2026-12-18T14:11:20.480Z",
+            "label": "12/18 22:11",
+            "value": 25,
             "reports": 1
           },
           {
-            "at": "2026-12-18T14:17:00.397Z",
-            "label": "12/18 22:17",
-            "value": 31,
+            "at": "2026-12-18T15:21:59.306Z",
+            "label": "12/18 23:21",
+            "value": 29,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:11:24.496Z",
-            "label": "12/18 23:11",
-            "value": 35,
+            "at": "2026-12-18T16:32:38.133Z",
+            "label": "12/19 00:32",
+            "value": 33,
             "reports": 1
           },
           {
-            "at": "2026-12-18T16:05:48.595Z",
-            "label": "12/19 00:05",
-            "value": 39,
+            "at": "2026-12-18T17:43:16.960Z",
+            "label": "12/19 01:43",
+            "value": 37,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:00:12.695Z",
-            "label": "12/19 01:00",
-            "value": 43,
+            "at": "2026-12-18T18:53:55.787Z",
+            "label": "12/19 02:53",
+            "value": 40,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:54:36.794Z",
-            "label": "12/19 01:54",
-            "value": 47,
+            "at": "2026-12-18T20:04:34.613Z",
+            "label": "12/19 04:04",
+            "value": 44,
             "reports": 1
           },
           {
-            "at": "2026-12-18T18:49:00.893Z",
-            "label": "12/19 02:49",
-            "value": 51,
+            "at": "2026-12-18T21:15:13.440Z",
+            "label": "12/19 05:15",
+            "value": 48,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T22:25:52.267Z",
+            "label": "12/19 06:25",
+            "value": 52,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 55,
             "reports": 1
           }
@@ -842,7 +1079,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-18T10:03:32.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 57,
         "peak": 57,
         "history": [
@@ -853,62 +1090,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-18T11:01:31.299Z",
-            "label": "12/18 19:01",
+            "at": "2026-12-18T11:17:26.463Z",
+            "label": "12/18 19:17",
             "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-18T11:59:30.598Z",
-            "label": "12/18 19:59",
-            "value": 23,
+            "at": "2026-12-18T12:31:20.926Z",
+            "label": "12/18 20:31",
+            "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-18T12:57:29.897Z",
-            "label": "12/18 20:57",
-            "value": 27,
+            "at": "2026-12-18T13:45:15.389Z",
+            "label": "12/18 21:45",
+            "value": 26,
             "reports": 1
           },
           {
-            "at": "2026-12-18T13:55:29.197Z",
-            "label": "12/18 21:55",
-            "value": 31,
+            "at": "2026-12-18T14:59:09.852Z",
+            "label": "12/18 22:59",
+            "value": 30,
             "reports": 1
           },
           {
-            "at": "2026-12-18T14:53:28.496Z",
-            "label": "12/18 22:53",
-            "value": 36,
+            "at": "2026-12-18T16:13:04.315Z",
+            "label": "12/19 00:13",
+            "value": 34,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:51:27.795Z",
-            "label": "12/18 23:51",
-            "value": 40,
+            "at": "2026-12-18T17:26:58.778Z",
+            "label": "12/19 01:26",
+            "value": 38,
             "reports": 1
           },
           {
-            "at": "2026-12-18T16:49:27.095Z",
-            "label": "12/19 00:49",
-            "value": 44,
+            "at": "2026-12-18T18:40:53.241Z",
+            "label": "12/19 02:40",
+            "value": 41,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:47:26.394Z",
-            "label": "12/19 01:47",
-            "value": 48,
+            "at": "2026-12-18T19:54:47.704Z",
+            "label": "12/19 03:54",
+            "value": 45,
             "reports": 1
           },
           {
-            "at": "2026-12-18T18:45:25.693Z",
-            "label": "12/19 02:45",
+            "at": "2026-12-18T21:08:42.167Z",
+            "label": "12/19 05:08",
+            "value": 49,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T22:22:36.630Z",
+            "label": "12/19 06:22",
             "value": 53,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 57,
             "reports": 1
           }
@@ -929,7 +1172,10 @@
       "authority": 100,
       "sourcePriority": 100,
       "images": [],
-      "resourceLinks": [],
+      "resourceLinks": [
+        "https://aihot.news/items/qevzbvp3o1jsc3ov820uxlxt0",
+        "https://openai.com/index/how-we-built-intelligent-ui"
+      ],
       "publishedAt": "2026-12-18T08:00:00.000Z",
       "publishedPrecision": "minute",
       "discoveredAt": null,
@@ -975,7 +1221,9 @@
         "客户端运行时",
         "原生渲染"
       ],
-      "models": [],
+      "models": [
+        "GPT / Codex"
+      ],
       "detailZh": "OpenAI 发布了一篇官方工程博客，介绍其在 ChatGPT 中构建“智能 UI”（Intelligent UI）的整体方案。根据摘要，该方案由四个核心部分组成：一种新的响应格式、一个服务端编译器、一个客户端运行时，以及平台原生渲染器。\n\n文章将智能 UI 描述为 ChatGPT 的一项能力，但摘要未展开具体产品形态或上线范围。从给出的组件看，系统的工作链路大致是：模型或服务端产出符合新响应格式的内容，服务端编译器对其进行处理，客户端运行时负责在 ChatGPT 客户端中执行或协调，最终由平台原生渲染器呈现为界面。\n\n需要说明的是，当前输入仅包含标题和摘要，没有提供各组件的工作细节、性能数据、支持的平台列表或发布时间线。因此，关于响应格式的具体结构、编译器如何转换内容、运行时如何与渲染器交互，以及智能 UI 在哪些场景可用，均无法从现有材料中确认。\n\n这篇博客的发布表明 OpenAI 正在将 ChatGPT 的输出从纯文本扩展到结构化、可交互的界面，并通过服务端与客户端分工来保证跨平台渲染。后续若有完整正文，可进一步补充实现细节与限制。",
       "keyPointsZh": [
         "OpenAI 官方博客介绍了 ChatGPT 智能 UI 的构建方式。",
@@ -1011,7 +1259,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-18T08:00:00.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 68,
         "peak": 68,
         "history": [
@@ -1022,68 +1270,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-18T09:03:56.817Z",
-            "label": "12/18 17:03",
+            "at": "2026-12-18T09:25:08.281Z",
+            "label": "12/18 17:25",
             "value": 19,
             "reports": 1
           },
           {
-            "at": "2026-12-18T10:07:53.635Z",
-            "label": "12/18 18:07",
+            "at": "2026-12-18T10:50:16.562Z",
+            "label": "12/18 18:50",
             "value": 24,
             "reports": 1
           },
           {
-            "at": "2026-12-18T11:11:50.452Z",
-            "label": "12/18 19:11",
+            "at": "2026-12-18T12:15:24.843Z",
+            "label": "12/18 20:15",
             "value": 29,
             "reports": 1
           },
           {
-            "at": "2026-12-18T12:15:47.270Z",
-            "label": "12/18 20:15",
+            "at": "2026-12-18T13:40:33.125Z",
+            "label": "12/18 21:40",
             "value": 34,
             "reports": 1
           },
           {
-            "at": "2026-12-18T13:19:44.087Z",
-            "label": "12/18 21:19",
+            "at": "2026-12-18T15:05:41.406Z",
+            "label": "12/18 23:05",
             "value": 39,
             "reports": 1
           },
           {
-            "at": "2026-12-18T14:23:40.905Z",
-            "label": "12/18 22:23",
+            "at": "2026-12-18T16:30:49.687Z",
+            "label": "12/19 00:30",
             "value": 44,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:27:37.722Z",
-            "label": "12/18 23:27",
+            "at": "2026-12-18T17:55:57.968Z",
+            "label": "12/19 01:55",
             "value": 48,
             "reports": 1
           },
           {
-            "at": "2026-12-18T16:31:34.540Z",
-            "label": "12/19 00:31",
+            "at": "2026-12-18T19:21:06.250Z",
+            "label": "12/19 03:21",
             "value": 53,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:35:31.357Z",
-            "label": "12/19 01:35",
+            "at": "2026-12-18T20:46:14.531Z",
+            "label": "12/19 04:46",
             "value": 58,
             "reports": 1
           },
           {
-            "at": "2026-12-18T18:39:28.175Z",
-            "label": "12/19 02:39",
+            "at": "2026-12-18T22:11:22.812Z",
+            "label": "12/19 06:11",
             "value": 63,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 68,
             "reports": 1
           }
@@ -1104,7 +1352,10 @@
       "authority": 100,
       "sourcePriority": 100,
       "images": [],
-      "resourceLinks": [],
+      "resourceLinks": [
+        "https://aihot.news/items/jhlk8z7oqi6pyf1e8mwhn54sy",
+        "https://openai.com/index/introducing-gpt-live-1-2"
+      ],
       "publishedAt": "2026-12-18T08:00:00.000Z",
       "publishedPrecision": "minute",
       "discoveredAt": null,
@@ -1186,7 +1437,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-18T08:00:00.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 68,
         "peak": 68,
         "history": [
@@ -1197,68 +1448,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-18T09:03:56.817Z",
-            "label": "12/18 17:03",
+            "at": "2026-12-18T09:25:08.281Z",
+            "label": "12/18 17:25",
             "value": 19,
             "reports": 1
           },
           {
-            "at": "2026-12-18T10:07:53.635Z",
-            "label": "12/18 18:07",
+            "at": "2026-12-18T10:50:16.562Z",
+            "label": "12/18 18:50",
             "value": 24,
             "reports": 1
           },
           {
-            "at": "2026-12-18T11:11:50.452Z",
-            "label": "12/18 19:11",
+            "at": "2026-12-18T12:15:24.843Z",
+            "label": "12/18 20:15",
             "value": 29,
             "reports": 1
           },
           {
-            "at": "2026-12-18T12:15:47.270Z",
-            "label": "12/18 20:15",
+            "at": "2026-12-18T13:40:33.125Z",
+            "label": "12/18 21:40",
             "value": 34,
             "reports": 1
           },
           {
-            "at": "2026-12-18T13:19:44.087Z",
-            "label": "12/18 21:19",
+            "at": "2026-12-18T15:05:41.406Z",
+            "label": "12/18 23:05",
             "value": 39,
             "reports": 1
           },
           {
-            "at": "2026-12-18T14:23:40.905Z",
-            "label": "12/18 22:23",
+            "at": "2026-12-18T16:30:49.687Z",
+            "label": "12/19 00:30",
             "value": 44,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:27:37.722Z",
-            "label": "12/18 23:27",
+            "at": "2026-12-18T17:55:57.968Z",
+            "label": "12/19 01:55",
             "value": 48,
             "reports": 1
           },
           {
-            "at": "2026-12-18T16:31:34.540Z",
-            "label": "12/19 00:31",
+            "at": "2026-12-18T19:21:06.250Z",
+            "label": "12/19 03:21",
             "value": 53,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:35:31.357Z",
-            "label": "12/19 01:35",
+            "at": "2026-12-18T20:46:14.531Z",
+            "label": "12/19 04:46",
             "value": 58,
             "reports": 1
           },
           {
-            "at": "2026-12-18T18:39:28.175Z",
-            "label": "12/19 02:39",
+            "at": "2026-12-18T22:11:22.812Z",
+            "label": "12/19 06:11",
             "value": 63,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 68,
             "reports": 1
           }
@@ -1378,7 +1629,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-18T07:10:13.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 55,
         "peak": 55,
         "history": [
@@ -1389,69 +1640,466 @@
             "reports": 0
           },
           {
-            "at": "2026-12-18T08:18:41.363Z",
-            "label": "12/18 16:18",
+            "at": "2026-12-18T08:39:52.826Z",
+            "label": "12/18 16:39",
             "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-18T09:27:09.726Z",
-            "label": "12/18 17:27",
+            "at": "2026-12-18T10:09:32.653Z",
+            "label": "12/18 18:09",
             "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-18T10:35:38.089Z",
-            "label": "12/18 18:35",
+            "at": "2026-12-18T11:39:12.480Z",
+            "label": "12/18 19:39",
             "value": 25,
             "reports": 1
           },
           {
-            "at": "2026-12-18T11:44:06.452Z",
-            "label": "12/18 19:44",
+            "at": "2026-12-18T13:08:52.306Z",
+            "label": "12/18 21:08",
             "value": 29,
             "reports": 1
           },
           {
-            "at": "2026-12-18T12:52:34.815Z",
-            "label": "12/18 20:52",
+            "at": "2026-12-18T14:38:32.133Z",
+            "label": "12/18 22:38",
             "value": 33,
             "reports": 1
           },
           {
-            "at": "2026-12-18T14:01:03.178Z",
-            "label": "12/18 22:01",
+            "at": "2026-12-18T16:08:11.960Z",
+            "label": "12/19 00:08",
             "value": 37,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:09:31.541Z",
-            "label": "12/18 23:09",
+            "at": "2026-12-18T17:37:51.787Z",
+            "label": "12/19 01:37",
             "value": 40,
             "reports": 1
           },
           {
-            "at": "2026-12-18T16:17:59.904Z",
-            "label": "12/19 00:17",
+            "at": "2026-12-18T19:07:31.613Z",
+            "label": "12/19 03:07",
             "value": 44,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:26:28.267Z",
-            "label": "12/19 01:26",
+            "at": "2026-12-18T20:37:11.440Z",
+            "label": "12/19 04:37",
             "value": 48,
             "reports": 1
           },
           {
-            "at": "2026-12-18T18:34:56.630Z",
-            "label": "12/19 02:34",
+            "at": "2026-12-18T22:06:51.267Z",
+            "label": "12/19 06:06",
             "value": 52,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 55,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "70e056f067c75cc0",
+      "normalizedUrl": "https://arxiv.org/abs/2612.27429",
+      "originalUrl": "https://arxiv.org/abs/2612.27429",
+      "titleOriginal": "Adaptive Human Oversight for Targeting: A Dynamic State Variable Framework",
+      "summaryOriginal": "arXiv:2612.27429v1 Announce Type: new Abstract: AI-enabled targeting can shift delay from nomination to human validation and authorization. This paper models commander/target-release-authority attention as a limited resource in a time-sensitive targeting simulation motivated by systems such as Palantir's Maven Smart System. An oversight policy selects approval, guidance, escalation, deferral, or execution within delegated limits. Human-in-the-Loop (HITL), Human-on-the-Loop (HOTL), and Human-out-of-the-Loop (HOOTL) are represented as policies in one environment with explicit intent and delegated authority. Phase 1 uses 100 paired scenarios in each cell of a 4x2x2x2 factorial. Adaptive Oversight exceeds HITL return by 3.90 (paired 95% interval [3.56, 4.25]), captures 2.83 more value, uses 10.49 fewer busy steps, and records no unauthorized silent Engages. HOTL and HOOTL capture more raw value but produce about 48 and 53 unauthorized actions per 100 eligible Engages. Phase 2 compares four linear ablations over 10 seeds. Imitation-supported policies retain zero unauthorized actions; REINFORCE is unstable and loses 12.23 return relative to Adaptive. Phase 3 evaluates 10 logistic attenti",
+      "originalLanguage": "en",
+      "author": "Matthew L. Corbett",
+      "category": "research",
+      "sourceType": "paper",
+      "authority": 92,
+      "sourcePriority": 60,
+      "images": [],
+      "resourceLinks": [],
+      "publishedAt": "2026-12-18T05:00:00.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "paper",
+      "evidenceLevel": "primary",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "arxiv-ai",
+          "name": "arXiv Artificial Intelligence",
+          "type": "paper",
+          "url": "https://arxiv.org/abs/2612.27429",
+          "publishedAt": "2026-12-18T05:00:00.000Z",
+          "title": "Adaptive Human Oversight for Targeting: A Dynamic State Variable Framework",
+          "authority": 92,
+          "sourcePriority": 60,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": []
+        }
+      ],
+      "importance": 62,
+      "importanceReasonZh": "该研究将人类监督从固定模式（HITL/HOTL/HOOTL）重新表述为可动态选择的策略，并在模拟中量化了监督回报、授权违规与注意力成本之间的权衡，对高风险AI决策中的人类监督设计具有参考价值。",
+      "importanceReasonEn": "The study reframes human oversight from fixed modes (HITL/HOTL/HOOTL) into a dynamically selectable policy and quantifies trade-offs among oversight return, authorization violations, and attention cost in simulation, offering reference value for human-oversight design in high-stakes AI decision-maki",
+      "scoringMode": "ai",
+      "titleZh": "面向目标打击的自适应人类监督：动态状态变量框架",
+      "titleEn": "Adaptive Human Oversight for Targeting: A Dynamic State Variable Framework",
+      "summaryZh": "该论文将指挥官/目标释放授权者的注意力建模为有限资源，在受Palantir Maven Smart System等系统启发的时敏目标打击模拟中，研究AI辅助目标打击如何将延迟从提名环节转移到人类验证与授权环节。监督策略可在授权范围内选择批准、指导、升级、推迟或执行。HITL、HOTL和HOOTL被表示为同一环境中的策略，并明确意图与授权权限。第一阶段在4x2x2x2析因设计的每个单元中使用100个配对场景：自适应监督的回报比HITL高3.90（配对95%区间[3.56, 4.25]），多捕获2.83的价值，少用10.49个忙碌步骤，且未记录未经授权的静默执行。HOTL和HOOTL捕获更多原始价值，但每100次符合条件的执行中分别产生约48和53次未经授权的行动。第二阶段在10个种子上比较四种线性消融：模仿支持策略保持零未经授权行动；REINFORCE不稳定，回报比自适应策略低12.23。第三阶段评估10个逻辑注意力模型（摘要截断）。",
+      "summaryEn": "This paper models commander/target-release-authority attention as a limited resource in a time-sensitive targeting simulation motivated by systems such as Palantir's Maven Smart System. An oversight policy selects approval, guidance, escalation, deferral, or execution within delegated limits. HITL, HOTL, and HOOTL are represented as policies in one environment with explicit intent and delegated authority. Phase 1 uses 100 paired scenarios in each cell of a 4x2x2x2 factorial: Adaptive Oversight exceeds HITL return by 3.90 (paired 95% interval [3.56, 4.25]), captures 2.83 more value, uses 10.49 fewer busy steps, and records no unauthorized silent Engages. HOTL and HOOTL capture more raw value but produce about 48 and 53 unauthorized actions per 100 eligible Engages. Phase 2 compares four lin",
+      "keywords": [
+        "adaptive oversight",
+        "HITL",
+        "HOTL",
+        "HOOTL",
+        "time-sensitive targeting",
+        "delegated authority",
+        "Maven Smart System"
+      ],
+      "topics": [
+        "human-in-the-loop",
+        "AI oversight",
+        "targeting",
+        "reinforcement learning",
+        "simulation"
+      ],
+      "models": [],
+      "detailZh": "该论文来自arXiv人工智能板块，提出一个动态状态变量框架，用于建模AI辅助目标打击中的人类监督问题。其出发点是：AI辅助的目标打击可能把延迟从目标提名环节转移到人类验证与授权环节，因此指挥官或目标释放授权者的注意力应被视为一种有限资源。\n\n论文构建了一个受Palantir Maven Smart System等系统启发的时敏目标打击模拟环境。在该环境中，监督策略可以在授权范围内选择批准、指导、升级、推迟或执行。人类在环（HITL）、人类在环上（HOTL）和人类在环外（HOOTL）被表示为同一环境中的不同策略，并显式包含意图与授权权限。\n\n第一阶段采用4x2x2x2析因设计，每个单元使用100个配对场景。结果显示，自适应监督的回报比HITL高3.90（配对95%区间[3.56, 4.25]），多捕获2.83的价值，少用10.49个忙碌步骤，且未记录未经授权的静默执行。HOTL和HOOTL虽然捕获更多原始价值，但每100次符合条件的执行中分别产生约48和53次未经授权的行动。\n\n第二阶段在10个种子上比较四种线性消融。模仿支持策略保持零未经授权行动；REINFORCE不稳定，回报比自适应策略低12.23。第三阶段评估10个逻辑注意力模型，但摘要在此处截断，具体结果未在输入中给出。",
+      "keyPointsZh": [
+        "将指挥官/目标释放授权者的注意力建模为有限资源，并在时敏目标打击模拟中评估监督策略。",
+        "HITL、HOTL、HOOTL被统一表示为同一环境中的策略，显式包含意图与授权权限。",
+        "第一阶段4x2x2x2析因设计、每单元100个配对场景：自适应监督回报比HITL高3.90，多捕获2.83价值，少用10.49个忙碌步骤，且无未经授权静默执行。",
+        "HOTL和HOOTL捕获更多原始价值，但每100次符合条件的执行中分别产生约48和53次未经授权行动。",
+        "第二阶段10种子线性消融：模仿支持策略保持零未经授权行动，REINFORCE不稳定且回报比自适应策略低12.23。"
+      ],
+      "impactZh": "该研究的意义在于把人类监督从固定模式选择问题转化为可动态调整的策略问题，并量化了监督强度、授权合规与注意力成本之间的权衡。它提示，在高风险AI决策中，单纯追求原始价值最大化可能以未经授权行动为代价，而自适应监督可以在保持合规的同时提升回报并降低人类忙碌成本。",
+      "readerImpactZh": "",
+      "userImpactZh": "对于设计AI辅助决策系统的开发者和团队，该框架提供了一种将人类监督策略参数化并在模拟中比较的思路：可显式建模授权边界、意图与注意力成本，并在部署前评估不同监督模式下的授权违规率与回报。",
+      "howItWorksZh": "论文在时敏目标打击模拟环境中，将监督策略定义为在授权范围内选择批准、指导、升级、推迟或执行的动作。HITL、HOTL和HOOTL作为同一环境中的策略表示，环境显式包含意图与授权权限。第一阶段使用4x2x2x2析因设计，每个单元100个配对场景，比较自适应监督与HITL、HOTL、HOOTL的回报、捕获价值、忙碌步骤和未经授权行动。第二阶段在10个种子上对四种线性消融进行比较，包括模仿支持策略和REINFORCE。第三阶段评估10个逻辑注意力模型，但摘要截断，具体配置未给出。",
+      "interpretationZh": "论文报告的事实是：在所述模拟中，自适应监督相比HITL取得了更高的回报、更多的价值捕获和更少的忙碌步骤，且未记录未经授权的静默执行；HOTL和HOOTL原始价值更高但伴随较多未经授权行动；模仿支持策略保持零未经授权行动，而REINFORCE不稳定。合理推断是，该框架试图说明监督模式不应固定，而应随状态动态选择；但所有结果均来自模拟环境，不能直接等同于真实作战或部署效果。",
+      "limitationsZh": "输入仅为论文摘要且第三阶段描述被截断，逻辑注意力模型的具体结果未知。所有结论均基于模拟环境，场景设计、奖励函数和授权规则的具体细节未在输入中给出。论文未提供真实系统部署或外部验证证据。",
+      "actionStepsZh": [],
+      "detailCompleteness": "summary",
+      "visual": {
+        "type": "bar",
+        "titleZh": "数据对比",
+        "unit": "",
+        "noteZh": "",
+        "insightZh": "自适应监督相对HITL的回报增益为3.90、价值捕获增益为2.83、忙碌步骤减少10.49；HOTL和HOOTL每100次符合条件的执行分别产生约48和53次未经授权行动；REINFORCE回报比自适应策略低12.23。",
+        "data": [
+          {
+            "label": "Adaptive vs HITL return",
+            "value": 3.9,
+            "display": ""
+          },
+          {
+            "label": "Adaptive vs HITL value captured",
+            "value": 2.83,
+            "display": ""
+          },
+          {
+            "label": "Adaptive vs HITL busy steps (fewer)",
+            "value": 10.49,
+            "display": ""
+          },
+          {
+            "label": "HOTL unauthorized actions per 100 Engages",
+            "value": 48,
+            "display": ""
+          },
+          {
+            "label": "HOOTL unauthorized actions per 100 Engages",
+            "value": 53,
+            "display": ""
+          },
+          {
+            "label": "REINFORCE return loss vs Adaptive",
+            "value": 12.23,
+            "display": ""
+          }
+        ]
+      },
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "arxiv-ai",
+          "name": "arXiv Artificial Intelligence",
+          "type": "paper",
+          "url": "https://arxiv.org/abs/2612.27429",
+          "publishedAt": "2026-12-18T05:00:00.000Z",
+          "title": "Adaptive Human Oversight for Targeting: A Dynamic State Variable Framework",
+          "authority": 92,
+          "sourcePriority": 60,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": []
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-18T05:00:00.000Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
+        "current": 59,
+        "peak": 59,
+        "history": [
+          {
+            "at": "2026-12-18T05:00:00.000Z",
+            "label": "12/18 13:00",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-18T06:41:30.099Z",
+            "label": "12/18 14:41",
+            "value": 18,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T08:23:00.198Z",
+            "label": "12/18 16:23",
+            "value": 22,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T10:04:30.298Z",
+            "label": "12/18 18:04",
+            "value": 26,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T11:46:00.397Z",
+            "label": "12/18 19:46",
+            "value": 30,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T13:27:30.497Z",
+            "label": "12/18 21:27",
+            "value": 35,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T15:09:00.596Z",
+            "label": "12/18 23:09",
+            "value": 39,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T16:50:30.696Z",
+            "label": "12/19 00:50",
+            "value": 43,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T18:32:00.795Z",
+            "label": "12/19 02:32",
+            "value": 47,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T20:13:30.895Z",
+            "label": "12/19 04:13",
+            "value": 51,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T21:55:00.994Z",
+            "label": "12/19 05:55",
+            "value": 55,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
+            "value": 59,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "58f8414d70c0cc8d",
+      "normalizedUrl": "https://arxiv.org/abs/2612.27322",
+      "originalUrl": "https://arxiv.org/abs/2612.27322",
+      "titleOriginal": "MinervaE: Training an Open-Source Multilingual MoE with Two Pivot Languages",
+      "summaryOriginal": "arXiv:2612.27322v1 Announce Type: new Abstract: Large Language Models (LLMs) are increasingly capable, yet the data and training processes underlying their capabilities often remain opaque. While recent open-source efforts improve reproducibility, they remain largely English-centric, limiting the study of training strategies that treat multiple languages as equally central. To address this, we introduce MinervaE, an open-source multilingual Mixture-of-Experts (MoE) language model with 20B total parameters, of which 3B are active per token. MinervaE is pretrained on approximately 8.3T tokens spanning 24 European languages, with English and Italian serving as pivot languages. We release the training data, intermediate checkpoints, and comprehensive documentation. MinervaE features a bi-pivot tokenizer optimized for Italian morphology and tokenization efficiency, and a three-stage pretraining strategy that progressively improves data quality. The model achieves strong general performance and leading results on Italian linguistic and cultural benchmarks. MinervaE offers an open, reproducible case study of large-scale multilingual training with dual pivot languages.",
+      "originalLanguage": "en",
+      "author": "Luca Moroni, Raffaele Pisano, Bruno Francesco Nocera, Luca Gioffr\\'e, Marina Iuliana Aur, Elena Marafatto, Alberte Fern\\'andez-Castro, Francesco Ortame, Roberto Navigli",
+      "category": "research",
+      "sourceType": "paper",
+      "authority": 92,
+      "sourcePriority": 60,
+      "images": [],
+      "resourceLinks": [],
+      "publishedAt": "2026-12-18T05:00:00.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "paper",
+      "evidenceLevel": "primary",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "arxiv-cl",
+          "name": "arXiv Computation and Language",
+          "type": "paper",
+          "url": "https://arxiv.org/abs/2612.27322",
+          "publishedAt": "2026-12-18T05:00:00.000Z",
+          "title": "MinervaE: Training an Open-Source Multilingual MoE with Two Pivot Languages",
+          "authority": 92,
+          "sourcePriority": 60,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": []
+        }
+      ],
+      "importance": 62,
+      "importanceReasonZh": "该工作公开了多语言MoE的训练数据、中间检查点和文档，并以英语和意大利语双枢纽语言设计训练流程，为可复现的多语言大模型训练提供了少见的开放案例。",
+      "importanceReasonEn": "The work releases training data, intermediate checkpoints and documentation for a multilingual MoE, and designs a dual-pivot (English and Italian) training pipeline, offering a rare open case study for reproducible multilingual LLM training.",
+      "scoringMode": "ai",
+      "titleZh": "MinervaE：以两种枢纽语言训练的开源多语言MoE模型",
+      "titleEn": "MinervaE: Training an Open-Source Multilingual MoE with Two Pivot Languages",
+      "summaryZh": "arXiv 论文介绍 MinervaE，一个开源多语言混合专家（MoE）语言模型，总参数 20B、每 token 激活 3B，在约 8.3T token、覆盖 24 种欧洲语言的数据上预训练，以英语和意大利语为枢纽语言，并发布训练数据、中间检查点和文档。",
+      "summaryEn": "An arXiv paper introduces MinervaE, an open-source multilingual Mixture-of-Experts language model with 20B total parameters and 3B active per token, pretrained on about 8.3T tokens across 24 European languages with English and Italian as pivot languages, releasing training data, intermediate checkpoints and documentation.",
+      "keywords": [
+        "MinervaE",
+        "MoE",
+        "multilingual",
+        "pivot languages",
+        "Italian",
+        "open-source",
+        "pretraining",
+        "tokenizer"
+      ],
+      "topics": [
+        "multilingual LLM",
+        "Mixture-of-Experts",
+        "open-source training",
+        "tokenizer",
+        "pretraining data"
+      ],
+      "models": [
+        "MinervaE"
+      ],
+      "detailZh": "该论文提出 MinervaE，一个开源的多语言混合专家（MoE）语言模型。模型总参数为 20B，每个 token 激活 3B 参数，在约 8.3T token 上预训练，数据覆盖 24 种欧洲语言。与多数以英语为中心的开源工作不同，MinervaE 将英语和意大利语同时作为枢纽语言，使多语言在训练中被同等对待。\n\n论文指出，当前大模型能力背后的数据和训练过程往往不透明，现有开源努力虽提升了可复现性，但仍以英语为中心，限制了对多语言平等训练策略的研究。MinervaE 正是针对这一问题设计的开放案例。\n\n模型包含一个为意大利语形态学和分词效率优化的双枢纽分词器，并采用三阶段预训练策略，逐步提升数据质量。论文报告该模型取得较强的通用性能，并在意大利语语言与文化基准上取得领先结果。\n\n作者同时发布了训练数据、中间检查点和完整文档，使外部研究者可以复现和检查训练过程。摘要未给出具体基准分数、各阶段数据配比或分词器细节。",
+      "keyPointsZh": [
+        "MinervaE 是开源多语言 MoE 模型，总参数 20B，每 token 激活 3B。",
+        "预训练数据约 8.3T token，覆盖 24 种欧洲语言。",
+        "英语和意大利语被同时设为枢纽语言，采用双枢纽分词器优化意大利语形态学与分词效率。",
+        "采用三阶段预训练策略逐步提升数据质量，并发布训练数据、中间检查点和文档。",
+        "论文报告其在意大利语语言与文化基准上取得领先结果。"
+      ],
+      "impactZh": "该工作把多语言 MoE 的训练数据、中间检查点和文档一并开放，并以双枢纽语言而非单一英语枢纽组织训练，为研究多语言平等训练、数据质量分阶段提升和意大利语等非英语语言能力提供了可复现的公开样本。",
+      "readerImpactZh": "",
+      "userImpactZh": "对研究多语言模型训练、MoE 架构或意大利语 NLP 的开发者与团队，MinervaE 提供了可下载的训练数据、中间检查点和文档，可用于复现训练流程、分析数据质量阶段的影响，或作为非英语中心化训练策略的参考。",
+      "howItWorksZh": "根据摘要，MinervaE 采用混合专家（MoE）架构，总参数 20B，每个 token 仅激活 3B 参数。预训练使用约 8.3T token、覆盖 24 种欧洲语言的数据，英语和意大利语作为双枢纽语言。模型使用针对意大利语形态学和分词效率优化的双枢纽分词器，并通过三阶段预训练策略逐步提升数据质量。摘要未披露各阶段的具体数据配比、路由机制或训练超参数。",
+      "interpretationZh": "论文报告的事实是：MinervaE 为 20B 总参数、3B 激活参数的 MoE，使用约 8.3T token 的 24 种欧洲语言数据，以英语和意大利语为枢纽语言，采用双枢纽分词器和三阶段预训练，并开放数据、检查点与文档。可合理推断，其设计目标是让非英语语言在训练中获得与英语同等的中心地位，并提升意大利语相关能力；但摘要未给出具体基准分数或与其他模型的对比，领先结论需以论文正文为准。",
+      "limitationsZh": "摘要未提供具体基准分数、对比模型、各阶段数据配比、分词器细节或训练成本；覆盖范围限于 24 种欧洲语言，未涉及其他语系；模型与数据的实际可用性、许可证和复现难度需查看论文与发布页面。",
+      "actionStepsZh": [
+        "查阅论文正文获取基准分数、三阶段数据配比和分词器设计细节。",
+        "获取发布的训练数据、中间检查点和文档，用于复现或分析训练过程。",
+        "在意大利语语言与文化任务上评估 MinervaE，并与现有开源多语言模型对比。"
+      ],
+      "detailCompleteness": "summary",
+      "visual": null,
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "arxiv-cl",
+          "name": "arXiv Computation and Language",
+          "type": "paper",
+          "url": "https://arxiv.org/abs/2612.27322",
+          "publishedAt": "2026-12-18T05:00:00.000Z",
+          "title": "MinervaE: Training an Open-Source Multilingual MoE with Two Pivot Languages",
+          "authority": 92,
+          "sourcePriority": 60,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": []
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-18T05:00:00.000Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
+        "current": 59,
+        "peak": 59,
+        "history": [
+          {
+            "at": "2026-12-18T05:00:00.000Z",
+            "label": "12/18 13:00",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-18T06:41:30.099Z",
+            "label": "12/18 14:41",
+            "value": 18,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T08:23:00.198Z",
+            "label": "12/18 16:23",
+            "value": 22,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T10:04:30.298Z",
+            "label": "12/18 18:04",
+            "value": 26,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T11:46:00.397Z",
+            "label": "12/18 19:46",
+            "value": 30,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T13:27:30.497Z",
+            "label": "12/18 21:27",
+            "value": 35,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T15:09:00.596Z",
+            "label": "12/18 23:09",
+            "value": 39,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T16:50:30.696Z",
+            "label": "12/19 00:50",
+            "value": 43,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T18:32:00.795Z",
+            "label": "12/19 02:32",
+            "value": 47,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T20:13:30.895Z",
+            "label": "12/19 04:13",
+            "value": 51,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T21:55:00.994Z",
+            "label": "12/19 05:55",
+            "value": 55,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
+            "value": 59,
             "reports": 1
           }
         ],
@@ -1552,7 +2200,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-18T05:00:00.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 59,
         "peak": 59,
         "history": [
@@ -1563,68 +2211,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-18T06:20:18.635Z",
-            "label": "12/18 14:20",
+            "at": "2026-12-18T06:41:30.099Z",
+            "label": "12/18 14:41",
             "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-18T07:40:37.271Z",
-            "label": "12/18 15:40",
+            "at": "2026-12-18T08:23:00.198Z",
+            "label": "12/18 16:23",
             "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-18T09:00:55.907Z",
-            "label": "12/18 17:00",
+            "at": "2026-12-18T10:04:30.298Z",
+            "label": "12/18 18:04",
             "value": 26,
             "reports": 1
           },
           {
-            "at": "2026-12-18T10:21:14.542Z",
-            "label": "12/18 18:21",
+            "at": "2026-12-18T11:46:00.397Z",
+            "label": "12/18 19:46",
             "value": 30,
             "reports": 1
           },
           {
-            "at": "2026-12-18T11:41:33.178Z",
-            "label": "12/18 19:41",
+            "at": "2026-12-18T13:27:30.497Z",
+            "label": "12/18 21:27",
             "value": 35,
             "reports": 1
           },
           {
-            "at": "2026-12-18T13:01:51.814Z",
-            "label": "12/18 21:01",
+            "at": "2026-12-18T15:09:00.596Z",
+            "label": "12/18 23:09",
             "value": 39,
             "reports": 1
           },
           {
-            "at": "2026-12-18T14:22:10.450Z",
-            "label": "12/18 22:22",
+            "at": "2026-12-18T16:50:30.696Z",
+            "label": "12/19 00:50",
             "value": 43,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:42:29.085Z",
-            "label": "12/18 23:42",
+            "at": "2026-12-18T18:32:00.795Z",
+            "label": "12/19 02:32",
             "value": 47,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:02:47.721Z",
-            "label": "12/19 01:02",
+            "at": "2026-12-18T20:13:30.895Z",
+            "label": "12/19 04:13",
             "value": 51,
             "reports": 1
           },
           {
-            "at": "2026-12-18T18:23:06.357Z",
-            "label": "12/19 02:23",
+            "at": "2026-12-18T21:55:00.994Z",
+            "label": "12/19 05:55",
             "value": 55,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 59,
             "reports": 1
           }
@@ -1727,7 +2375,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-18T05:00:00.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 68,
         "peak": 68,
         "history": [
@@ -1738,68 +2386,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-18T06:20:18.635Z",
-            "label": "12/18 14:20",
+            "at": "2026-12-18T06:41:30.099Z",
+            "label": "12/18 14:41",
             "value": 19,
             "reports": 1
           },
           {
-            "at": "2026-12-18T07:40:37.271Z",
-            "label": "12/18 15:40",
+            "at": "2026-12-18T08:23:00.198Z",
+            "label": "12/18 16:23",
             "value": 24,
             "reports": 1
           },
           {
-            "at": "2026-12-18T09:00:55.907Z",
-            "label": "12/18 17:00",
+            "at": "2026-12-18T10:04:30.298Z",
+            "label": "12/18 18:04",
             "value": 29,
             "reports": 1
           },
           {
-            "at": "2026-12-18T10:21:14.542Z",
-            "label": "12/18 18:21",
+            "at": "2026-12-18T11:46:00.397Z",
+            "label": "12/18 19:46",
             "value": 34,
             "reports": 1
           },
           {
-            "at": "2026-12-18T11:41:33.178Z",
-            "label": "12/18 19:41",
+            "at": "2026-12-18T13:27:30.497Z",
+            "label": "12/18 21:27",
             "value": 39,
             "reports": 1
           },
           {
-            "at": "2026-12-18T13:01:51.814Z",
-            "label": "12/18 21:01",
+            "at": "2026-12-18T15:09:00.596Z",
+            "label": "12/18 23:09",
             "value": 44,
             "reports": 1
           },
           {
-            "at": "2026-12-18T14:22:10.450Z",
-            "label": "12/18 22:22",
+            "at": "2026-12-18T16:50:30.696Z",
+            "label": "12/19 00:50",
             "value": 48,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:42:29.085Z",
-            "label": "12/18 23:42",
+            "at": "2026-12-18T18:32:00.795Z",
+            "label": "12/19 02:32",
             "value": 53,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:02:47.721Z",
-            "label": "12/19 01:02",
+            "at": "2026-12-18T20:13:30.895Z",
+            "label": "12/19 04:13",
             "value": 58,
             "reports": 1
           },
           {
-            "at": "2026-12-18T18:23:06.357Z",
-            "label": "12/19 02:23",
+            "at": "2026-12-18T21:55:00.994Z",
+            "label": "12/19 05:55",
             "value": 63,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 68,
             "reports": 1
           }
@@ -1906,7 +2554,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-18T05:00:00.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 59,
         "peak": 59,
         "history": [
@@ -1917,68 +2565,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-18T06:20:18.635Z",
-            "label": "12/18 14:20",
+            "at": "2026-12-18T06:41:30.099Z",
+            "label": "12/18 14:41",
             "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-18T07:40:37.271Z",
-            "label": "12/18 15:40",
+            "at": "2026-12-18T08:23:00.198Z",
+            "label": "12/18 16:23",
             "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-18T09:00:55.907Z",
-            "label": "12/18 17:00",
+            "at": "2026-12-18T10:04:30.298Z",
+            "label": "12/18 18:04",
             "value": 26,
             "reports": 1
           },
           {
-            "at": "2026-12-18T10:21:14.542Z",
-            "label": "12/18 18:21",
+            "at": "2026-12-18T11:46:00.397Z",
+            "label": "12/18 19:46",
             "value": 30,
             "reports": 1
           },
           {
-            "at": "2026-12-18T11:41:33.178Z",
-            "label": "12/18 19:41",
+            "at": "2026-12-18T13:27:30.497Z",
+            "label": "12/18 21:27",
             "value": 35,
             "reports": 1
           },
           {
-            "at": "2026-12-18T13:01:51.814Z",
-            "label": "12/18 21:01",
+            "at": "2026-12-18T15:09:00.596Z",
+            "label": "12/18 23:09",
             "value": 39,
             "reports": 1
           },
           {
-            "at": "2026-12-18T14:22:10.450Z",
-            "label": "12/18 22:22",
+            "at": "2026-12-18T16:50:30.696Z",
+            "label": "12/19 00:50",
             "value": 43,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:42:29.085Z",
-            "label": "12/18 23:42",
+            "at": "2026-12-18T18:32:00.795Z",
+            "label": "12/19 02:32",
             "value": 47,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:02:47.721Z",
-            "label": "12/19 01:02",
+            "at": "2026-12-18T20:13:30.895Z",
+            "label": "12/19 04:13",
             "value": 51,
             "reports": 1
           },
           {
-            "at": "2026-12-18T18:23:06.357Z",
-            "label": "12/19 02:23",
+            "at": "2026-12-18T21:55:00.994Z",
+            "label": "12/19 05:55",
             "value": 55,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 59,
             "reports": 1
           }
@@ -2115,7 +2763,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-18T05:00:00.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 65,
         "peak": 65,
         "history": [
@@ -2126,68 +2774,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-18T06:20:18.635Z",
-            "label": "12/18 14:20",
+            "at": "2026-12-18T06:41:30.099Z",
+            "label": "12/18 14:41",
             "value": 19,
             "reports": 1
           },
           {
-            "at": "2026-12-18T07:40:37.271Z",
-            "label": "12/18 15:40",
+            "at": "2026-12-18T08:23:00.198Z",
+            "label": "12/18 16:23",
             "value": 23,
             "reports": 1
           },
           {
-            "at": "2026-12-18T09:00:55.907Z",
-            "label": "12/18 17:00",
+            "at": "2026-12-18T10:04:30.298Z",
+            "label": "12/18 18:04",
             "value": 28,
             "reports": 1
           },
           {
-            "at": "2026-12-18T10:21:14.542Z",
-            "label": "12/18 18:21",
+            "at": "2026-12-18T11:46:00.397Z",
+            "label": "12/18 19:46",
             "value": 32,
             "reports": 1
           },
           {
-            "at": "2026-12-18T11:41:33.178Z",
-            "label": "12/18 19:41",
+            "at": "2026-12-18T13:27:30.497Z",
+            "label": "12/18 21:27",
             "value": 37,
             "reports": 1
           },
           {
-            "at": "2026-12-18T13:01:51.814Z",
-            "label": "12/18 21:01",
+            "at": "2026-12-18T15:09:00.596Z",
+            "label": "12/18 23:09",
             "value": 42,
             "reports": 1
           },
           {
-            "at": "2026-12-18T14:22:10.450Z",
-            "label": "12/18 22:22",
+            "at": "2026-12-18T16:50:30.696Z",
+            "label": "12/19 00:50",
             "value": 46,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:42:29.085Z",
-            "label": "12/18 23:42",
+            "at": "2026-12-18T18:32:00.795Z",
+            "label": "12/19 02:32",
             "value": 51,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:02:47.721Z",
-            "label": "12/19 01:02",
+            "at": "2026-12-18T20:13:30.895Z",
+            "label": "12/19 04:13",
             "value": 56,
             "reports": 1
           },
           {
-            "at": "2026-12-18T18:23:06.357Z",
-            "label": "12/19 02:23",
+            "at": "2026-12-18T21:55:00.994Z",
+            "label": "12/19 05:55",
             "value": 60,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 65,
             "reports": 1
           }
@@ -2337,7 +2985,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-18T04:31:31.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 93,
         "peak": 93,
         "history": [
@@ -2348,68 +2996,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-18T05:54:24.999Z",
-            "label": "12/18 13:54",
+            "at": "2026-12-18T06:15:36.463Z",
+            "label": "12/18 14:15",
             "value": 34,
             "reports": 2
           },
           {
-            "at": "2026-12-18T07:17:18.998Z",
-            "label": "12/18 15:17",
+            "at": "2026-12-18T07:59:41.926Z",
+            "label": "12/18 15:59",
             "value": 40,
             "reports": 2
           },
           {
-            "at": "2026-12-18T08:40:12.998Z",
-            "label": "12/18 16:40",
+            "at": "2026-12-18T09:43:47.389Z",
+            "label": "12/18 17:43",
             "value": 46,
             "reports": 2
           },
           {
-            "at": "2026-12-18T10:03:06.997Z",
-            "label": "12/18 18:03",
+            "at": "2026-12-18T11:27:52.852Z",
+            "label": "12/18 19:27",
             "value": 52,
             "reports": 2
           },
           {
-            "at": "2026-12-18T11:26:00.996Z",
-            "label": "12/18 19:26",
+            "at": "2026-12-18T13:11:58.315Z",
+            "label": "12/18 21:11",
             "value": 58,
             "reports": 2
           },
           {
-            "at": "2026-12-18T12:48:54.996Z",
-            "label": "12/18 20:48",
+            "at": "2026-12-18T14:56:03.778Z",
+            "label": "12/18 22:56",
             "value": 64,
             "reports": 2
           },
           {
-            "at": "2026-12-18T14:11:48.995Z",
-            "label": "12/18 22:11",
+            "at": "2026-12-18T16:40:09.241Z",
+            "label": "12/19 00:40",
             "value": 70,
             "reports": 2
           },
           {
-            "at": "2026-12-18T15:34:42.994Z",
-            "label": "12/18 23:34",
+            "at": "2026-12-18T18:24:14.704Z",
+            "label": "12/19 02:24",
             "value": 75,
             "reports": 2
           },
           {
-            "at": "2026-12-18T16:57:36.994Z",
-            "label": "12/19 00:57",
+            "at": "2026-12-18T20:08:20.167Z",
+            "label": "12/19 04:08",
             "value": 81,
             "reports": 2
           },
           {
-            "at": "2026-12-18T18:20:30.993Z",
-            "label": "12/19 02:20",
+            "at": "2026-12-18T21:52:25.630Z",
+            "label": "12/19 05:52",
             "value": 87,
             "reports": 2
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 93,
             "reports": 2
           }
@@ -2560,7 +3208,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-18T03:39:31.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 71,
         "peak": 71,
         "history": [
@@ -2571,68 +3219,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-18T05:07:08.635Z",
-            "label": "12/18 13:07",
+            "at": "2026-12-18T05:28:20.099Z",
+            "label": "12/18 13:28",
             "value": 19,
             "reports": 1
           },
           {
-            "at": "2026-12-18T06:34:46.271Z",
-            "label": "12/18 14:34",
+            "at": "2026-12-18T07:17:09.198Z",
+            "label": "12/18 15:17",
             "value": 24,
             "reports": 1
           },
           {
-            "at": "2026-12-18T08:02:23.907Z",
-            "label": "12/18 16:02",
+            "at": "2026-12-18T09:05:58.298Z",
+            "label": "12/18 17:05",
             "value": 30,
             "reports": 1
           },
           {
-            "at": "2026-12-18T09:30:01.542Z",
-            "label": "12/18 17:30",
+            "at": "2026-12-18T10:54:47.397Z",
+            "label": "12/18 18:54",
             "value": 35,
             "reports": 1
           },
           {
-            "at": "2026-12-18T10:57:39.178Z",
-            "label": "12/18 18:57",
+            "at": "2026-12-18T12:43:36.497Z",
+            "label": "12/18 20:43",
             "value": 40,
             "reports": 1
           },
           {
-            "at": "2026-12-18T12:25:16.814Z",
-            "label": "12/18 20:25",
+            "at": "2026-12-18T14:32:25.596Z",
+            "label": "12/18 22:32",
             "value": 45,
             "reports": 1
           },
           {
-            "at": "2026-12-18T13:52:54.450Z",
-            "label": "12/18 21:52",
+            "at": "2026-12-18T16:21:14.696Z",
+            "label": "12/19 00:21",
             "value": 50,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:20:32.085Z",
-            "label": "12/18 23:20",
+            "at": "2026-12-18T18:10:03.795Z",
+            "label": "12/19 02:10",
             "value": 55,
             "reports": 1
           },
           {
-            "at": "2026-12-18T16:48:09.721Z",
-            "label": "12/19 00:48",
+            "at": "2026-12-18T19:58:52.895Z",
+            "label": "12/19 03:58",
             "value": 61,
             "reports": 1
           },
           {
-            "at": "2026-12-18T18:15:47.357Z",
-            "label": "12/19 02:15",
+            "at": "2026-12-18T21:47:41.994Z",
+            "label": "12/19 05:47",
             "value": 66,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 71,
             "reports": 1
           }
@@ -2730,7 +3378,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-18T01:32:25.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 46,
         "peak": 46,
         "history": [
@@ -2741,69 +3389,458 @@
             "reports": 0
           },
           {
-            "at": "2026-12-18T03:11:35.908Z",
-            "label": "12/18 11:11",
+            "at": "2026-12-18T03:32:47.372Z",
+            "label": "12/18 11:32",
             "value": 17,
             "reports": 1
           },
           {
-            "at": "2026-12-18T04:50:46.816Z",
-            "label": "12/18 12:50",
+            "at": "2026-12-18T05:33:09.744Z",
+            "label": "12/18 13:33",
             "value": 20,
             "reports": 1
           },
           {
-            "at": "2026-12-18T06:29:57.725Z",
-            "label": "12/18 14:29",
+            "at": "2026-12-18T07:33:32.116Z",
+            "label": "12/18 15:33",
             "value": 23,
             "reports": 1
           },
           {
-            "at": "2026-12-18T08:09:08.633Z",
-            "label": "12/18 16:09",
+            "at": "2026-12-18T09:33:54.488Z",
+            "label": "12/18 17:33",
             "value": 26,
             "reports": 1
           },
           {
-            "at": "2026-12-18T09:48:19.542Z",
-            "label": "12/18 17:48",
+            "at": "2026-12-18T11:34:16.860Z",
+            "label": "12/18 19:34",
             "value": 29,
             "reports": 1
           },
           {
-            "at": "2026-12-18T11:27:30.450Z",
-            "label": "12/18 19:27",
+            "at": "2026-12-18T13:34:39.233Z",
+            "label": "12/18 21:34",
             "value": 32,
             "reports": 1
           },
           {
-            "at": "2026-12-18T13:06:41.359Z",
-            "label": "12/18 21:06",
+            "at": "2026-12-18T15:35:01.605Z",
+            "label": "12/18 23:35",
             "value": 34,
             "reports": 1
           },
           {
-            "at": "2026-12-18T14:45:52.267Z",
-            "label": "12/18 22:45",
+            "at": "2026-12-18T17:35:23.977Z",
+            "label": "12/19 01:35",
             "value": 37,
             "reports": 1
           },
           {
-            "at": "2026-12-18T16:25:03.176Z",
-            "label": "12/19 00:25",
+            "at": "2026-12-18T19:35:46.349Z",
+            "label": "12/19 03:35",
             "value": 40,
             "reports": 1
           },
           {
-            "at": "2026-12-18T18:04:14.084Z",
-            "label": "12/19 02:04",
+            "at": "2026-12-18T21:36:08.721Z",
+            "label": "12/19 05:36",
             "value": 43,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 46,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "30bc467cf00aa228",
+      "normalizedUrl": "https://openai.com/index/faster-inference-with-etched",
+      "originalUrl": "https://openai.com/index/faster-inference-with-etched",
+      "titleOriginal": "From better models to faster inference with Etched",
+      "summaryOriginal": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
+      "originalLanguage": "en",
+      "author": "",
+      "category": "models",
+      "sourceType": "official",
+      "authority": 100,
+      "sourcePriority": 100,
+      "images": [],
+      "resourceLinks": [],
+      "publishedAt": "2026-12-18T00:00:00.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "industry",
+      "evidenceLevel": "unverified",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "openai",
+          "name": "OpenAI",
+          "type": "official",
+          "url": "https://openai.com/index/faster-inference-with-etched",
+          "publishedAt": "2026-12-18T00:00:00.000Z",
+          "title": "From better models to faster inference with Etched",
+          "authority": 100,
+          "sourcePriority": 100,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": []
+        }
+      ],
+      "importance": 62,
+      "importanceReasonZh": "该消息涉及 OpenAI 模型在专用芯片 Etched 上的推理加速，并给出 28 小时达到 97% 预估性能上限的具体成果，对推理硬件与内核优化方向有参考价值；但来源信息有限，缺少基准测试细节与可复现条件。",
+      "importanceReasonEn": "The item reports OpenAI models achieving faster inference on Etched chips, with a concrete result of reaching 97% of an estimated performance ceiling in 28 hours. It is relevant to inference hardware and kernel optimization, but the source is limited and lacks benchmark details or reproducible condi",
+      "scoringMode": "ai",
+      "titleZh": "从更好的模型到更快的推理：OpenAI 模型在 Etched 芯片上加速推理",
+      "titleEn": "From better models to faster inference with Etched",
+      "summaryZh": "OpenAI 模型在 Etched 芯片上实现了推理加速。团队在 28 小时内构建并优化了一个 Kimi-K3 内核，达到其预估性能上限的 97%。",
+      "summaryEn": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
+      "keywords": [
+        "Etched",
+        "OpenAI",
+        "Kimi-K3",
+        "推理加速",
+        "内核优化",
+        "芯片"
+      ],
+      "topics": [
+        "inference",
+        "hardware",
+        "kernel-optimization",
+        "etched",
+        "openai"
+      ],
+      "models": [
+        "Kimi-K3"
+      ],
+      "detailZh": "根据 OpenAI 发布的信息，OpenAI 模型在 Etched 芯片上实现了推理加速。报道称，团队在 28 小时内构建并优化了一个 Kimi-K3 内核，使其达到预估性能上限的 97%。\n\n这条消息的核心是模型推理在专用硬件上的性能表现，以及内核开发与优化的效率。Kimi-K3 内核是此次工作的具体对象，28 小时是完成构建和优化所用的时间，97% 是相对于预估性能上限的达成比例。\n\n目前公开信息只给出了上述结果性描述，没有提供具体的模型规模、输入输出配置、基准测试方法、对比基线或硬件规格，因此无法进一步判断该结果的适用范围和可复现性。",
+      "keyPointsZh": [
+        "OpenAI 模型在 Etched 芯片上实现了推理加速。",
+        "团队在 28 小时内构建并优化了一个 Kimi-K3 内核。",
+        "该内核达到其预估性能上限的 97%。"
+      ],
+      "impactZh": "该消息展示了专用推理芯片与内核优化结合后可能带来的推理速度提升，也体现了在较短时间内完成内核构建和优化的工程效率。由于缺少基准测试细节，其实际影响仍需更多数据验证。",
+      "readerImpactZh": "",
+      "userImpactZh": "对使用或评估推理硬件的开发者和团队而言，这一结果提示专用芯片上的内核优化可能显著影响推理性能；但当前信息不足以直接用于选型或部署决策。",
+      "howItWorksZh": "",
+      "interpretationZh": "已报道的事实是：OpenAI 模型在 Etched 芯片上实现了推理加速，团队在 28 小时内构建并优化了 Kimi-K3 内核，并达到预估性能上限的 97%。可以合理推断，这涉及针对 Etched 硬件的内核级优化；但“预估性能上限”的计算方式、测试负载和对比对象均未披露，不能据此推断普遍性能提升幅度。",
+      "limitationsZh": "来源信息有限，未披露模型规模、测试配置、基准方法、对比基线、硬件规格及“预估性能上限”的定义；97% 这一数字缺少可复现条件，相关结论仍需独立验证。",
+      "actionStepsZh": [],
+      "detailCompleteness": "limited",
+      "visual": {
+        "type": "metrics",
+        "titleZh": "数据对比",
+        "unit": "",
+        "noteZh": "",
+        "insightZh": "团队用 28 小时完成 Kimi-K3 内核的构建与优化，并达到预估性能上限的 97%。",
+        "data": [
+          {
+            "label": "构建与优化耗时（小时）",
+            "value": 28,
+            "display": ""
+          },
+          {
+            "label": "达到预估性能上限（%）",
+            "value": 97,
+            "display": ""
+          }
+        ]
+      },
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "openai",
+          "name": "OpenAI",
+          "type": "official",
+          "url": "https://openai.com/index/faster-inference-with-etched",
+          "publishedAt": "2026-12-18T00:00:00.000Z",
+          "title": "From better models to faster inference with Etched",
+          "authority": 100,
+          "sourcePriority": 100,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": []
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-18T00:00:00.000Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
+        "current": 59,
+        "peak": 59,
+        "history": [
+          {
+            "at": "2026-12-18T00:00:00.000Z",
+            "label": "12/18 08:00",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-18T02:08:46.463Z",
+            "label": "12/18 10:08",
+            "value": 18,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T04:17:32.926Z",
+            "label": "12/18 12:17",
+            "value": 22,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T06:26:19.389Z",
+            "label": "12/18 14:26",
+            "value": 26,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T08:35:05.852Z",
+            "label": "12/18 16:35",
+            "value": 30,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T10:43:52.315Z",
+            "label": "12/18 18:43",
+            "value": 35,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T12:52:38.778Z",
+            "label": "12/18 20:52",
+            "value": 39,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T15:01:25.241Z",
+            "label": "12/18 23:01",
+            "value": 43,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T17:10:11.704Z",
+            "label": "12/19 01:10",
+            "value": 47,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T19:18:58.167Z",
+            "label": "12/19 03:18",
+            "value": 51,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T21:27:44.630Z",
+            "label": "12/19 05:27",
+            "value": 55,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
+            "value": 59,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "907da1cd29727012",
+      "normalizedUrl": "https://research.google/blog/mathematical-proof-discovery-with-gemini",
+      "originalUrl": "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
+      "titleOriginal": "Google 用 Gemini 驱动的 Cogentic 系统在数论、博弈论等领域取得多项数学证明突破",
+      "summaryOriginal": "Google Research 发布博客，介绍基于 Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Neon 的多智能体系统 Cogentic 在数学与理论计算机科学多项开放问题上取得进展。",
+      "originalLanguage": "zh",
+      "author": "Google Research：Blog（网页）",
+      "category": "research",
+      "sourceType": "aggregator",
+      "authority": 82,
+      "sourcePriority": 96,
+      "images": [],
+      "resourceLinks": [
+        "https://aihot.news/items/w2tm1yd5j8y17f085qas7n8aq",
+        "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+      ],
+      "publishedAt": "2026-12-18T00:00:00.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": "2026-12-18T19:48:13.361Z",
+      "contentType": "official",
+      "evidenceLevel": "primary",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/w2tm1yd5j8y17f085qas7n8aq"
+      },
+      "sources": [
+        {
+          "id": "aihot-selected:w2tm1yd5j8y17f085qas7n8aq",
+          "name": "Google Research：Blog（网页）",
+          "type": "aggregator",
+          "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
+          "publishedAt": "2026-12-18T00:00:00.000Z",
+          "title": "Google 用 Gemini 驱动的 Cogentic 系统在数论、博弈论等领域取得多项数学证明突破",
+          "authority": 82,
+          "sourcePriority": 96,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://aihot.news/items/w2tm1yd5j8y17f085qas7n8aq",
+            "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+          ]
+        }
+      ],
+      "importance": 72,
+      "importanceReasonZh": "该消息来自 Google Research 官方博客，属于一手来源，涉及 AI 在数学与理论计算机科学开放问题上的进展，具有研究意义；但输入仅提供摘要级信息，缺少具体定理、证明细节与验证方式，因此重要性评为中等偏上。",
+      "importanceReasonEn": "The item comes from an official Google Research blog, a primary source, and concerns AI progress on open problems in mathematics and theoretical computer science, which is research-relevant. However, the input provides only summary-level information without specific theorems, proof details or verifi",
+      "scoringMode": "ai",
+      "titleZh": "Google 用 Gemini 驱动的 Cogentic 系统在数论、博弈论等领域取得多项数学证明突破",
+      "titleEn": "Google's Gemini-Powered Cogentic System Achieves Multiple Mathematical Proof Breakthroughs in Number Theory, Game Theory and Beyond",
+      "summaryZh": "Google Research 发布博客，介绍基于 Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Neon 的多智能体系统 Cogentic 在数学与理论计算机科学多项开放问题上取得进展。",
+      "summaryEn": "Google Research published a blog post introducing Cogentic, a multi-agent system built on Gemini 4 Argon, Gemini 4 Carbon and Gemini 4 Neon, which has made progress on several open problems in mathematics and theoretical computer science.",
+      "keywords": [
+        "Cogentic",
+        "Gemini",
+        "数学证明",
+        "多智能体",
+        "数论",
+        "博弈论",
+        "理论计算机科学",
+        "开放问题"
+      ],
+      "topics": [
+        "AI for Math",
+        "Multi-Agent Systems",
+        "Gemini",
+        "Number Theory",
+        "Game Theory",
+        "Theoretical Computer Science"
+      ],
+      "models": [
+        "Gemini 4 Argon",
+        "Gemini 4 Carbon",
+        "Gemini 4 Neon"
+      ],
+      "detailZh": "Google Research 在其官方博客中发布消息，介绍了一个名为 Cogentic 的多智能体系统。该系统由 Gemini 4 Argon、Gemini 4 Carbon 和 Gemini 4 Neon 等 Gemini 模型驱动，被用于数学与理论计算机科学领域的研究。\n\n根据博客摘要，Cogentic 在数论、博弈论以及理论计算机科学等多个方向的开放问题上取得了进展，涉及多项数学证明突破。Google Research 将这一成果作为官方研究进展对外发布。\n\n目前公开的信息仅为摘要级别，未披露具体解决了哪些开放问题、证明的完整内容、各 Gemini 模型在系统中的具体分工，以及证明是否经过形式化验证或同行评审。因此，关于成果的规模、可靠性与可复现性仍需等待更详细的论文或技术报告。",
+      "keyPointsZh": [
+        "Google Research 官方博客介绍了多智能体系统 Cogentic。",
+        "Cogentic 基于 Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Neon 等模型构建。",
+        "该系统在数论、博弈论和理论计算机科学等领域的多项开放问题上取得进展。",
+        "公开信息目前仅为摘要级别，具体定理与证明细节尚未披露。"
+      ],
+      "impactZh": "若相关证明经得起检验，这将表明多智能体 AI 系统可以在数学与理论计算机科学的开放问题上提供实质性研究帮助，可能改变数学研究的工作方式，并推动 AI for Math 方向的发展。",
+      "readerImpactZh": "",
+      "userImpactZh": "对 AI 研究者和开发者而言，该消息提示多模型协同的多智能体架构在复杂推理任务上具有潜力；但由于缺少技术细节，目前尚无法据此复现或直接应用。",
+      "howItWorksZh": "",
+      "interpretationZh": "已报道的事实是：Google Research 官方博客称，基于多个 Gemini 4 模型的多智能体系统 Cogentic 在数论、博弈论和理论计算机科学等开放问题上取得进展。合理推断是：该系统可能通过多个模型分工协作来完成证明探索与验证，但具体机制、证明数量与质量在现有信息中并未说明，不能据此判断成果的突破程度。",
+      "limitationsZh": "输入仅包含博客摘要，未提供具体开放问题名称、定理陈述、证明长度、形式化验证情况、同行评审状态或各模型的分工细节；因此无法独立评估成果的正确性与新颖性。",
+      "actionStepsZh": [
+        "查阅 Google Research 官方博客原文，获取具体问题与证明细节。",
+        "关注后续是否发布论文或技术报告，以核实证明的验证方式。"
+      ],
+      "detailCompleteness": "summary",
+      "visual": null,
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "aihot-selected:w2tm1yd5j8y17f085qas7n8aq",
+          "name": "Google Research：Blog（网页）",
+          "type": "aggregator",
+          "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
+          "publishedAt": "2026-12-18T00:00:00.000Z",
+          "title": "Google 用 Gemini 驱动的 Cogentic 系统在数论、博弈论等领域取得多项数学证明突破",
+          "authority": 82,
+          "sourcePriority": 96,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://aihot.news/items/w2tm1yd5j8y17f085qas7n8aq",
+            "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+          ]
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-18T00:00:00.000Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
+        "current": 65,
+        "peak": 65,
+        "history": [
+          {
+            "at": "2026-12-18T00:00:00.000Z",
+            "label": "12/18 08:00",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-18T02:08:46.463Z",
+            "label": "12/18 10:08",
+            "value": 19,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T04:17:32.926Z",
+            "label": "12/18 12:17",
+            "value": 23,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T06:26:19.389Z",
+            "label": "12/18 14:26",
+            "value": 28,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T08:35:05.852Z",
+            "label": "12/18 16:35",
+            "value": 32,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T10:43:52.315Z",
+            "label": "12/18 18:43",
+            "value": 37,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T12:52:38.778Z",
+            "label": "12/18 20:52",
+            "value": 42,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T15:01:25.241Z",
+            "label": "12/18 23:01",
+            "value": 46,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T17:10:11.704Z",
+            "label": "12/19 01:10",
+            "value": 51,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T19:18:58.167Z",
+            "label": "12/19 03:18",
+            "value": 56,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T21:27:44.630Z",
+            "label": "12/19 05:27",
+            "value": 60,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
+            "value": 65,
             "reports": 1
           }
         ],
@@ -2823,7 +3860,10 @@
       "authority": 100,
       "sourcePriority": 100,
       "images": [],
-      "resourceLinks": [],
+      "resourceLinks": [
+        "https://aihot.news/items/rmmhar68zgedzdqb9b75ymjj6",
+        "https://openai.com/index/market-beyond-your-means"
+      ],
       "publishedAt": "2026-12-18T00:00:00.000Z",
       "publishedPrecision": "minute",
       "discoveredAt": null,
@@ -2906,7 +3946,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-18T00:00:00.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 55,
         "peak": 55,
         "history": [
@@ -2917,68 +3957,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-18T01:47:34.999Z",
-            "label": "12/18 09:47",
+            "at": "2026-12-18T02:08:46.463Z",
+            "label": "12/18 10:08",
             "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-18T03:35:09.998Z",
-            "label": "12/18 11:35",
+            "at": "2026-12-18T04:17:32.926Z",
+            "label": "12/18 12:17",
             "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-18T05:22:44.998Z",
-            "label": "12/18 13:22",
+            "at": "2026-12-18T06:26:19.389Z",
+            "label": "12/18 14:26",
             "value": 25,
             "reports": 1
           },
           {
-            "at": "2026-12-18T07:10:19.997Z",
-            "label": "12/18 15:10",
+            "at": "2026-12-18T08:35:05.852Z",
+            "label": "12/18 16:35",
             "value": 29,
             "reports": 1
           },
           {
-            "at": "2026-12-18T08:57:54.996Z",
-            "label": "12/18 16:57",
+            "at": "2026-12-18T10:43:52.315Z",
+            "label": "12/18 18:43",
             "value": 33,
             "reports": 1
           },
           {
-            "at": "2026-12-18T10:45:29.996Z",
-            "label": "12/18 18:45",
+            "at": "2026-12-18T12:52:38.778Z",
+            "label": "12/18 20:52",
             "value": 37,
             "reports": 1
           },
           {
-            "at": "2026-12-18T12:33:04.995Z",
-            "label": "12/18 20:33",
+            "at": "2026-12-18T15:01:25.241Z",
+            "label": "12/18 23:01",
             "value": 40,
             "reports": 1
           },
           {
-            "at": "2026-12-18T14:20:39.994Z",
-            "label": "12/18 22:20",
+            "at": "2026-12-18T17:10:11.704Z",
+            "label": "12/19 01:10",
             "value": 44,
             "reports": 1
           },
           {
-            "at": "2026-12-18T16:08:14.994Z",
-            "label": "12/19 00:08",
+            "at": "2026-12-18T19:18:58.167Z",
+            "label": "12/19 03:18",
             "value": 48,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:55:49.993Z",
-            "label": "12/19 01:55",
+            "at": "2026-12-18T21:27:44.630Z",
+            "label": "12/19 05:27",
             "value": 52,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 55,
             "reports": 1
           }
@@ -3127,7 +4167,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-17T23:34:10.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 57,
         "peak": 57,
         "history": [
@@ -3138,68 +4178,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-18T01:24:05.908Z",
-            "label": "12/18 09:24",
+            "at": "2026-12-18T01:45:17.372Z",
+            "label": "12/18 09:45",
             "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-18T03:14:01.816Z",
-            "label": "12/18 11:14",
+            "at": "2026-12-18T03:56:24.744Z",
+            "label": "12/18 11:56",
             "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-18T05:03:57.725Z",
-            "label": "12/18 13:03",
+            "at": "2026-12-18T06:07:32.116Z",
+            "label": "12/18 14:07",
             "value": 26,
             "reports": 1
           },
           {
-            "at": "2026-12-18T06:53:53.633Z",
-            "label": "12/18 14:53",
+            "at": "2026-12-18T08:18:39.488Z",
+            "label": "12/18 16:18",
             "value": 30,
             "reports": 1
           },
           {
-            "at": "2026-12-18T08:43:49.542Z",
-            "label": "12/18 16:43",
+            "at": "2026-12-18T10:29:46.860Z",
+            "label": "12/18 18:29",
             "value": 34,
             "reports": 1
           },
           {
-            "at": "2026-12-18T10:33:45.450Z",
-            "label": "12/18 18:33",
+            "at": "2026-12-18T12:40:54.233Z",
+            "label": "12/18 20:40",
             "value": 38,
             "reports": 1
           },
           {
-            "at": "2026-12-18T12:23:41.359Z",
-            "label": "12/18 20:23",
+            "at": "2026-12-18T14:52:01.605Z",
+            "label": "12/18 22:52",
             "value": 41,
             "reports": 1
           },
           {
-            "at": "2026-12-18T14:13:37.267Z",
-            "label": "12/18 22:13",
+            "at": "2026-12-18T17:03:08.977Z",
+            "label": "12/19 01:03",
             "value": 45,
             "reports": 1
           },
           {
-            "at": "2026-12-18T16:03:33.176Z",
-            "label": "12/19 00:03",
+            "at": "2026-12-18T19:14:16.349Z",
+            "label": "12/19 03:14",
             "value": 49,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:53:29.084Z",
-            "label": "12/19 01:53",
+            "at": "2026-12-18T21:25:23.721Z",
+            "label": "12/19 05:25",
             "value": 53,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 57,
             "reports": 1
           }
@@ -3305,7 +4345,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-17T22:51:03.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 55,
         "peak": 55,
         "history": [
@@ -3316,68 +4356,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-18T00:44:54.090Z",
-            "label": "12/18 08:44",
+            "at": "2026-12-18T01:06:05.554Z",
+            "label": "12/18 09:06",
             "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-18T02:38:45.180Z",
-            "label": "12/18 10:38",
+            "at": "2026-12-18T03:21:08.108Z",
+            "label": "12/18 11:21",
             "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-18T04:32:36.270Z",
-            "label": "12/18 12:32",
+            "at": "2026-12-18T05:36:10.662Z",
+            "label": "12/18 13:36",
             "value": 25,
             "reports": 1
           },
           {
-            "at": "2026-12-18T06:26:27.361Z",
-            "label": "12/18 14:26",
+            "at": "2026-12-18T07:51:13.216Z",
+            "label": "12/18 15:51",
             "value": 29,
             "reports": 1
           },
           {
-            "at": "2026-12-18T08:20:18.451Z",
-            "label": "12/18 16:20",
+            "at": "2026-12-18T10:06:15.770Z",
+            "label": "12/18 18:06",
             "value": 33,
             "reports": 1
           },
           {
-            "at": "2026-12-18T10:14:09.541Z",
-            "label": "12/18 18:14",
+            "at": "2026-12-18T12:21:18.324Z",
+            "label": "12/18 20:21",
             "value": 37,
             "reports": 1
           },
           {
-            "at": "2026-12-18T12:08:00.631Z",
-            "label": "12/18 20:08",
+            "at": "2026-12-18T14:36:20.878Z",
+            "label": "12/18 22:36",
             "value": 40,
             "reports": 1
           },
           {
-            "at": "2026-12-18T14:01:51.722Z",
-            "label": "12/18 22:01",
+            "at": "2026-12-18T16:51:23.432Z",
+            "label": "12/19 00:51",
             "value": 44,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:55:42.812Z",
-            "label": "12/18 23:55",
+            "at": "2026-12-18T19:06:25.986Z",
+            "label": "12/19 03:06",
             "value": 48,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:49:33.902Z",
-            "label": "12/19 01:49",
+            "at": "2026-12-18T21:21:28.540Z",
+            "label": "12/19 05:21",
             "value": 52,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 55,
             "reports": 1
           }
@@ -3493,7 +4533,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-17T21:05:00.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 65,
         "peak": 65,
         "history": [
@@ -3504,68 +4544,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-17T23:08:29.544Z",
-            "label": "12/18 07:08",
+            "at": "2026-12-17T23:29:41.008Z",
+            "label": "12/18 07:29",
             "value": 19,
             "reports": 1
           },
           {
-            "at": "2026-12-18T01:11:59.089Z",
-            "label": "12/18 09:11",
+            "at": "2026-12-18T01:54:22.017Z",
+            "label": "12/18 09:54",
             "value": 23,
             "reports": 1
           },
           {
-            "at": "2026-12-18T03:15:28.634Z",
-            "label": "12/18 11:15",
+            "at": "2026-12-18T04:19:03.025Z",
+            "label": "12/18 12:19",
             "value": 28,
             "reports": 1
           },
           {
-            "at": "2026-12-18T05:18:58.179Z",
-            "label": "12/18 13:18",
+            "at": "2026-12-18T06:43:44.034Z",
+            "label": "12/18 14:43",
             "value": 32,
             "reports": 1
           },
           {
-            "at": "2026-12-18T07:22:27.724Z",
-            "label": "12/18 15:22",
+            "at": "2026-12-18T09:08:25.042Z",
+            "label": "12/18 17:08",
             "value": 37,
             "reports": 1
           },
           {
-            "at": "2026-12-18T09:25:57.268Z",
-            "label": "12/18 17:25",
+            "at": "2026-12-18T11:33:06.051Z",
+            "label": "12/18 19:33",
             "value": 42,
             "reports": 1
           },
           {
-            "at": "2026-12-18T11:29:26.813Z",
-            "label": "12/18 19:29",
+            "at": "2026-12-18T13:57:47.059Z",
+            "label": "12/18 21:57",
             "value": 46,
             "reports": 1
           },
           {
-            "at": "2026-12-18T13:32:56.358Z",
-            "label": "12/18 21:32",
+            "at": "2026-12-18T16:22:28.068Z",
+            "label": "12/19 00:22",
             "value": 51,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:36:25.903Z",
-            "label": "12/18 23:36",
+            "at": "2026-12-18T18:47:09.076Z",
+            "label": "12/19 02:47",
             "value": 56,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:39:55.448Z",
-            "label": "12/19 01:39",
+            "at": "2026-12-18T21:11:50.085Z",
+            "label": "12/19 05:11",
             "value": 60,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 65,
             "reports": 1
           }
@@ -3715,7 +4755,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-17T20:13:29.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 68,
         "peak": 68,
         "history": [
@@ -3726,68 +4766,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-17T22:21:39.544Z",
-            "label": "12/18 06:21",
+            "at": "2026-12-17T22:42:51.008Z",
+            "label": "12/18 06:42",
             "value": 19,
             "reports": 1
           },
           {
-            "at": "2026-12-18T00:29:50.089Z",
-            "label": "12/18 08:29",
+            "at": "2026-12-18T01:12:13.017Z",
+            "label": "12/18 09:12",
             "value": 24,
             "reports": 1
           },
           {
-            "at": "2026-12-18T02:38:00.634Z",
-            "label": "12/18 10:38",
+            "at": "2026-12-18T03:41:35.025Z",
+            "label": "12/18 11:41",
             "value": 29,
             "reports": 1
           },
           {
-            "at": "2026-12-18T04:46:11.179Z",
-            "label": "12/18 12:46",
+            "at": "2026-12-18T06:10:57.034Z",
+            "label": "12/18 14:10",
             "value": 34,
             "reports": 1
           },
           {
-            "at": "2026-12-18T06:54:21.724Z",
-            "label": "12/18 14:54",
+            "at": "2026-12-18T08:40:19.042Z",
+            "label": "12/18 16:40",
             "value": 39,
             "reports": 1
           },
           {
-            "at": "2026-12-18T09:02:32.268Z",
-            "label": "12/18 17:02",
+            "at": "2026-12-18T11:09:41.051Z",
+            "label": "12/18 19:09",
             "value": 44,
             "reports": 1
           },
           {
-            "at": "2026-12-18T11:10:42.813Z",
-            "label": "12/18 19:10",
+            "at": "2026-12-18T13:39:03.059Z",
+            "label": "12/18 21:39",
             "value": 48,
             "reports": 1
           },
           {
-            "at": "2026-12-18T13:18:53.358Z",
-            "label": "12/18 21:18",
+            "at": "2026-12-18T16:08:25.068Z",
+            "label": "12/19 00:08",
             "value": 53,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:27:03.903Z",
-            "label": "12/18 23:27",
+            "at": "2026-12-18T18:37:47.076Z",
+            "label": "12/19 02:37",
             "value": 58,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:35:14.448Z",
-            "label": "12/19 01:35",
+            "at": "2026-12-18T21:07:09.085Z",
+            "label": "12/19 05:07",
             "value": 63,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 68,
             "reports": 1
           }
@@ -3915,7 +4955,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-17T20:02:05.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 57,
         "peak": 57,
         "history": [
@@ -3926,68 +4966,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-17T22:11:17.726Z",
-            "label": "12/18 06:11",
+            "at": "2026-12-17T22:32:29.190Z",
+            "label": "12/18 06:32",
             "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-18T00:20:30.453Z",
-            "label": "12/18 08:20",
+            "at": "2026-12-18T01:02:53.380Z",
+            "label": "12/18 09:02",
             "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-18T02:29:43.179Z",
-            "label": "12/18 10:29",
+            "at": "2026-12-18T03:33:17.571Z",
+            "label": "12/18 11:33",
             "value": 26,
             "reports": 1
           },
           {
-            "at": "2026-12-18T04:38:55.906Z",
-            "label": "12/18 12:38",
+            "at": "2026-12-18T06:03:41.761Z",
+            "label": "12/18 14:03",
             "value": 30,
             "reports": 1
           },
           {
-            "at": "2026-12-18T06:48:08.633Z",
-            "label": "12/18 14:48",
+            "at": "2026-12-18T08:34:05.951Z",
+            "label": "12/18 16:34",
             "value": 34,
             "reports": 1
           },
           {
-            "at": "2026-12-18T08:57:21.359Z",
-            "label": "12/18 16:57",
+            "at": "2026-12-18T11:04:30.142Z",
+            "label": "12/18 19:04",
             "value": 38,
             "reports": 1
           },
           {
-            "at": "2026-12-18T11:06:34.086Z",
-            "label": "12/18 19:06",
+            "at": "2026-12-18T13:34:54.332Z",
+            "label": "12/18 21:34",
             "value": 41,
             "reports": 1
           },
           {
-            "at": "2026-12-18T13:15:46.813Z",
-            "label": "12/18 21:15",
+            "at": "2026-12-18T16:05:18.522Z",
+            "label": "12/19 00:05",
             "value": 45,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:24:59.539Z",
-            "label": "12/18 23:24",
+            "at": "2026-12-18T18:35:42.713Z",
+            "label": "12/19 02:35",
             "value": 49,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:34:12.266Z",
-            "label": "12/19 01:34",
+            "at": "2026-12-18T21:06:06.903Z",
+            "label": "12/19 05:06",
             "value": 53,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 57,
             "reports": 1
           }
@@ -4000,7 +5040,7 @@
       "normalizedUrl": "https://techcrunch.com/2026/12/17/small-pipes-could-be-a-big-business-if-autofac-can-automate-it",
       "originalUrl": "https://techcrunch.com/2026/12/17/small-pipes-could-be-a-big-business-if-autofac-can-automate-it/",
       "titleOriginal": "Small pipes could be a big business—if Autofac can automate it",
-      "summaryOriginal": "Venture capital&#8217;s push into industrial hardware tends to take a top-down approach: High-visbility products like rocket ships and nuclear reactors capture the imagination, then as entrepreneurs dig into the nitty gritty of what it takes to make those a reality, new opportunities emerge. The next one? Fluid lines — the piping, typically metal, that carries [&#8230;]",
+      "summaryOriginal": "Venture capital&#8217;s push into industrial hardware tends to take a top-down approach: High-visibility products like rocket ships and nuclear reactors capture the imagination, then as entrepreneurs dig into the nitty-gritty of what it takes to make those a reality, new opportunities emerge. The next one? Fluid lines — the piping, typically metal, that carries critical [&#8230;]",
       "originalLanguage": "en",
       "author": "Tim Fernholz",
       "category": "business",
@@ -4087,7 +5127,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-17T19:30:32.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 46,
         "peak": 46,
         "history": [
@@ -4098,68 +5138,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-17T21:42:36.817Z",
-            "label": "12/18 05:42",
+            "at": "2026-12-17T22:03:48.281Z",
+            "label": "12/18 06:03",
             "value": 17,
             "reports": 1
           },
           {
-            "at": "2026-12-17T23:54:41.635Z",
-            "label": "12/18 07:54",
+            "at": "2026-12-18T00:37:04.562Z",
+            "label": "12/18 08:37",
             "value": 20,
             "reports": 1
           },
           {
-            "at": "2026-12-18T02:06:46.452Z",
-            "label": "12/18 10:06",
+            "at": "2026-12-18T03:10:20.843Z",
+            "label": "12/18 11:10",
             "value": 23,
             "reports": 1
           },
           {
-            "at": "2026-12-18T04:18:51.270Z",
-            "label": "12/18 12:18",
+            "at": "2026-12-18T05:43:37.125Z",
+            "label": "12/18 13:43",
             "value": 26,
             "reports": 1
           },
           {
-            "at": "2026-12-18T06:30:56.087Z",
-            "label": "12/18 14:30",
+            "at": "2026-12-18T08:16:53.406Z",
+            "label": "12/18 16:16",
             "value": 29,
             "reports": 1
           },
           {
-            "at": "2026-12-18T08:43:00.905Z",
-            "label": "12/18 16:43",
+            "at": "2026-12-18T10:50:09.687Z",
+            "label": "12/18 18:50",
             "value": 32,
             "reports": 1
           },
           {
-            "at": "2026-12-18T10:55:05.722Z",
-            "label": "12/18 18:55",
+            "at": "2026-12-18T13:23:25.968Z",
+            "label": "12/18 21:23",
             "value": 34,
             "reports": 1
           },
           {
-            "at": "2026-12-18T13:07:10.540Z",
-            "label": "12/18 21:07",
+            "at": "2026-12-18T15:56:42.250Z",
+            "label": "12/18 23:56",
             "value": 37,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:19:15.357Z",
-            "label": "12/18 23:19",
+            "at": "2026-12-18T18:29:58.531Z",
+            "label": "12/19 02:29",
             "value": 40,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:31:20.175Z",
-            "label": "12/19 01:31",
+            "at": "2026-12-18T21:03:14.812Z",
+            "label": "12/19 05:03",
             "value": 43,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 46,
             "reports": 1
           }
@@ -4279,7 +5319,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-17T19:25:53.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 65,
         "peak": 65,
         "history": [
@@ -4290,68 +5330,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-17T21:38:23.181Z",
-            "label": "12/18 05:38",
+            "at": "2026-12-17T21:59:34.644Z",
+            "label": "12/18 05:59",
             "value": 19,
             "reports": 1
           },
           {
-            "at": "2026-12-17T23:50:53.362Z",
-            "label": "12/18 07:50",
+            "at": "2026-12-18T00:33:16.289Z",
+            "label": "12/18 08:33",
             "value": 23,
             "reports": 1
           },
           {
-            "at": "2026-12-18T02:03:23.543Z",
-            "label": "12/18 10:03",
+            "at": "2026-12-18T03:06:57.934Z",
+            "label": "12/18 11:06",
             "value": 28,
             "reports": 1
           },
           {
-            "at": "2026-12-18T04:15:53.724Z",
-            "label": "12/18 12:15",
+            "at": "2026-12-18T05:40:39.579Z",
+            "label": "12/18 13:40",
             "value": 32,
             "reports": 1
           },
           {
-            "at": "2026-12-18T06:28:23.905Z",
-            "label": "12/18 14:28",
+            "at": "2026-12-18T08:14:21.224Z",
+            "label": "12/18 16:14",
             "value": 37,
             "reports": 1
           },
           {
-            "at": "2026-12-18T08:40:54.087Z",
-            "label": "12/18 16:40",
+            "at": "2026-12-18T10:48:02.869Z",
+            "label": "12/18 18:48",
             "value": 42,
             "reports": 1
           },
           {
-            "at": "2026-12-18T10:53:24.268Z",
-            "label": "12/18 18:53",
+            "at": "2026-12-18T13:21:44.514Z",
+            "label": "12/18 21:21",
             "value": 46,
             "reports": 1
           },
           {
-            "at": "2026-12-18T13:05:54.449Z",
-            "label": "12/18 21:05",
+            "at": "2026-12-18T15:55:26.159Z",
+            "label": "12/18 23:55",
             "value": 51,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:18:24.630Z",
-            "label": "12/18 23:18",
+            "at": "2026-12-18T18:29:07.804Z",
+            "label": "12/19 02:29",
             "value": 56,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:30:54.811Z",
-            "label": "12/19 01:30",
+            "at": "2026-12-18T21:02:49.449Z",
+            "label": "12/19 05:02",
             "value": 60,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 65,
             "reports": 1
           }
@@ -4451,7 +5491,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-17T18:29:37.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 59,
         "peak": 59,
         "history": [
@@ -4462,68 +5502,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-17T20:47:14.090Z",
-            "label": "12/18 04:47",
+            "at": "2026-12-17T21:08:25.554Z",
+            "label": "12/18 05:08",
             "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-17T23:04:51.180Z",
-            "label": "12/18 07:04",
+            "at": "2026-12-17T23:47:14.108Z",
+            "label": "12/18 07:47",
             "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-18T01:22:28.270Z",
-            "label": "12/18 09:22",
+            "at": "2026-12-18T02:26:02.662Z",
+            "label": "12/18 10:26",
             "value": 26,
             "reports": 1
           },
           {
-            "at": "2026-12-18T03:40:05.361Z",
-            "label": "12/18 11:40",
+            "at": "2026-12-18T05:04:51.216Z",
+            "label": "12/18 13:04",
             "value": 30,
             "reports": 1
           },
           {
-            "at": "2026-12-18T05:57:42.451Z",
-            "label": "12/18 13:57",
+            "at": "2026-12-18T07:43:39.770Z",
+            "label": "12/18 15:43",
             "value": 35,
             "reports": 1
           },
           {
-            "at": "2026-12-18T08:15:19.541Z",
-            "label": "12/18 16:15",
+            "at": "2026-12-18T10:22:28.324Z",
+            "label": "12/18 18:22",
             "value": 39,
             "reports": 1
           },
           {
-            "at": "2026-12-18T10:32:56.631Z",
-            "label": "12/18 18:32",
+            "at": "2026-12-18T13:01:16.878Z",
+            "label": "12/18 21:01",
             "value": 43,
             "reports": 1
           },
           {
-            "at": "2026-12-18T12:50:33.722Z",
-            "label": "12/18 20:50",
+            "at": "2026-12-18T15:40:05.432Z",
+            "label": "12/18 23:40",
             "value": 47,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:08:10.812Z",
-            "label": "12/18 23:08",
+            "at": "2026-12-18T18:18:53.986Z",
+            "label": "12/19 02:18",
             "value": 51,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:25:47.902Z",
-            "label": "12/19 01:25",
+            "at": "2026-12-18T20:57:42.540Z",
+            "label": "12/19 04:57",
             "value": 55,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 59,
             "reports": 1
           }
@@ -4627,7 +5667,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-17T18:00:31.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 50,
         "peak": 50,
         "history": [
@@ -4638,68 +5678,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-17T20:20:46.817Z",
-            "label": "12/18 04:20",
+            "at": "2026-12-17T20:41:58.281Z",
+            "label": "12/18 04:41",
             "value": 17,
             "reports": 1
           },
           {
-            "at": "2026-12-17T22:41:02.635Z",
-            "label": "12/18 06:41",
+            "at": "2026-12-17T23:23:25.562Z",
+            "label": "12/18 07:23",
             "value": 21,
             "reports": 1
           },
           {
-            "at": "2026-12-18T01:01:18.452Z",
-            "label": "12/18 09:01",
+            "at": "2026-12-18T02:04:52.843Z",
+            "label": "12/18 10:04",
             "value": 24,
             "reports": 1
           },
           {
-            "at": "2026-12-18T03:21:34.270Z",
-            "label": "12/18 11:21",
+            "at": "2026-12-18T04:46:20.125Z",
+            "label": "12/18 12:46",
             "value": 27,
             "reports": 1
           },
           {
-            "at": "2026-12-18T05:41:50.087Z",
-            "label": "12/18 13:41",
+            "at": "2026-12-18T07:27:47.406Z",
+            "label": "12/18 15:27",
             "value": 30,
             "reports": 1
           },
           {
-            "at": "2026-12-18T08:02:05.905Z",
-            "label": "12/18 16:02",
+            "at": "2026-12-18T10:09:14.687Z",
+            "label": "12/18 18:09",
             "value": 34,
             "reports": 1
           },
           {
-            "at": "2026-12-18T10:22:21.722Z",
-            "label": "12/18 18:22",
+            "at": "2026-12-18T12:50:41.968Z",
+            "label": "12/18 20:50",
             "value": 37,
             "reports": 1
           },
           {
-            "at": "2026-12-18T12:42:37.540Z",
-            "label": "12/18 20:42",
+            "at": "2026-12-18T15:32:09.250Z",
+            "label": "12/18 23:32",
             "value": 40,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:02:53.357Z",
-            "label": "12/18 23:02",
+            "at": "2026-12-18T18:13:36.531Z",
+            "label": "12/19 02:13",
             "value": 43,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:23:09.175Z",
-            "label": "12/19 01:23",
+            "at": "2026-12-18T20:55:03.812Z",
+            "label": "12/19 04:55",
             "value": 47,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 50,
             "reports": 1
           }
@@ -4802,7 +5842,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-17T17:52:43.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 44,
         "peak": 44,
         "history": [
@@ -4813,68 +5853,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-17T20:13:41.363Z",
-            "label": "12/18 04:13",
+            "at": "2026-12-17T20:34:52.826Z",
+            "label": "12/18 04:34",
             "value": 17,
             "reports": 1
           },
           {
-            "at": "2026-12-17T22:34:39.726Z",
-            "label": "12/18 06:34",
+            "at": "2026-12-17T23:17:02.653Z",
+            "label": "12/18 07:17",
             "value": 20,
             "reports": 1
           },
           {
-            "at": "2026-12-18T00:55:38.089Z",
-            "label": "12/18 08:55",
+            "at": "2026-12-18T01:59:12.480Z",
+            "label": "12/18 09:59",
             "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-18T03:16:36.452Z",
-            "label": "12/18 11:16",
+            "at": "2026-12-18T04:41:22.306Z",
+            "label": "12/18 12:41",
             "value": 25,
             "reports": 1
           },
           {
-            "at": "2026-12-18T05:37:34.815Z",
-            "label": "12/18 13:37",
+            "at": "2026-12-18T07:23:32.133Z",
+            "label": "12/18 15:23",
             "value": 28,
             "reports": 1
           },
           {
-            "at": "2026-12-18T07:58:33.178Z",
-            "label": "12/18 15:58",
+            "at": "2026-12-18T10:05:41.960Z",
+            "label": "12/18 18:05",
             "value": 31,
             "reports": 1
           },
           {
-            "at": "2026-12-18T10:19:31.541Z",
-            "label": "12/18 18:19",
+            "at": "2026-12-18T12:47:51.787Z",
+            "label": "12/18 20:47",
             "value": 33,
             "reports": 1
           },
           {
-            "at": "2026-12-18T12:40:29.904Z",
-            "label": "12/18 20:40",
+            "at": "2026-12-18T15:30:01.613Z",
+            "label": "12/18 23:30",
             "value": 36,
             "reports": 1
           },
           {
-            "at": "2026-12-18T15:01:28.267Z",
-            "label": "12/18 23:01",
+            "at": "2026-12-18T18:12:11.440Z",
+            "label": "12/19 02:12",
             "value": 39,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:22:26.630Z",
-            "label": "12/19 01:22",
+            "at": "2026-12-18T20:54:21.267Z",
+            "label": "12/19 04:54",
             "value": 42,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 44,
             "reports": 1
           }
@@ -5001,7 +6041,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-17T17:41:20.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 68,
         "peak": 68,
         "history": [
@@ -5012,68 +6052,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-17T20:03:20.453Z",
-            "label": "12/18 04:03",
+            "at": "2026-12-17T20:24:31.917Z",
+            "label": "12/18 04:24",
             "value": 19,
             "reports": 1
           },
           {
-            "at": "2026-12-17T22:25:20.907Z",
-            "label": "12/18 06:25",
+            "at": "2026-12-17T23:07:43.835Z",
+            "label": "12/18 07:07",
             "value": 24,
             "reports": 1
           },
           {
-            "at": "2026-12-18T00:47:21.361Z",
-            "label": "12/18 08:47",
+            "at": "2026-12-18T01:50:55.752Z",
+            "label": "12/18 09:50",
             "value": 29,
             "reports": 1
           },
           {
-            "at": "2026-12-18T03:09:21.815Z",
-            "label": "12/18 11:09",
+            "at": "2026-12-18T04:34:07.670Z",
+            "label": "12/18 12:34",
             "value": 34,
             "reports": 1
           },
           {
-            "at": "2026-12-18T05:31:22.269Z",
-            "label": "12/18 13:31",
+            "at": "2026-12-18T07:17:19.588Z",
+            "label": "12/18 15:17",
             "value": 39,
             "reports": 1
           },
           {
-            "at": "2026-12-18T07:53:22.723Z",
-            "label": "12/18 15:53",
+            "at": "2026-12-18T10:00:31.505Z",
+            "label": "12/18 18:00",
             "value": 44,
             "reports": 1
           },
           {
-            "at": "2026-12-18T10:15:23.177Z",
-            "label": "12/18 18:15",
+            "at": "2026-12-18T12:43:43.423Z",
+            "label": "12/18 20:43",
             "value": 48,
             "reports": 1
           },
           {
-            "at": "2026-12-18T12:37:23.631Z",
-            "label": "12/18 20:37",
+            "at": "2026-12-18T15:26:55.341Z",
+            "label": "12/18 23:26",
             "value": 53,
             "reports": 1
           },
           {
-            "at": "2026-12-18T14:59:24.085Z",
-            "label": "12/18 22:59",
+            "at": "2026-12-18T18:10:07.258Z",
+            "label": "12/19 02:10",
             "value": 58,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:21:24.539Z",
-            "label": "12/19 01:21",
+            "at": "2026-12-18T20:53:19.176Z",
+            "label": "12/19 04:53",
             "value": 63,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 68,
             "reports": 1
           }
@@ -5176,7 +6216,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-17T17:00:00.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 59,
         "peak": 59,
         "history": [
@@ -5187,68 +6227,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-17T19:25:45.908Z",
-            "label": "12/18 03:25",
+            "at": "2026-12-17T19:46:57.372Z",
+            "label": "12/18 03:46",
             "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-17T21:51:31.816Z",
-            "label": "12/18 05:51",
+            "at": "2026-12-17T22:33:54.744Z",
+            "label": "12/18 06:33",
             "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-18T00:17:17.725Z",
-            "label": "12/18 08:17",
+            "at": "2026-12-18T01:20:52.116Z",
+            "label": "12/18 09:20",
             "value": 26,
             "reports": 1
           },
           {
-            "at": "2026-12-18T02:43:03.633Z",
-            "label": "12/18 10:43",
+            "at": "2026-12-18T04:07:49.488Z",
+            "label": "12/18 12:07",
             "value": 30,
             "reports": 1
           },
           {
-            "at": "2026-12-18T05:08:49.542Z",
-            "label": "12/18 13:08",
+            "at": "2026-12-18T06:54:46.860Z",
+            "label": "12/18 14:54",
             "value": 35,
             "reports": 1
           },
           {
-            "at": "2026-12-18T07:34:35.450Z",
-            "label": "12/18 15:34",
+            "at": "2026-12-18T09:41:44.233Z",
+            "label": "12/18 17:41",
             "value": 39,
             "reports": 1
           },
           {
-            "at": "2026-12-18T10:00:21.359Z",
-            "label": "12/18 18:00",
+            "at": "2026-12-18T12:28:41.605Z",
+            "label": "12/18 20:28",
             "value": 43,
             "reports": 1
           },
           {
-            "at": "2026-12-18T12:26:07.267Z",
-            "label": "12/18 20:26",
+            "at": "2026-12-18T15:15:38.977Z",
+            "label": "12/18 23:15",
             "value": 47,
             "reports": 1
           },
           {
-            "at": "2026-12-18T14:51:53.176Z",
-            "label": "12/18 22:51",
+            "at": "2026-12-18T18:02:36.349Z",
+            "label": "12/19 02:02",
             "value": 51,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:17:39.084Z",
-            "label": "12/19 01:17",
+            "at": "2026-12-18T20:49:33.721Z",
+            "label": "12/19 04:49",
             "value": 55,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 59,
             "reports": 1
           }
@@ -5359,7 +6399,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-17T17:00:00.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 55,
         "peak": 55,
         "history": [
@@ -5370,68 +6410,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-17T19:25:45.908Z",
-            "label": "12/18 03:25",
+            "at": "2026-12-17T19:46:57.372Z",
+            "label": "12/18 03:46",
             "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-17T21:51:31.816Z",
-            "label": "12/18 05:51",
+            "at": "2026-12-17T22:33:54.744Z",
+            "label": "12/18 06:33",
             "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-18T00:17:17.725Z",
-            "label": "12/18 08:17",
+            "at": "2026-12-18T01:20:52.116Z",
+            "label": "12/18 09:20",
             "value": 25,
             "reports": 1
           },
           {
-            "at": "2026-12-18T02:43:03.633Z",
-            "label": "12/18 10:43",
+            "at": "2026-12-18T04:07:49.488Z",
+            "label": "12/18 12:07",
             "value": 29,
             "reports": 1
           },
           {
-            "at": "2026-12-18T05:08:49.542Z",
-            "label": "12/18 13:08",
+            "at": "2026-12-18T06:54:46.860Z",
+            "label": "12/18 14:54",
             "value": 33,
             "reports": 1
           },
           {
-            "at": "2026-12-18T07:34:35.450Z",
-            "label": "12/18 15:34",
+            "at": "2026-12-18T09:41:44.233Z",
+            "label": "12/18 17:41",
             "value": 37,
             "reports": 1
           },
           {
-            "at": "2026-12-18T10:00:21.359Z",
-            "label": "12/18 18:00",
+            "at": "2026-12-18T12:28:41.605Z",
+            "label": "12/18 20:28",
             "value": 40,
             "reports": 1
           },
           {
-            "at": "2026-12-18T12:26:07.267Z",
-            "label": "12/18 20:26",
+            "at": "2026-12-18T15:15:38.977Z",
+            "label": "12/18 23:15",
             "value": 44,
             "reports": 1
           },
           {
-            "at": "2026-12-18T14:51:53.176Z",
-            "label": "12/18 22:51",
+            "at": "2026-12-18T18:02:36.349Z",
+            "label": "12/19 02:02",
             "value": 48,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:17:39.084Z",
-            "label": "12/19 01:17",
+            "at": "2026-12-18T20:49:33.721Z",
+            "label": "12/19 04:49",
             "value": 52,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 55,
             "reports": 1
           }
@@ -5549,7 +6589,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-17T17:00:00.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 59,
         "peak": 59,
         "history": [
@@ -5560,68 +6600,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-17T19:25:45.908Z",
-            "label": "12/18 03:25",
+            "at": "2026-12-17T19:46:57.372Z",
+            "label": "12/18 03:46",
             "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-17T21:51:31.816Z",
-            "label": "12/18 05:51",
+            "at": "2026-12-17T22:33:54.744Z",
+            "label": "12/18 06:33",
             "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-18T00:17:17.725Z",
-            "label": "12/18 08:17",
+            "at": "2026-12-18T01:20:52.116Z",
+            "label": "12/18 09:20",
             "value": 26,
             "reports": 1
           },
           {
-            "at": "2026-12-18T02:43:03.633Z",
-            "label": "12/18 10:43",
+            "at": "2026-12-18T04:07:49.488Z",
+            "label": "12/18 12:07",
             "value": 30,
             "reports": 1
           },
           {
-            "at": "2026-12-18T05:08:49.542Z",
-            "label": "12/18 13:08",
+            "at": "2026-12-18T06:54:46.860Z",
+            "label": "12/18 14:54",
             "value": 35,
             "reports": 1
           },
           {
-            "at": "2026-12-18T07:34:35.450Z",
-            "label": "12/18 15:34",
+            "at": "2026-12-18T09:41:44.233Z",
+            "label": "12/18 17:41",
             "value": 39,
             "reports": 1
           },
           {
-            "at": "2026-12-18T10:00:21.359Z",
-            "label": "12/18 18:00",
+            "at": "2026-12-18T12:28:41.605Z",
+            "label": "12/18 20:28",
             "value": 43,
             "reports": 1
           },
           {
-            "at": "2026-12-18T12:26:07.267Z",
-            "label": "12/18 20:26",
+            "at": "2026-12-18T15:15:38.977Z",
+            "label": "12/18 23:15",
             "value": 47,
             "reports": 1
           },
           {
-            "at": "2026-12-18T14:51:53.176Z",
-            "label": "12/18 22:51",
+            "at": "2026-12-18T18:02:36.349Z",
+            "label": "12/19 02:02",
             "value": 51,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:17:39.084Z",
-            "label": "12/19 01:17",
+            "at": "2026-12-18T20:49:33.721Z",
+            "label": "12/19 04:49",
             "value": 55,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 59,
             "reports": 1
           }
@@ -5739,7 +6779,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-17T16:53:32.000Z",
-        "endedAt": "2026-12-18T19:43:24.993Z",
+        "endedAt": "2026-12-18T23:36:31.094Z",
         "current": 59,
         "peak": 59,
         "history": [
@@ -5750,68 +6790,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-17T19:19:53.181Z",
-            "label": "12/18 03:19",
+            "at": "2026-12-17T19:41:04.644Z",
+            "label": "12/18 03:41",
             "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-17T21:46:14.362Z",
-            "label": "12/18 05:46",
+            "at": "2026-12-17T22:28:37.289Z",
+            "label": "12/18 06:28",
             "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-18T00:12:35.543Z",
-            "label": "12/18 08:12",
+            "at": "2026-12-18T01:16:09.934Z",
+            "label": "12/18 09:16",
             "value": 26,
             "reports": 1
           },
           {
-            "at": "2026-12-18T02:38:56.724Z",
-            "label": "12/18 10:38",
+            "at": "2026-12-18T04:03:42.579Z",
+            "label": "12/18 12:03",
             "value": 30,
             "reports": 1
           },
           {
-            "at": "2026-12-18T05:05:17.905Z",
-            "label": "12/18 13:05",
+            "at": "2026-12-18T06:51:15.224Z",
+            "label": "12/18 14:51",
             "value": 35,
             "reports": 1
           },
           {
-            "at": "2026-12-18T07:31:39.087Z",
-            "label": "12/18 15:31",
+            "at": "2026-12-18T09:38:47.869Z",
+            "label": "12/18 17:38",
             "value": 39,
             "reports": 1
           },
           {
-            "at": "2026-12-18T09:58:00.268Z",
-            "label": "12/18 17:58",
+            "at": "2026-12-18T12:26:20.514Z",
+            "label": "12/18 20:26",
             "value": 43,
             "reports": 1
           },
           {
-            "at": "2026-12-18T12:24:21.449Z",
-            "label": "12/18 20:24",
+            "at": "2026-12-18T15:13:53.159Z",
+            "label": "12/18 23:13",
             "value": 47,
             "reports": 1
           },
           {
-            "at": "2026-12-18T14:50:42.630Z",
-            "label": "12/18 22:50",
+            "at": "2026-12-18T18:01:25.804Z",
+            "label": "12/19 02:01",
             "value": 51,
             "reports": 1
           },
           {
-            "at": "2026-12-18T17:17:03.811Z",
-            "label": "12/19 01:17",
+            "at": "2026-12-18T20:48:58.449Z",
+            "label": "12/19 04:48",
             "value": 55,
             "reports": 1
           },
           {
-            "at": "2026-12-18T19:43:24.993Z",
-            "label": "12/19 03:43",
+            "at": "2026-12-18T23:36:31.094Z",
+            "label": "12/19 07:36",
             "value": 59,
             "reports": 1
           }
