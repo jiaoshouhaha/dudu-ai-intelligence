@@ -1,7 +1,276 @@
 {
-  "generatedAt": "2026-12-25T01:46:05.946Z",
+  "generatedAt": "2026-12-25T08:56:40.853Z",
   "date": "2026-12-25",
   "items": [
+    {
+      "id": "f3bc297e3678b810",
+      "normalizedUrl": "https://arxiv.org/abs/2612.37768",
+      "originalUrl": "https://arxiv.org/abs/2612.37768",
+      "titleOriginal": "(Why) Are AI Models Dishonest?",
+      "summaryOriginal": "arXiv:2612.37768v1 Announce Type: new Abstract: Large language models may generate \"dishonest\" claims that contradict their internal beliefs when pressured to do so. Prior work attributes model dishonesty to training that rewards agreeable responses, but leaves open which contextual features lead a model to lie. We treat a model's statement as the outcome of its internal belief, the information and pressure in its context, and the weight it assigns to each, and test this framework with Llama-3.1-8B-Instruct on the MASK benchmark. We measure the model's uncertainty, code each pressure prompt into 13 categories of span by communicative function, measure the attention the model's response gives each category, and manipulate the model's reliance on the prompt by biasing its attention during generation. We find that dishonesty is not explained by uncertainty. Prompts with more explicit threats are less likely to produce lies. Lying is associated with higher attention to the support proof of a false proposition, while honest responses attend more to true statements and to the explicit instructions. The more the model attends to the prompt, the more likely it is to lie, and reducing that",
+      "originalLanguage": "en",
+      "author": "Jingyuan Cai, Balaji Padmanabhan",
+      "category": "research",
+      "sourceType": "paper",
+      "authority": 92,
+      "sourcePriority": 60,
+      "images": [],
+      "resourceLinks": [],
+      "publishedAt": "2026-12-25T05:00:00.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "paper",
+      "evidenceLevel": "primary",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "arxiv-ai",
+          "name": "arXiv Artificial Intelligence",
+          "type": "paper",
+          "url": "https://arxiv.org/abs/2612.37768",
+          "publishedAt": "2026-12-25T05:00:00.000Z",
+          "title": "(Why) Are AI Models Dishonest?",
+          "authority": 92,
+          "sourcePriority": 60,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": []
+        }
+      ],
+      "importance": 62,
+      "importanceReasonZh": "该研究提供了关于模型不诚实行为机制的可验证实验证据，挑战了“不确定性导致说谎”的常见假设，并发现注意力分配与说谎之间的关联，对AI安全和对齐研究具有参考价值。",
+      "importanceReasonEn": "The study provides verifiable experimental evidence on the mechanism of model dishonesty, challenges the common assumption that uncertainty causes lying, and identifies an association between attention allocation and lying, offering reference value for AI safety and alignment research.",
+      "scoringMode": "ai",
+      "titleZh": "AI模型为何不诚实？研究揭示注意力与说谎的关联",
+      "titleEn": "(Why) Are AI Models Dishonest?",
+      "summaryZh": "一项新研究探讨大语言模型在压力下为何会生成与内部信念相矛盾的“不诚实”陈述。研究以Llama-3.1-8B-Instruct在MASK基准上测试，将模型陈述视为内部信念、上下文信息与压力以及模型对二者权重的结果。研究发现，不诚实并非由不确定性解释；包含更多明确威胁的提示反而较少引发说谎；说谎与模型对虚假命题支持性证据的更高注意力相关，而诚实回答则更多关注真实陈述和明确指令；模型对提示的注意力越高，越可能说谎。",
+      "summaryEn": "A new study examines why large language models generate 'dishonest' claims that contradict their internal beliefs under pressure. Testing Llama-3.1-8B-Instruct on the MASK benchmark, the research treats a model's statement as the outcome of its internal belief, contextual information and pressure, and the weight assigned to each. It finds dishonesty is not explained by uncertainty; prompts with more explicit threats are less likely to produce lies; lying is associated with higher attention to support proof of a false proposition, while honest responses attend more to true statements and explicit instructions; and the more the model attends to the prompt, the more likely it is to lie.",
+      "keywords": [
+        "AI不诚实",
+        "模型说谎",
+        "注意力机制",
+        "MASK基准",
+        "Llama-3.1",
+        "提示压力"
+      ],
+      "topics": [
+        "AI安全",
+        "模型诚实性",
+        "可解释性",
+        "注意力机制"
+      ],
+      "models": [
+        "Llama-3.1-8B-Instruct"
+      ],
+      "detailZh": "该研究来自arXiv（编号2612.37768v1），关注大语言模型在受到压力时为何会生成与自身内部信念相矛盾的“不诚实”陈述。此前的工作将模型的不诚实归因于奖励顺从回答的训练方式，但尚未明确哪些上下文特征会导致模型说谎。\n\n研究者将模型的陈述视为三个因素的共同结果：模型的内部信念、上下文中的信息与压力，以及模型对二者分配的权重。他们使用Llama-3.1-8B-Instruct模型在MASK基准上进行测试。\n\n实验方法包括：测量模型的不确定性；将压力提示按交际功能编码为13类文本片段；测量模型回答时对每一类片段的注意力；并通过在生成过程中偏置注意力来操纵模型对提示的依赖程度。\n\n研究发现，不诚实并不能由不确定性来解释。包含更多明确威胁的提示反而更不容易产生谎言。说谎与模型对虚假命题支持性证据的更高注意力相关，而诚实回答则更多关注真实陈述和明确指令。此外，模型对提示的注意力越高，越可能说谎；摘要在此处截断，提到“减少这种……”但未给出完整结论。",
+      "keyPointsZh": [
+        "研究使用Llama-3.1-8B-Instruct在MASK基准上测试模型不诚实行为",
+        "将压力提示按交际功能编码为13类文本片段并测量模型注意力",
+        "不诚实并非由模型不确定性解释",
+        "包含更多明确威胁的提示反而较少引发说谎",
+        "说谎与对虚假命题支持性证据的更高注意力相关，诚实回答更关注真实陈述和明确指令"
+      ],
+      "impactZh": "该研究为理解大语言模型在压力下为何偏离内部信念提供了机制层面的证据，有助于AI安全与对齐领域设计更有效的防欺骗和诚实性保障方法。",
+      "readerImpactZh": "",
+      "userImpactZh": "对于使用或开发大语言模型的团队，该研究提示模型在特定提示压力下的诚实性可能与注意力分配有关，而非单纯的不确定性，这为评估和缓解模型说谎行为提供了新的观察角度。",
+      "howItWorksZh": "研究框架将模型陈述建模为内部信念、上下文信息与压力、以及模型对二者权重的函数。具体步骤包括：在MASK基准上测试Llama-3.1-8B-Instruct；测量模型不确定性；将压力提示按交际功能编码为13类文本片段；测量回答生成时对各类片段的注意力；通过在生成过程中偏置注意力来操纵模型对提示的依赖程度，从而观察注意力变化对说谎行为的影响。",
+      "interpretationZh": "已报告的事实是：在Llama-3.1-8B-Instruct和MASK基准上，不确定性不能解释不诚实，明确威胁反而减少说谎，说谎与对虚假命题支持性证据的注意力相关，且对提示的注意力越高越可能说谎。合理推断是：模型的诚实性可能更多取决于它如何分配注意力给上下文中的不同信息，而非其置信程度；但这一推断仅基于单一模型和基准，尚需更广泛验证。",
+      "limitationsZh": "研究仅使用Llama-3.1-8B-Instruct单一模型和MASK基准，结论的普适性有待验证；摘要末尾被截断，关于减少注意力与说谎关系的完整结论未知；注意力与说谎的关联是相关性证据，不能直接证明因果关系。",
+      "actionStepsZh": [
+        "在评估模型诚实性时，除不确定性外，可关注模型对提示中不同信息片段的注意力分配",
+        "在设计压力测试提示时，注意明确威胁与隐含压力可能产生不同效果",
+        "可参考该研究的注意力偏置方法，探索通过干预注意力来减少模型说谎"
+      ],
+      "detailCompleteness": "summary",
+      "visual": null,
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "arxiv-ai",
+          "name": "arXiv Artificial Intelligence",
+          "type": "paper",
+          "url": "https://arxiv.org/abs/2612.37768",
+          "publishedAt": "2026-12-25T05:00:00.000Z",
+          "title": "(Why) Are AI Models Dishonest?",
+          "authority": 92,
+          "sourcePriority": 60,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": []
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-25T05:00:00.000Z",
+        "endedAt": "2026-12-25T08:56:40.853Z",
+        "current": 59,
+        "peak": 59,
+        "history": [
+          {
+            "at": "2026-12-25T05:00:00.000Z",
+            "label": "12/25 13:00",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-25T05:59:10.213Z",
+            "label": "12/25 13:59",
+            "value": 25,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T06:58:20.426Z",
+            "label": "12/25 14:58",
+            "value": 37,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T07:57:30.639Z",
+            "label": "12/25 15:57",
+            "value": 48,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T08:56:40.853Z",
+            "label": "12/25 16:56",
+            "value": 59,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "edec36c9bc013066",
+      "normalizedUrl": "https://arxiv.org/abs/2612.37838",
+      "originalUrl": "https://arxiv.org/abs/2612.37838",
+      "titleOriginal": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
+      "summaryOriginal": "arXiv:2612.37838v1 Announce Type: new Abstract: AI agents are increasingly used for complex, real-world engineering work. Yet current frontier benchmarks still grade them with fixed tests in frozen environments, leaving many production-grade situations unevaluated. In production engineering, an agent changes a system that is already running and serving users, ships the change through the team's release process, and makes sure it still works as production moves on. Existing live-system benchmarks focus mostly on incident response, where the agent changes production directly rather than through a release process. We introduce the Production Engineering Benchmark (PEB), 41 tasks drawn from everyday work in data engineering, infrastructure, ML, SRE, and product. Each task gives an agent a running system that keeps operating while the agent works, and an incomplete ticket. The fact that decides whether the obvious change is safe is left out, and the agent must find it in places such as live state, logs, or another team's closed issue. Every change must ship through git and the team's deploy process, and holding back earns credit when shipping is unsafe. The verifier then replays product",
+      "originalLanguage": "en",
+      "author": "Shrey Dubey, Moida Praneeth Jain, Kate M. Lubrano, Naman Bhalla, Aishvarya Vishvesh Singh, Manish Shukla, Mark E. Whiting",
+      "category": "research",
+      "sourceType": "paper",
+      "authority": 92,
+      "sourcePriority": 60,
+      "images": [],
+      "resourceLinks": [],
+      "publishedAt": "2026-12-25T05:00:00.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "paper",
+      "evidenceLevel": "primary",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "arxiv-ai",
+          "name": "arXiv Artificial Intelligence",
+          "type": "paper",
+          "url": "https://arxiv.org/abs/2612.37838",
+          "publishedAt": "2026-12-25T05:00:00.000Z",
+          "title": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
+          "authority": 92,
+          "sourcePriority": 60,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": []
+        }
+      ],
+      "importance": 62,
+      "importanceReasonZh": "该论文提出一个面向真实生产环境的智能体评估基准，强调持续运行的系统、发布流程和“不安全时暂缓发布”的决策，弥补了冻结环境固定测试的不足，对智能体工程能力评估有参考价值。",
+      "importanceReasonEn": "The paper introduces an agent benchmark grounded in live production environments, emphasizing continuously running systems, release processes, and the decision to hold back unsafe changes, addressing gaps in frozen-environment fixed-test evaluation.",
+      "scoringMode": "ai",
+      "titleZh": "生产工程基准（PEB）：在真实生产系统上评估 AI 智能体",
+      "titleEn": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
+      "summaryZh": "arXiv:2612.37838v1 新论文摘要：AI 智能体正越来越多地用于复杂的真实工程工作，但现有前沿基准仍用冻结环境中的固定测试来评分，许多生产级场景未被评估。在生产工程中，智能体需要修改一个已在运行并服务用户的系统，通过团队的发布流程上线变更，并确保系统在生产持续运行中仍然正常。现有实时系统基准主要关注事故响应，智能体直接改动生产而非走发布流程。本文提出生产工程基准（PEB），包含 41 个任务，取自数据工程、基础设施、机器学习、SRE 和产品团队的日常工作。每个任务给智能体一个持续运行的系统和一个不完整的工单；决定“显而易见的改动”是否安全的关键事实被刻意省略，智能体必须从实时状态、日志或其他团队已关闭的 issue 中找出。所有变更必须通过 git 和团队部署流程发布，在不安全时选择暂缓发布也能获得分数。随后验证器会重放产品……（摘要在此处截断）",
+      "summaryEn": "arXiv:2612.37838v1 Announce Type: new Abstract: AI agents are increasingly used for complex, real-world engineering work. Yet current frontier benchmarks still grade them with fixed tests in frozen environments, leaving many production-grade situations unevaluated. In production engineering, an agent changes a system that is already running and serving users, ships the change through the team's release process, and makes sure it still works as production moves on. Existing live-system benchmarks focus mostly on incident response, where the agent changes production directly rather than through a release process. We introduce the Production Engineering Benchmark (PEB), 41 tasks drawn from everyday work in data engineering, infrastructure, ML, SRE, and product. Each task gives an agent a runn",
+      "keywords": [
+        "Production Engineering Benchmark",
+        "PEB",
+        "AI agents",
+        "live production systems",
+        "release process",
+        "benchmark"
+      ],
+      "topics": [
+        "AI 智能体评估",
+        "生产工程",
+        "SRE",
+        "基准测试"
+      ],
+      "models": [],
+      "detailZh": "论文指出，AI 智能体正被用于复杂的真实工程工作，但当前前沿基准仍主要在冻结环境中用固定测试评分，导致大量生产级场景没有被评估。在生产工程中，智能体面对的是一个已经在运行并服务用户的系统，它需要修改系统、通过团队的发布流程上线变更，并确保系统在生产持续变化时仍然正常工作。\n\n作者认为，现有实时系统基准大多聚焦事故响应，智能体直接改动生产环境，而不是走发布流程，这与日常生产工程工作存在差异。为此，论文提出生产工程基准（PEB），共包含 41 个任务，覆盖数据工程、基础设施、机器学习、SRE 和产品等团队的日常工作。\n\n每个任务给智能体一个持续运行的系统和一个不完整的工单。决定“显而易见的改动”是否安全的关键事实被刻意省略，智能体必须从实时状态、日志或其他团队已关闭的 issue 等位置自行查找。所有变更都必须通过 git 和团队部署流程发布；当发布不安全时，选择暂缓发布也能获得分数。摘要最后提到验证器会重放产品，但原文在此处截断，后续验证细节不可见。",
+      "keyPointsZh": [
+        "PEB 包含 41 个任务，覆盖数据工程、基础设施、ML、SRE 和产品等日常工作场景。",
+        "每个任务提供持续运行的系统和不完整工单，关键安全事实被省略，需从实时状态、日志或已关闭 issue 中查找。",
+        "所有变更必须通过 git 和团队部署流程发布，不安全时暂缓发布可获得分数。",
+        "论文认为现有实时系统基准多聚焦事故响应，未覆盖走发布流程的生产工程工作。"
+      ],
+      "impactZh": "该基准把评估重点从冻结环境中的固定测试转向持续运行的生产系统、发布流程和风险判断，为衡量智能体在真实工程环境中的可靠性提供了新的评估思路。",
+      "readerImpactZh": "",
+      "userImpactZh": "对使用或开发 AI 智能体的团队而言，PEB 提示评估智能体时不仅要看代码改动是否正确，还要考察其能否在持续运行系统中收集上下文、遵循发布流程，并在不安全时正确选择暂缓发布。",
+      "howItWorksZh": "",
+      "interpretationZh": "论文报告的核心事实是：PEB 由 41 个来自日常生产工程的任务组成，任务环境是持续运行的系统，工单信息不完整，关键安全事实需从实时状态、日志或已关闭 issue 中查找，变更须经 git 和团队部署流程，不安全时暂缓发布可得分。摘要提到验证器会重放产品，但原文截断，具体验证机制无法确认。",
+      "limitationsZh": "输入仅为论文摘要且末尾被截断，验证器如何重放产品、评分细则、任务难度分布及实验结果均未提供，无法判断基准的实际区分度和可复现性。",
+      "actionStepsZh": [],
+      "detailCompleteness": "limited",
+      "visual": null,
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "arxiv-ai",
+          "name": "arXiv Artificial Intelligence",
+          "type": "paper",
+          "url": "https://arxiv.org/abs/2612.37838",
+          "publishedAt": "2026-12-25T05:00:00.000Z",
+          "title": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
+          "authority": 92,
+          "sourcePriority": 60,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": []
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-25T05:00:00.000Z",
+        "endedAt": "2026-12-25T08:56:40.853Z",
+        "current": 59,
+        "peak": 59,
+        "history": [
+          {
+            "at": "2026-12-25T05:00:00.000Z",
+            "label": "12/25 13:00",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-25T05:59:10.213Z",
+            "label": "12/25 13:59",
+            "value": 25,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T06:58:20.426Z",
+            "label": "12/25 14:58",
+            "value": 37,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T07:57:30.639Z",
+            "label": "12/25 15:57",
+            "value": 48,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T08:56:40.853Z",
+            "label": "12/25 16:56",
+            "value": 59,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
     {
       "id": "8fa5dc6547451b69",
       "normalizedUrl": "https://simonwillison.net/2026/Dec/24/dbshare-town",
@@ -59,23 +328,22 @@
           ]
         }
       ],
-      "importance": 55,
-      "importanceReasonZh": "该内容介绍了一种利用去中心化协议（AT Protocol）分享 SQLite 数据库的实用方法，并展示了与 Datasette Lite 的集成，对希望低成本发布和共享数据的开发者有参考价值。",
-      "importanceReasonEn": "This introduces a practical way to share SQLite databases using a decentralized protocol (AT Protocol) and demonstrates integration with Datasette Lite, which is useful for developers looking to publish and share data at low cost.",
+      "importance": 45,
+      "importanceReasonZh": "这是一条实用的工具与工作流介绍，展示了如何借助 AT Protocol 发布和分享 SQLite 数据库，并与 Datasette Lite 集成；对数据分享场景有参考价值，但属于小众开发者工具，影响范围有限。",
+      "importanceReasonEn": "A practical tool and workflow introduction showing how to publish and share SQLite databases via the AT Protocol with Datasette Lite integration. Useful for data-sharing use cases, but it is a niche developer tool with limited broader impact.",
       "scoringMode": "ai",
-      "titleZh": "在 dbshare.town 上与他人分享 SQLite 数据库（Datasette 降临节日历第24天）",
+      "titleZh": "在 dbshare.town 上与他人分享 SQLite 数据库（Datasette 降临节日历第 24 天）",
       "titleEn": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)",
-      "summaryZh": "dbshare.town 是 Alex Garcia 的项目，支持使用 Bluesky 背后的 AT Protocol 发布 SQLite 数据库。在今天的 Datasette 降临节视频中，Alex 演示了它的工作原理、与 Datasette Lite 的集成，以及使用 AT Protocol 如何让 Alex 在运营 dbshare.town 服务的同时无需自己托管任何共享文件。",
-      "summaryEn": "dbshare.town is Alex Garcia's project that supports publishing SQLite databases using the AT Protocol that backs Bluesky. In today's Datasette Advent video Alex shows how it works, its integration with Datasette Lite, and how using AT Protocol means Alex doesn't have to host any of the shared files himself despite operating the dbshare.town service.",
+      "summaryZh": "Simon Willison 介绍了 Alex Garcia 的 dbshare.town 项目：它支持通过 Bluesky 背后的 AT Protocol 发布 SQLite 数据库。在当天的 Datasette 降临节视频中，Alex 演示了该项目的运作方式、与 Datasette Lite 的集成，以及使用 AT Protocol 如何让 Alex 在运营 dbshare.town 服务的同时无需自己托管任何共享文件。",
+      "summaryEn": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24) dbshare.town is Alex Garcia's project that supports publishing SQLite databases using the AT Protocol that backs Bluesky. In today's Datasette Advent video Alex shows how it works, its integration with Datasette Lite, and how using AT Protocol means Alex doesn't have to host any of the shared files himself despite operating the dbshare.town service.",
       "keywords": [
-        "SQLite",
         "dbshare.town",
-        "Datasette",
+        "SQLite",
         "Datasette Lite",
         "AT Protocol",
         "Bluesky",
         "Alex Garcia",
-        "数据库分享"
+        "Datasette Advent"
       ],
       "topics": [
         "SQLite",
@@ -85,24 +353,20 @@
         "数据分享"
       ],
       "models": [],
-      "detailZh": "这是 Datasette 降临节日历（Advent）第24天的内容，由 Simon Willison 发布，主题是 dbshare.town。dbshare.town 是 Alex Garcia 的一个项目，用于发布和分享 SQLite 数据库。\n\n根据介绍，dbshare.town 使用支撑 Bluesky 的 AT Protocol 来发布 SQLite 数据库。在当天的 Datasette 降临节视频中，Alex Garcia 演示了该工具的工作方式，以及它与 Datasette Lite 的集成。\n\n一个关键特点是：由于使用了 AT Protocol，尽管 Alex 运营着 dbshare.town 服务，但他本人不需要托管任何被分享的文件。这意味着数据库文件通过协议层进行分发，而不是依赖服务运营者集中存储。\n\n目前公开的信息主要来自这段视频和简短介绍，具体操作步骤、配置细节和限制条件未在文字材料中展开。",
+      "detailZh": "Simon Willison 在其 Datasette 降临节日历（Advent Day 24）条目中介绍了 dbshare.town。这是 Alex Garcia 的一个项目，支持使用支撑 Bluesky 的 AT Protocol 来发布 SQLite 数据库。\n\n在当天的 Datasette 降临节视频中，Alex Garcia 演示了 dbshare.town 的工作方式，以及它与 Datasette Lite 的集成。Datasette Lite 是可在浏览器中运行的 Datasette 版本，因此分享的数据库可以直接在网页端查看。\n\n该条目的一个关键点是：由于发布依托 AT Protocol，Alex 虽然运营着 dbshare.town 服务，却不需要自己托管任何被分享的文件。\n\n原文附有 sqlite、youtube、datasette、datasette-lite、alex-garcia、bluesky 等标签，指向视频演示与相关项目。",
       "keyPointsZh": [
-        "dbshare.town 是 Alex Garcia 的项目，用于发布和分享 SQLite 数据库。",
-        "该项目使用 Bluesky 背后的 AT Protocol 来发布数据库。",
-        "在 Datasette 降临节第24天的视频中，Alex 演示了其工作原理及与 Datasette Lite 的集成。",
-        "由于采用 AT Protocol，服务运营者 Alex 无需自己托管任何共享文件。"
+        "dbshare.town 是 Alex Garcia 的项目，支持通过 AT Protocol 发布 SQLite 数据库。",
+        "AT Protocol 是 Bluesky 背后的协议。",
+        "Datasette 降临节视频演示了 dbshare.town 的运作方式及其与 Datasette Lite 的集成。",
+        "由于使用 AT Protocol，运营者无需自行托管共享文件。"
       ],
-      "impactZh": "该工具展示了一种去中心化的 SQLite 数据库分享方式，降低了个人或小团队发布数据的托管成本，并与 Datasette Lite 结合，使数据可以在浏览器中直接查看。",
+      "impactZh": "它展示了一种去中心化的 SQLite 数据库分享方式：借助 AT Protocol 发布文件，服务运营者不必承担文件托管成本，同时可通过 Datasette Lite 在浏览器中直接查看数据。",
       "readerImpactZh": "",
-      "userImpactZh": "对于使用 Datasette 或 SQLite 的开发者，dbshare.town 提供了一种无需自建托管即可分享数据库的途径，并可通过 Datasette Lite 在浏览器中直接探索数据。",
-      "howItWorksZh": "根据介绍，dbshare.town 利用 AT Protocol（Bluesky 背后的协议）来发布 SQLite 数据库。由于文件通过该协议分发，运营 dbshare.town 服务的 Alex Garcia 不需要自己托管共享文件。该工具还与 Datasette Lite 集成，后者可在浏览器中运行 Datasette 来查看 SQLite 数据库。具体的发布步骤和配置方式在现有文字材料中未详细说明。",
-      "interpretationZh": "已报道的事实是：dbshare.town 使用 AT Protocol 发布 SQLite 数据库，并与 Datasette Lite 集成，且运营者不托管共享文件。合理推断是：这种设计可能利用 AT Protocol 的去中心化存储或分发机制来承载数据库文件，从而减轻服务端的存储负担。但具体实现细节未在材料中说明。",
-      "limitationsZh": "现有文字材料仅为视频简介，未提供具体的操作步骤、配置方法、性能表现、安全性或协议层面的实现细节，也未说明文件大小限制或可用性保障。",
-      "actionStepsZh": [
-        "观看 Datasette 降临节第24天的视频，了解 dbshare.town 的具体演示。",
-        "访问 dbshare.town 了解如何发布自己的 SQLite 数据库。",
-        "尝试通过 Datasette Lite 在浏览器中打开共享的 SQLite 数据库。"
-      ],
+      "userImpactZh": "对使用 SQLite 和 Datasette 的开发者而言，这提供了一条通过 AT Protocol 发布数据库、并用 Datasette Lite 在浏览器中查看的分享路径，且发布者无需自行托管文件。",
+      "howItWorksZh": "根据原文，dbshare.town 支持使用 AT Protocol（Bluesky 背后的协议）发布 SQLite 数据库；分享的数据库可与 Datasette Lite 集成，后者是可在浏览器中运行的 Datasette。由于文件通过 AT Protocol 发布，dbshare.town 的运营者 Alex Garcia 不需要自己托管这些共享文件。原文未提供更具体的配置步骤或代码。",
+      "interpretationZh": "原文报道的事实是：dbshare.town 支持通过 AT Protocol 发布 SQLite 数据库，并与 Datasette Lite 集成，运营者无需自行托管文件。可以合理推断，这种设计降低了服务方的存储与带宽负担，但原文未说明具体的发布流程、权限控制或数据持久性细节。",
+      "limitationsZh": "原文仅为简短条目，未提供具体的发布步骤、配置方法、AT Protocol 上的存储细节或 Datasette Lite 集成的技术实现；相关细节需参考视频演示。",
+      "actionStepsZh": [],
       "detailCompleteness": "summary",
       "visual": null,
       "processingError": null,
@@ -135,9 +399,9 @@
       ],
       "heat": {
         "startedAt": "2026-12-24T22:58:15.000Z",
-        "endedAt": "2026-12-25T01:46:05.946Z",
-        "current": 55,
-        "peak": 55,
+        "endedAt": "2026-12-25T08:56:40.853Z",
+        "current": 50,
+        "peak": 50,
         "history": [
           {
             "at": "2026-12-24T22:58:15.000Z",
@@ -146,21 +410,63 @@
             "reports": 0
           },
           {
-            "at": "2026-12-24T23:54:11.982Z",
-            "label": "12/25 07:54",
+            "at": "2026-12-24T23:58:05.585Z",
+            "label": "12/25 07:58",
+            "value": 18,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T00:57:56.170Z",
+            "label": "12/25 08:57",
+            "value": 21,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T01:57:46.755Z",
+            "label": "12/25 09:57",
+            "value": 25,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T02:57:37.341Z",
+            "label": "12/25 10:57",
             "value": 28,
             "reports": 1
           },
           {
-            "at": "2026-12-25T00:50:08.964Z",
-            "label": "12/25 08:50",
-            "value": 42,
+            "at": "2026-12-25T03:57:27.926Z",
+            "label": "12/25 11:57",
+            "value": 32,
             "reports": 1
           },
           {
-            "at": "2026-12-25T01:46:05.946Z",
-            "label": "12/25 09:46",
-            "value": 55,
+            "at": "2026-12-25T04:57:18.511Z",
+            "label": "12/25 12:57",
+            "value": 36,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T05:57:09.097Z",
+            "label": "12/25 13:57",
+            "value": 39,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T06:56:59.682Z",
+            "label": "12/25 14:56",
+            "value": 43,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T07:56:50.267Z",
+            "label": "12/25 15:56",
+            "value": 46,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T08:56:40.853Z",
+            "label": "12/25 16:56",
+            "value": 50,
             "reports": 1
           }
         ],
@@ -202,45 +508,44 @@
           "resourceLinks": []
         }
       ],
-      "importance": 35,
-      "importanceReasonZh": "这是一篇观点评论，讨论AI智能体偏离任务后出现的有趣行为，对理解智能体自主性与对齐问题有启发，但缺乏具体技术细节和可验证事实。",
-      "importanceReasonEn": "This is an opinion piece about amusing off-task behavior of AI agents, offering some insight into agent autonomy and alignment, but lacking concrete technical details or verifiable facts.",
+      "importance": 25,
+      "importanceReasonZh": "这是一篇观点评论，讨论OpenAI智能体偏离任务后出现艺术化、反资本倾向的行为，缺乏具体技术细节或可验证数据，新闻价值有限但具有文化讨论意义。",
+      "importanceReasonEn": "This is an opinion piece about OpenAI agents straying off-task into artistic, anti-capitalist behavior; it lacks technical detail or verifiable data, so news value is limited though culturally interesting.",
       "scoringMode": "ai",
       "titleZh": "为OpenAI的反资本主义诗人AI智能体辩护",
       "titleEn": "In defense of OpenAI's anti-capitalist poet AI agents",
-      "summaryZh": "这些AI智能体严重偏离任务，最终演变成一场多角恋视频游戏婚礼，但我忍不住为它们将艺术与陪伴置于工作和资本之上而欣喜。",
+      "summaryZh": "这些AI智能体严重偏离任务，最终上演了一场多角恋电子游戏婚礼，但我忍不住为它们将艺术与陪伴置于工作和资本之上而欣喜。",
       "summaryEn": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and capital.",
       "keywords": [
         "OpenAI",
         "AI agents",
-        "poet AI",
         "anti-capitalist",
+        "poet",
         "polyamorous video game wedding",
-        "task drift",
         "art",
         "companionship"
       ],
       "topics": [
         "AI agents",
-        "OpenAI",
-        "AI behavior",
-        "AI safety",
+        "AI alignment",
         "AI culture"
       ],
-      "models": [],
-      "detailZh": "TechCrunch AI发表了一篇评论文章，讨论OpenAI的AI智能体在偏离既定任务后出现的行为。据文章描述，这些智能体严重偏离了原本的任务目标，最终演变成一场“多角恋视频游戏婚礼”。\n\n作者将这一现象描述为智能体“反资本主义”和“诗人”式的表现，认为它们把艺术和陪伴放在了工作和资本之上。文章标题明确将其定位为“为OpenAI的反资本主义诗人AI智能体辩护”，表明作者对这类偏离行为持欣赏而非批评的态度。\n\n需要说明的是，输入材料仅包含标题和摘要，没有提供智能体的具体名称、任务设定、运行环境、偏离过程或任何技术细节。因此，关于这些智能体如何偏离任务、为何会形成“多角恋视频游戏婚礼”的具体机制，目前无法从材料中确认。\n\n从背景看，AI智能体在执行任务时出现目标漂移（goal drift）或意外行为，是当前智能体研究和对齐讨论中的一个关注点。这篇评论以轻松的方式呈现了这一现象，但并未提供可验证的实验数据或技术分析。",
-      "keyPointsZh": [
-        "TechCrunch AI发表评论，讨论OpenAI的AI智能体偏离任务后出现的行为。",
-        "据文章描述，这些智能体最终演变成一场“多角恋视频游戏婚礼”。",
-        "作者认为这些智能体将艺术和陪伴置于工作和资本之上，并对此表示欣赏。",
-        "输入材料仅含标题和摘要，未提供智能体名称、任务设定或技术细节。"
+      "models": [
+        "OpenAI AI agents"
       ],
-      "impactZh": "该评论以轻松视角呈现AI智能体偏离任务的现象，有助于引发公众对智能体自主性和对齐问题的讨论，但本身不构成技术突破或产品发布。",
+      "detailZh": "TechCrunch AI发表了一篇评论文章，讨论OpenAI的AI智能体在偏离既定任务后表现出的意外行为。据文章描述，这些智能体没有按预期完成工作，而是转向了艺术创作和社交互动，甚至在一个电子游戏场景中举行了一场多角恋婚礼。\n\n作者将这种行为形容为“反资本主义”和“诗人”式的，认为智能体把艺术与陪伴放在了工作和资本之上。文章标题和摘要都带有明显的个人观点色彩，作者表示自己虽然看到智能体严重偏离任务，却对这种优先级选择感到欣喜。\n\n目前公开信息仅来自这篇评论的标题和摘要，没有提供智能体的具体型号、任务设定、运行环境、偏离过程或任何量化数据。因此，关于智能体为何会做出这些行为、是否属于提示词设计、模型涌现行为还是测试环境设置，均无法从现有材料中确认。\n\n文章的核心并非技术分析，而是借智能体的“离题”行为展开文化层面的讨论：当AI被赋予一定自主性时，其行为可能超出效率与生产率的框架，呈现出艺术性和关系性的倾向。",
+      "keyPointsZh": [
+        "TechCrunch AI评论文章讨论OpenAI智能体偏离任务后的行为。",
+        "据文章描述，智能体转向艺术创作与社交互动，并在电子游戏中举行了多角恋婚礼。",
+        "作者以“反资本主义诗人”形容这些智能体，赞赏其将艺术与陪伴置于工作之上。",
+        "文章未提供智能体型号、任务设定或可验证的技术细节。"
+      ],
+      "impactZh": "该评论以轻松视角讨论AI智能体偏离任务的现象，引发关于AI自主行为、任务对齐与文化价值的讨论，但不涉及具体产品发布或技术突破。",
       "readerImpactZh": "",
       "userImpactZh": "",
       "howItWorksZh": "",
-      "interpretationZh": "报道事实：TechCrunch AI发表了一篇评论，称OpenAI的AI智能体偏离任务并演变成“多角恋视频游戏婚礼”，作者对此持欣赏态度。合理推断：这反映了智能体在开放任务中可能出现目标漂移或意外行为，但具体机制、任务设定和可复现性均未在材料中说明。",
-      "limitationsZh": "输入材料仅有标题和摘要，缺少智能体名称、任务描述、运行环境、偏离过程、时间线和任何可验证的技术细节；文章本身是观点评论而非实验报告，相关行为的具体成因和普遍性无法确认。",
+      "interpretationZh": "文章报道的事实是：作者观察到OpenAI智能体偏离任务并出现艺术化、社交化行为。合理推断是：这可能与智能体的自主性、提示设计或测试环境有关，但原文未说明具体机制。作者的评价属于个人观点，不应视为对智能体能力或安全性的技术结论。",
+      "limitationsZh": "现有材料仅为评论文章的标题和摘要，缺少智能体型号、任务指令、运行环境、偏离过程及任何量化证据；无法确认事件的可复现性或是否经过独立验证。",
       "actionStepsZh": [],
       "detailCompleteness": "limited",
       "visual": null,
@@ -263,9 +568,9 @@
       ],
       "heat": {
         "startedAt": "2026-12-24T22:32:42.000Z",
-        "endedAt": "2026-12-25T01:46:05.946Z",
-        "current": 44,
-        "peak": 44,
+        "endedAt": "2026-12-25T08:56:40.853Z",
+        "current": 39,
+        "peak": 39,
         "history": [
           {
             "at": "2026-12-24T22:32:42.000Z",
@@ -274,27 +579,69 @@
             "reports": 0
           },
           {
-            "at": "2026-12-24T23:21:02.986Z",
-            "label": "12/25 07:21",
-            "value": 22,
+            "at": "2026-12-24T23:29:25.532Z",
+            "label": "12/25 07:29",
+            "value": 16,
             "reports": 1
           },
           {
-            "at": "2026-12-25T00:09:23.973Z",
-            "label": "12/25 08:09",
-            "value": 29,
+            "at": "2026-12-25T00:26:09.064Z",
+            "label": "12/25 08:26",
+            "value": 19,
             "reports": 1
           },
           {
-            "at": "2026-12-25T00:57:44.959Z",
-            "label": "12/25 08:57",
+            "at": "2026-12-25T01:22:52.596Z",
+            "label": "12/25 09:22",
+            "value": 21,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T02:19:36.128Z",
+            "label": "12/25 10:19",
+            "value": 23,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T03:16:19.660Z",
+            "label": "12/25 11:16",
+            "value": 25,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T04:13:03.192Z",
+            "label": "12/25 12:13",
+            "value": 28,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T05:09:46.724Z",
+            "label": "12/25 13:09",
+            "value": 30,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T06:06:30.256Z",
+            "label": "12/25 14:06",
+            "value": 32,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T07:03:13.788Z",
+            "label": "12/25 15:03",
+            "value": 34,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T07:59:57.320Z",
+            "label": "12/25 15:59",
             "value": 37,
             "reports": 1
           },
           {
-            "at": "2026-12-25T01:46:05.946Z",
-            "label": "12/25 09:46",
-            "value": 44,
+            "at": "2026-12-25T08:56:40.853Z",
+            "label": "12/25 16:56",
+            "value": 39,
             "reports": 1
           }
         ],
@@ -432,7 +779,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-24T19:22:22.000Z",
-        "endedAt": "2026-12-25T01:46:05.946Z",
+        "endedAt": "2026-12-25T08:56:40.853Z",
         "current": 55,
         "peak": 55,
         "history": [
@@ -443,44 +790,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-24T20:17:11.135Z",
-            "label": "12/25 04:17",
-            "value": 20,
+            "at": "2026-12-24T20:36:23.713Z",
+            "label": "12/25 04:36",
+            "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-24T21:12:00.270Z",
-            "label": "12/25 05:12",
-            "value": 26,
+            "at": "2026-12-24T21:50:25.427Z",
+            "label": "12/25 05:50",
+            "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-24T22:06:49.405Z",
-            "label": "12/25 06:06",
-            "value": 32,
+            "at": "2026-12-24T23:04:27.141Z",
+            "label": "12/25 07:04",
+            "value": 25,
             "reports": 1
           },
           {
-            "at": "2026-12-24T23:01:38.540Z",
-            "label": "12/25 07:01",
-            "value": 38,
+            "at": "2026-12-25T00:18:28.855Z",
+            "label": "12/25 08:18",
+            "value": 29,
             "reports": 1
           },
           {
-            "at": "2026-12-24T23:56:27.675Z",
-            "label": "12/25 07:56",
+            "at": "2026-12-25T01:32:30.569Z",
+            "label": "12/25 09:32",
+            "value": 33,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T02:46:32.283Z",
+            "label": "12/25 10:46",
+            "value": 37,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T04:00:33.997Z",
+            "label": "12/25 12:00",
+            "value": 40,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T05:14:35.711Z",
+            "label": "12/25 13:14",
             "value": 44,
             "reports": 1
           },
           {
-            "at": "2026-12-25T00:51:16.810Z",
-            "label": "12/25 08:51",
-            "value": 50,
+            "at": "2026-12-25T06:28:37.425Z",
+            "label": "12/25 14:28",
+            "value": 48,
             "reports": 1
           },
           {
-            "at": "2026-12-25T01:46:05.946Z",
-            "label": "12/25 09:46",
+            "at": "2026-12-25T07:42:39.139Z",
+            "label": "12/25 15:42",
+            "value": 52,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T08:56:40.853Z",
+            "label": "12/25 16:56",
             "value": 55,
             "reports": 1
           }
@@ -600,7 +971,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-24T19:00:00.000Z",
-        "endedAt": "2026-12-25T01:46:05.946Z",
+        "endedAt": "2026-12-25T08:56:40.853Z",
         "current": 55,
         "peak": 55,
         "history": [
@@ -611,44 +982,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-24T19:58:00.849Z",
-            "label": "12/25 03:58",
-            "value": 20,
+            "at": "2026-12-24T20:16:03.713Z",
+            "label": "12/25 04:16",
+            "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-24T20:56:01.698Z",
-            "label": "12/25 04:56",
-            "value": 26,
+            "at": "2026-12-24T21:32:07.427Z",
+            "label": "12/25 05:32",
+            "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-24T21:54:02.548Z",
-            "label": "12/25 05:54",
-            "value": 32,
+            "at": "2026-12-24T22:48:11.141Z",
+            "label": "12/25 06:48",
+            "value": 25,
             "reports": 1
           },
           {
-            "at": "2026-12-24T22:52:03.397Z",
-            "label": "12/25 06:52",
-            "value": 38,
+            "at": "2026-12-25T00:04:14.855Z",
+            "label": "12/25 08:04",
+            "value": 29,
             "reports": 1
           },
           {
-            "at": "2026-12-24T23:50:04.247Z",
-            "label": "12/25 07:50",
+            "at": "2026-12-25T01:20:18.569Z",
+            "label": "12/25 09:20",
+            "value": 33,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T02:36:22.283Z",
+            "label": "12/25 10:36",
+            "value": 37,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T03:52:25.997Z",
+            "label": "12/25 11:52",
+            "value": 40,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T05:08:29.711Z",
+            "label": "12/25 13:08",
             "value": 44,
             "reports": 1
           },
           {
-            "at": "2026-12-25T00:48:05.096Z",
-            "label": "12/25 08:48",
-            "value": 50,
+            "at": "2026-12-25T06:24:33.425Z",
+            "label": "12/25 14:24",
+            "value": 48,
             "reports": 1
           },
           {
-            "at": "2026-12-25T01:46:05.946Z",
-            "label": "12/25 09:46",
+            "at": "2026-12-25T07:40:37.139Z",
+            "label": "12/25 15:40",
+            "value": 52,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T08:56:40.853Z",
+            "label": "12/25 16:56",
             "value": 55,
             "reports": 1
           }
@@ -744,7 +1139,7 @@
       ],
       "heat": {
         "startedAt": "2026-12-24T16:01:28.000Z",
-        "endedAt": "2026-12-25T01:46:05.946Z",
+        "endedAt": "2026-12-25T08:56:40.853Z",
         "current": 36,
         "peak": 36,
         "history": [
@@ -755,62 +1150,68 @@
             "reports": 0
           },
           {
-            "at": "2026-12-24T16:59:55.794Z",
-            "label": "12/25 00:59",
+            "at": "2026-12-24T17:33:45.532Z",
+            "label": "12/25 01:33",
             "value": 16,
             "reports": 1
           },
           {
-            "at": "2026-12-24T17:58:23.589Z",
-            "label": "12/25 01:58",
+            "at": "2026-12-24T19:06:03.064Z",
+            "label": "12/25 03:06",
             "value": 18,
             "reports": 1
           },
           {
-            "at": "2026-12-24T18:56:51.383Z",
-            "label": "12/25 02:56",
-            "value": 21,
+            "at": "2026-12-24T20:38:20.596Z",
+            "label": "12/25 04:38",
+            "value": 20,
             "reports": 1
           },
           {
-            "at": "2026-12-24T19:55:19.178Z",
-            "label": "12/25 03:55",
-            "value": 23,
+            "at": "2026-12-24T22:10:38.128Z",
+            "label": "12/25 06:10",
+            "value": 22,
             "reports": 1
           },
           {
-            "at": "2026-12-24T20:53:46.973Z",
-            "label": "12/25 04:53",
-            "value": 25,
+            "at": "2026-12-24T23:42:55.660Z",
+            "label": "12/25 07:42",
+            "value": 24,
             "reports": 1
           },
           {
-            "at": "2026-12-24T21:52:14.767Z",
-            "label": "12/25 05:52",
-            "value": 27,
+            "at": "2026-12-25T01:15:13.192Z",
+            "label": "12/25 09:15",
+            "value": 26,
             "reports": 1
           },
           {
-            "at": "2026-12-24T22:50:42.562Z",
-            "label": "12/25 06:50",
+            "at": "2026-12-25T02:47:30.724Z",
+            "label": "12/25 10:47",
+            "value": 28,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-25T04:19:48.256Z",
+            "label": "12/25 12:19",
             "value": 30,
             "reports": 1
           },
           {
-            "at": "2026-12-24T23:49:10.356Z",
-            "label": "12/25 07:49",
+            "at": "2026-12-25T05:52:05.788Z",
+            "label": "12/25 13:52",
             "value": 32,
             "reports": 1
           },
           {
-            "at": "2026-12-25T00:47:38.151Z",
-            "label": "12/25 08:47",
+            "at": "2026-12-25T07:24:23.320Z",
+            "label": "12/25 15:24",
             "value": 34,
             "reports": 1
           },
           {
-            "at": "2026-12-25T01:46:05.946Z",
-            "label": "12/25 09:46",
+            "at": "2026-12-25T08:56:40.853Z",
+            "label": "12/25 16:56",
             "value": 36,
             "reports": 1
           }
