@@ -1,7 +1,541 @@
 {
-  "generatedAt": "2026-12-31T20:12:24.068Z",
+  "generatedAt": "2027-01-01T01:39:03.775Z",
   "date": "2027-01-01",
   "items": [
+    {
+      "id": "716bb1da2d4dc130",
+      "normalizedUrl": "https://simonwillison.net/2026/Dec/31/unkernel",
+      "originalUrl": "https://simonwillison.net/2026/Dec/31/unkernel/",
+      "titleOriginal": "unkernel",
+      "summaryOriginal": "unkernel unkernel describes itself as \"a real Linux kernel, compiled to WebAssembly\". It's a new project from Pooya Parsa , who has serious open source credentials as maintainer/creator of Nitro , H3 , and UnJS . I've previously experimented with v86 for running Linux in WebAssembly, but that project emulates an entire computer where unkernel offers a smaller and faster mechanism where syscalls are handled directly by the kernel running as native WASM. The project launched in November but is already attracting a flurry of activity. It works great in a browser, but I'm also excited about its potential application as a robust sandbox for server-side code. unkernel-rs offers a Rust and Python package for running Linux 7.x micro-VMs, using Wasmtime as the WebAssembly engine. Here's a uv one-liner to try that out: uv run --with unkernel-rs python -c ' import unkernel_rs print(unkernel_rs.Vm().shell(\"uname -a\").stdout_text)' I get this output: Linux unkernel 7.3.4+ #603f80190af8 SMP Mon Nov 30 11:42:45 UTC 2026 aarch64 Linux I came across unkernel while digging into computerplease by Steve Faulkner, which uses unkernel to run extremely cheap full Linux machines inside Cloudflare's Durabl",
+      "originalLanguage": "en",
+      "author": "",
+      "category": "opensource",
+      "sourceType": "practitioner",
+      "authority": 90,
+      "sourcePriority": 90,
+      "images": [],
+      "resourceLinks": [
+        "https://github.com/pithings/unkernel",
+        "https://github.com/pi0",
+        "https://nitro.build/",
+        "https://h3.dev/",
+        "https://github.com/unjs",
+        "https://x.com/_pi0_/status/2122108016845566358",
+        "https://github.com/NJannasch/unkernel-rs",
+        "https://wasmtime.dev",
+        "https://github.com/southpolesteve/computerplease",
+        "https://simonwillison.net/tags/javascript",
+        "https://simonwillison.net/tags/linux",
+        "https://simonwillison.net/tags/python"
+      ],
+      "publishedAt": "2026-12-31T23:47:39.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "opensource",
+      "evidenceLevel": "practitioner",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2026/Dec/31/unkernel/",
+          "publishedAt": "2026-12-31T23:47:39.000Z",
+          "title": "unkernel",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://github.com/pithings/unkernel",
+            "https://github.com/pi0",
+            "https://nitro.build/",
+            "https://h3.dev/",
+            "https://github.com/unjs",
+            "https://x.com/_pi0_/status/2122108016845566358",
+            "https://github.com/NJannasch/unkernel-rs",
+            "https://wasmtime.dev",
+            "https://github.com/southpolesteve/computerplease",
+            "https://simonwillison.net/tags/javascript",
+            "https://simonwillison.net/tags/linux",
+            "https://simonwillison.net/tags/python"
+          ]
+        }
+      ],
+      "importance": 72,
+      "importanceReasonZh": "该项目将真实 Linux 内核编译为 WebAssembly，提供比整机模拟更轻量的系统调用处理机制，并已出现 Rust/Python 包和实际应用案例（如 computerplease），对浏览器内运行 Linux 和服务端沙箱具有实用价值。",
+      "importanceReasonEn": "The project compiles a real Linux kernel to WebAssembly with a lighter syscall-handling mechanism than full-machine emulation, and already has Rust/Python packages and real-world usage (e.g., computerplease), offering practical value for running Linux in browsers and as a server-side sandbox.",
+      "scoringMode": "ai",
+      "titleZh": "unkernel：将真实 Linux 内核编译为 WebAssembly",
+      "titleEn": "unkernel: A Real Linux Kernel Compiled to WebAssembly",
+      "summaryZh": "unkernel 是一个将真实 Linux 内核编译为 WebAssembly 的新项目，由 Nitro、H3 和 UnJS 的维护者/创建者 Pooya Parsa 发起。与模拟整台计算机的 v86 不同，unkernel 采用更小更快的机制，由以原生 WASM 运行的内核直接处理系统调用。项目于 11 月启动，已吸引大量关注。它可在浏览器中良好运行，并有望成为服务端代码的稳健沙箱。unkernel-rs 提供 Rust 和 Python 包，使用 Wasmtime 作为 WebAssembly 引擎来运行 Linux 7.x 微型虚拟机。",
+      "summaryEn": "unkernel is a new project that compiles a real Linux kernel to WebAssembly, created by Pooya Parsa, maintainer/creator of Nitro, H3, and UnJS. Unlike v86, which emulates an entire computer, unkernel offers a smaller and faster mechanism where syscalls are handled directly by the kernel running as native WASM. Launched in November, it is already attracting a flurry of activity. It works great in a browser and has potential as a robust sandbox for server-side code. unkernel-rs offers a Rust and Python package for running Linux 7.x micro-VMs using Wasmtime as the WebAssembly engine.",
+      "keywords": [
+        "unkernel",
+        "WebAssembly",
+        "Linux内核",
+        "WASM",
+        "沙箱",
+        "微虚拟机",
+        "Wasmtime",
+        "unkernel-rs"
+      ],
+      "topics": [
+        "WebAssembly",
+        "Linux",
+        "虚拟化",
+        "沙箱",
+        "开源项目"
+      ],
+      "models": [],
+      "detailZh": "unkernel 是一个将真实 Linux 内核编译为 WebAssembly 的新开源项目，由 Pooya Parsa 发起。Parsa 是 Nitro、H3 和 UnJS 的维护者与创建者，在开源领域有深厚积累。项目于 11 月启动，目前已吸引大量关注和活跃参与。\n\n与 v86 等方案不同，v86 模拟的是整台计算机，而 unkernel 采用更小、更快的机制：系统调用由以原生 WASM 运行的内核直接处理。这使得它既能在浏览器中良好运行，也被视为服务端代码的稳健沙箱方案。\n\nunkernel-rs 提供了 Rust 和 Python 包，使用 Wasmtime 作为 WebAssembly 引擎来运行 Linux 7.x 微型虚拟机。作者给出了一个 uv 单行命令示例：uv run --with unkernel-rs python -c 'import unkernel_rs; print(unkernel_rs.Vm().shell(\"uname -a\").stdout_text)'，输出显示为 Linux unkernel 7.3.4+ #603f80190af8 SMP Mon Nov 30 11:42:45 UTC 2026 aarch64 Linux。\n\n该项目是在研究 Steve Faulkner 的 computerplease 时被发现的，computerplease 使用 unkernel 在 Cloudflare 的 Durable Objects 中运行成本极低的完整 Linux 机器。",
+      "keyPointsZh": [
+        "unkernel 将真实 Linux 内核编译为 WebAssembly，由原生 WASM 内核直接处理系统调用，比 v86 整机模拟更小更快。",
+        "项目由 Nitro、H3、UnJS 的创建者 Pooya Parsa 发起，11 月启动后已吸引大量活跃参与。",
+        "unkernel-rs 提供 Rust 和 Python 包，使用 Wasmtime 运行 Linux 7.x 微型虚拟机，并给出可复现的 uv 单行命令示例。",
+        "可在浏览器中运行，并被视为服务端代码的稳健沙箱；computerplease 已用它运行低成本完整 Linux 机器。"
+      ],
+      "impactZh": "unkernel 为在浏览器和服务端运行 Linux 提供了一种比整机模拟更轻量的路径，可能推动 WebAssembly 沙箱和微型虚拟机在云函数、边缘计算等场景中的应用。",
+      "readerImpactZh": "",
+      "userImpactZh": "开发者和团队可通过 unkernel-rs 的 Rust/Python 包，用 Wasmtime 运行 Linux 7.x 微型虚拟机，作为服务端代码沙箱或低成本 Linux 运行环境；也可在浏览器中运行 Linux。",
+      "howItWorksZh": "unkernel 将真实 Linux 内核编译为 WebAssembly，内核以原生 WASM 运行并直接处理系统调用，而非像 v86 那样模拟整台计算机。unkernel-rs 使用 Wasmtime 作为 WebAssembly 引擎运行 Linux 7.x 微型虚拟机。可通过 uv 单行命令试用：uv run --with unkernel-rs python -c 'import unkernel_rs; print(unkernel_rs.Vm().shell(\"uname -a\").stdout_text)'。",
+      "interpretationZh": "已报道的事实是：unkernel 将真实 Linux 内核编译为 WebAssembly，由原生 WASM 内核直接处理系统调用，比 v86 整机模拟更小更快；项目由 Pooya Parsa 发起，11 月启动后活跃；unkernel-rs 提供 Rust/Python 包并用 Wasmtime 运行 Linux 7.x 微型虚拟机；computerplease 已用它运行低成本 Linux 机器。合理推断是：这种轻量机制适合浏览器内运行和服务端沙箱，但具体性能与稳定性仍需更多验证。",
+      "limitationsZh": "来源为 Simon Willison 的博客介绍，未提供详细基准测试、安全审计或生产环境验证数据；项目启动时间较短，生态和稳定性仍待观察。",
+      "actionStepsZh": [
+        "使用 uv 单行命令试用 unkernel-rs：uv run --with unkernel-rs python -c 'import unkernel_rs; print(unkernel_rs.Vm().shell(\"uname -a\").stdout_text)'。",
+        "关注 unkernel 项目及其 Rust/Python 包 unkernel-rs 的后续更新。",
+        "参考 computerplease 的用法，评估其在 Cloudflare Durable Objects 等场景中运行低成本 Linux 机器的可行性。"
+      ],
+      "detailCompleteness": "full",
+      "visual": null,
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2026/Dec/31/unkernel/",
+          "publishedAt": "2026-12-31T23:47:39.000Z",
+          "title": "unkernel",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://github.com/pithings/unkernel",
+            "https://github.com/pi0",
+            "https://nitro.build/",
+            "https://h3.dev/",
+            "https://github.com/unjs",
+            "https://x.com/_pi0_/status/2122108016845566358",
+            "https://github.com/NJannasch/unkernel-rs",
+            "https://wasmtime.dev",
+            "https://github.com/southpolesteve/computerplease",
+            "https://simonwillison.net/tags/javascript",
+            "https://simonwillison.net/tags/linux",
+            "https://simonwillison.net/tags/python"
+          ]
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-31T23:47:39.000Z",
+        "endedAt": "2027-01-01T01:39:03.775Z",
+        "current": 65,
+        "peak": 65,
+        "history": [
+          {
+            "at": "2026-12-31T23:47:39.000Z",
+            "label": "1/1 07:47",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2027-01-01T00:43:21.387Z",
+            "label": "1/1 08:43",
+            "value": 39,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-01T01:39:03.775Z",
+            "label": "1/1 09:39",
+            "value": 65,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "1ccd002b76f4572a",
+      "normalizedUrl": "https://simonwillison.net/2026/Dec/31/grok-5-river-1",
+      "originalUrl": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+      "titleOriginal": "Grok 5 and River-1-Base",
+      "summaryOriginal": "It's the last day of 2026 and two separate labs are rushing out one last model. SpaceX Super Intelligence (they embraced the \"SI\" embarrassment by renaming from SpaceXSI earlier this year - the name switched in their Terms of Service on October 12th ) just announced Grok 5 . Their internal benchmarks rank it highly: On real world SpaceX and Tesla engineering benchmarks, Grok 5 exceeds all publicly available models. Artificial Analysis score it equal to Gemini 4 Neon , just behind OpenAI and Anthropic's best models. Their score of 60 is 25 points higher than SpaceX's previous strongest model, Grok 4.7. The SpaceXSI announcement has more details than we usually get from a closed frontier lab: Grok 5 is a 1.8 trillion parameter looped transformer model, trained on 100 trillion tokens. [...] Grok 5 is the first model using our new C++ stack, trained on 220,000 NVIDIA GPUs in 11 days. [...] They even talked about their power usage during training: We also substantially improved hardware utilization during training. Each GB300 NVL72 rack is rated for 136 kilowatts of power. Our goal is to run the hardware as close to its rated maximum as possible. During Grok 5’s training, the median rac",
+      "originalLanguage": "en",
+      "author": "",
+      "category": "models",
+      "sourceType": "practitioner",
+      "authority": 90,
+      "sourcePriority": 90,
+      "images": [],
+      "resourceLinks": [
+        "https://simonwillison.net/2026/Nov/2/census-bureau-super-intelligence/",
+        "https://spacexsi.com/legal/terms-of-service/previous-2026-10-12",
+        "https://spacexsi.com/news/grok-5",
+        "https://artificialanalysis.ai/articles/grok-5",
+        "https://river.ai/river-1-base",
+        "https://twitter.com/ibab",
+        "https://twitter.com/river_ai_inc/status/2138699333369495631",
+        "https://huggingface.co/riverai-org/River-1-Base",
+        "https://huggingface.co/riverai-org/River-1-Base/blob/main/LICENSE",
+        "https://simonwillison.net/tags/ai",
+        "https://simonwillison.net/tags/generative-ai",
+        "https://simonwillison.net/tags/llms"
+      ],
+      "publishedAt": "2026-12-31T23:33:36.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "industry",
+      "evidenceLevel": "practitioner",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "publishedAt": "2026-12-31T23:33:36.000Z",
+          "title": "Grok 5 and River-1-Base",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://simonwillison.net/2026/Nov/2/census-bureau-super-intelligence/",
+            "https://spacexsi.com/legal/terms-of-service/previous-2026-10-12",
+            "https://spacexsi.com/news/grok-5",
+            "https://artificialanalysis.ai/articles/grok-5",
+            "https://river.ai/river-1-base",
+            "https://twitter.com/ibab",
+            "https://twitter.com/river_ai_inc/status/2138699333369495631",
+            "https://huggingface.co/riverai-org/River-1-Base",
+            "https://huggingface.co/riverai-org/River-1-Base/blob/main/LICENSE",
+            "https://simonwillison.net/tags/ai",
+            "https://simonwillison.net/tags/generative-ai",
+            "https://simonwillison.net/tags/llms"
+          ]
+        }
+      ],
+      "importance": 78,
+      "importanceReasonZh": "Grok 5 是闭源前沿实验室少见的披露训练规模、架构与硬件利用率的发布，且第三方 Artificial Analysis 给出与 Gemini 4 Neon 持平的评分，对模型能力与算力效率的讨论有参考价值。",
+      "importanceReasonEn": "Grok 5 is an unusually detailed closed-lab release disclosing training scale, architecture and hardware utilization, and a third-party Artificial Analysis score puts it level with Gemini 4 Neon, making it useful for discussions of model capability and compute efficiency.",
+      "scoringMode": "ai",
+      "titleZh": "Grok 5 与 River-1-Base",
+      "titleEn": "Grok 5 and River-1-Base",
+      "summaryZh": "2026年最后一天，两家独立实验室各自赶发最后一款模型。SpaceX Super Intelligence（今年早些时候为摆脱“SI”的尴尬，从 SpaceXSI 更名，名称于10月12日在服务条款中变更）刚刚发布了 Grok 5。其内部基准测试排名很高：在真实的 SpaceX 和 Tesla 工程基准上，Grok 5 超过所有公开可用模型。Artificial Analysis 将其评为与 Gemini 4 Neon 持平，仅落后于 OpenAI 和 Anthropic 的最佳模型。其 60 分比 SpaceX 此前最强模型 Grok 4.7 高出 25 分。SpaceXSI 的公告比我们通常从闭源前沿实验室获得的细节更多：Grok 5 是一个 1.8 万亿参数的循环 Transformer 模型，在 100 万亿 token 上训练。[...] Grok 5 是首个使用我们新 C++ 技术栈的模型，在 11 天内用 220,000 块 NVIDIA GPU 训练完成。[...] 他们甚至谈到了训练期间的功耗：我们还大幅提升了训练期间的硬件利用率。每个 GB300 NVL72 机架额定功率为 136 千瓦。我们的目标是让硬件尽可能接近额定最大值运行。在 Grok 5 训练期间，中位机架……",
+      "summaryEn": "It's the last day of 2026 and two separate labs are rushing out one last model. SpaceX Super Intelligence (they embraced the \"SI\" embarrassment by renaming from SpaceXSI earlier this year - the name switched in their Terms of Service on October 12th) just announced Grok 5. Their internal benchmarks rank it highly: On real world SpaceX and Tesla engineering benchmarks, Grok 5 exceeds all publicly available models. Artificial Analysis score it equal to Gemini 4 Neon, just behind OpenAI and Anthropic's best models. Their score of 60 is 25 points higher than SpaceX's previous strongest model, Grok 4.7. The SpaceXSI announcement has more details than we usually get from a closed frontier lab: Grok 5 is a 1.8 trillion parameter looped transformer model, trained on 100 trillion tokens. [...] Grok",
+      "keywords": [
+        "Grok 5",
+        "SpaceX Super Intelligence",
+        "循环 Transformer",
+        "Artificial Analysis",
+        "GB300 NVL72",
+        "训练功耗"
+      ],
+      "topics": [
+        "大模型发布",
+        "训练基础设施",
+        "基准评测"
+      ],
+      "models": [
+        "Grok 5",
+        "Grok 4.7",
+        "Gemini 4 Neon",
+        "River-1-Base"
+      ],
+      "detailZh": "2026年12月31日，SpaceX Super Intelligence（今年早些时候从 SpaceXSI 更名，服务条款中的名称于10月12日变更）发布了 Grok 5。该公司称，在真实的 SpaceX 和 Tesla 工程基准测试上，Grok 5 超过了所有公开可用的模型。第三方评测机构 Artificial Analysis 给出的评分为 60，与 Gemini 4 Neon 持平，仅落后于 OpenAI 和 Anthropic 的最佳模型；这一分数比 SpaceX 此前最强的 Grok 4.7 高出 25 分。\n\n公告披露的模型规格比闭源前沿实验室通常给出的更多：Grok 5 是一个 1.8 万亿参数的循环 Transformer（looped transformer）模型，在 100 万亿 token 上训练。它是首个使用该公司新 C++ 技术栈的模型，训练在 220,000 块 NVIDIA GPU 上历时 11 天完成。\n\n公告还谈到训练期间的功耗与硬件利用率：每个 GB300 NVL72 机架的额定功率为 136 千瓦，团队的目标是让硬件尽可能接近额定最大值运行。原文在此处截断，关于训练期间中位机架利用率的具体数值未完整给出。\n\n同一时间，另一家独立实验室也在发布最后一款模型 River-1-Base，但输入材料中未提供其细节。",
+      "keyPointsZh": [
+        "Grok 5 为 1.8 万亿参数的循环 Transformer，在 100 万亿 token 上训练。",
+        "训练使用 220,000 块 NVIDIA GPU，历时 11 天，是首个采用新 C++ 技术栈的模型。",
+        "Artificial Analysis 评分 60，与 Gemini 4 Neon 持平，比 Grok 4.7 高 25 分。",
+        "公司称在真实 SpaceX 与 Tesla 工程基准上超过所有公开模型。",
+        "训练中追求接近 GB300 NVL72 机架 136 千瓦额定功率运行，但具体利用率数据在原文中被截断。"
+      ],
+      "impactZh": "这是闭源前沿实验室少见的公开训练规模、架构与硬件利用率细节的发布，为外界评估前沿模型的算力投入与效率提供了具体参照；同时第三方评分显示其与 Gemini 4 Neon 处于同一水平，改变了前沿模型竞争格局的讨论。",
+      "readerImpactZh": "",
+      "userImpactZh": "对开发者和团队而言，Grok 5 的循环 Transformer 架构、1.8 万亿参数规模与 11 天 22 万 GPU 的训练配置，可作为评估推理成本与部署可行性的参考；但公告未给出 API 价格、上下文长度或可用性信息，实际使用影响尚不明确。",
+      "howItWorksZh": "",
+      "interpretationZh": "已报道的事实是：SpaceXSI 公布了 Grok 5 的参数规模、训练 token 数、GPU 数量与训练时长，并称其在内部工程基准上领先；Artificial Analysis 给出 60 分，与 Gemini 4 Neon 持平。合理推断是：循环 Transformer 架构与高硬件利用率目标表明该公司在算力效率上做了针对性优化。但“超过所有公开模型”的说法仅基于其内部基准，尚待独立验证。",
+      "limitationsZh": "原文在功耗段落处截断，中位机架利用率等关键数据缺失；SpaceX 与 Tesla 工程基准为内部测试，缺乏第三方复现；Artificial Analysis 的评分方法与误差范围未在材料中说明；River-1-Base 仅有名称，无任何细节；公告未提及价格、上下文窗口、开放程度或发布时间表。",
+      "actionStepsZh": [],
+      "detailCompleteness": "summary",
+      "visual": {
+        "type": "comparison",
+        "titleZh": "数据对比",
+        "unit": "",
+        "noteZh": "",
+        "insightZh": "Grok 5 的 Artificial Analysis 评分为 60，比 Grok 4.7 的 35 分高 25 分。",
+        "data": [
+          {
+            "label": "Grok 5 (Artificial Analysis)",
+            "value": 60,
+            "display": ""
+          },
+          {
+            "label": "Grok 4.7 (Artificial Analysis)",
+            "value": 35,
+            "display": ""
+          }
+        ]
+      },
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "publishedAt": "2026-12-31T23:33:36.000Z",
+          "title": "Grok 5 and River-1-Base",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": [
+            "https://simonwillison.net/2026/Nov/2/census-bureau-super-intelligence/",
+            "https://spacexsi.com/legal/terms-of-service/previous-2026-10-12",
+            "https://spacexsi.com/news/grok-5",
+            "https://artificialanalysis.ai/articles/grok-5",
+            "https://river.ai/river-1-base",
+            "https://twitter.com/ibab",
+            "https://twitter.com/river_ai_inc/status/2138699333369495631",
+            "https://huggingface.co/riverai-org/River-1-Base",
+            "https://huggingface.co/riverai-org/River-1-Base/blob/main/LICENSE",
+            "https://simonwillison.net/tags/ai",
+            "https://simonwillison.net/tags/generative-ai",
+            "https://simonwillison.net/tags/llms"
+          ]
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-31T23:33:36.000Z",
+        "endedAt": "2027-01-01T01:39:03.775Z",
+        "current": 68,
+        "peak": 68,
+        "history": [
+          {
+            "at": "2026-12-31T23:33:36.000Z",
+            "label": "1/1 07:33",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2027-01-01T00:15:25.258Z",
+            "label": "1/1 08:15",
+            "value": 32,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-01T00:57:14.516Z",
+            "label": "1/1 08:57",
+            "value": 50,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-01T01:39:03.775Z",
+            "label": "1/1 09:39",
+            "value": 68,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "c66c256b97437811",
+      "normalizedUrl": "https://latent.space/p/2026-recap",
+      "originalUrl": "https://latent.space/p/2026-recap/",
+      "titleOriginal": "Creating Luck and Latent Space ft Gergely Orosz and 2026 Greatest Hits (Year in Review)",
+      "summaryOriginal": "I spent a year tweeting about JavaScript, TypeScript and React. Crickets. Then I watched JSConf Iceland from home, wrote up Dan Abramov’s React Suspense demo and Dan shared it. Was that luck? Gergely Orosz (@GergelyOrosz) (",
+      "originalLanguage": "en",
+      "author": "Latent.Space",
+      "category": "opinion",
+      "sourceType": "community",
+      "authority": 84,
+      "sourcePriority": 82,
+      "images": [
+        "https://i.ytimg.com/vi/yqnEXp6Zsi0/maxresdefault.jpg"
+      ],
+      "resourceLinks": [
+        "https://x.com/GergelyOrosz",
+        "https://www.youtube.com/watch?v=yqnEXp6Zsi0",
+        "https://youtu.be/yqnEXp6Zsi0?t=1133",
+        "https://youtu.be/yqnEXp6Zsi0?t=0",
+        "https://youtu.be/yqnEXp6Zsi0?t=107",
+        "https://www.givedirectly.org/latent",
+        "https://www.givedirectly.org/legacy-giving/",
+        "https://youtu.be/yqnEXp6Zsi0?t=171",
+        "https://youtu.be/iz4N7v1awbY",
+        "https://youtu.be/yqnEXp6Zsi0?t=185",
+        "https://learninpublic.org/",
+        "https://thetechresume.com/"
+      ],
+      "publishedAt": "2026-12-31T21:37:40.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "opinion",
+      "evidenceLevel": "unverified",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "latent-space",
+          "name": "Latent Space",
+          "type": "community",
+          "url": "https://latent.space/p/2026-recap/",
+          "publishedAt": "2026-12-31T21:37:40.000Z",
+          "title": "Creating Luck and Latent Space ft Gergely Orosz and 2026 Greatest Hits (Year in Review)",
+          "authority": 84,
+          "sourcePriority": 82,
+          "publishedPrecision": "minute",
+          "images": [
+            "https://i.ytimg.com/vi/yqnEXp6Zsi0/maxresdefault.jpg"
+          ],
+          "resourceLinks": [
+            "https://x.com/GergelyOrosz",
+            "https://www.youtube.com/watch?v=yqnEXp6Zsi0",
+            "https://youtu.be/yqnEXp6Zsi0?t=1133",
+            "https://youtu.be/yqnEXp6Zsi0?t=0",
+            "https://youtu.be/yqnEXp6Zsi0?t=107",
+            "https://www.givedirectly.org/latent",
+            "https://www.givedirectly.org/legacy-giving/",
+            "https://youtu.be/yqnEXp6Zsi0?t=171",
+            "https://youtu.be/iz4N7v1awbY",
+            "https://youtu.be/yqnEXp6Zsi0?t=185",
+            "https://learninpublic.org/",
+            "https://thetechresume.com/"
+          ]
+        }
+      ],
+      "importance": 28,
+      "importanceReasonZh": "这是一期播客/年度回顾节目，内容以个人经历和职业讨论为主，不涉及具体模型、产品发布或可验证的技术数据，信息价值有限。",
+      "importanceReasonEn": "This is a podcast year-in-review episode centered on personal anecdotes and career discussion, with no specific models, product launches or verifiable technical data, so its informational value is limited.",
+      "scoringMode": "ai",
+      "titleZh": "创造运气与潜在空间：Gergely Orosz 与 2026 年度精选（年度回顾）",
+      "titleEn": "Creating Luck and Latent Space ft Gergely Orosz and 2026 Greatest Hits (Year in Review)",
+      "summaryZh": "Latent Space 年度回顾节目，邀请 Gergely Orosz 讨论“创造运气”与潜在空间。节目以一段个人经历开场：作者一年在推特上发布 JavaScript、TypeScript 和 React 内容却无人问津，随后在家观看 JSConf Iceland，写下 Dan Abramov 的 React Suspense 演示并获其转发。节目由此引出“这是运气吗”的讨论。",
+      "summaryEn": "Latent Space's year-in-review episode featuring Gergely Orosz, discussing creating luck and latent space. It opens with a personal anecdote: a year of tweeting about JavaScript, TypeScript and React drew no response, until the author watched JSConf Iceland from home, wrote up Dan Abramov's React Suspense demo, and Dan shared it. The episode uses this to ask whether that was luck.",
+      "keywords": [
+        "Latent Space",
+        "Gergely Orosz",
+        "年度回顾",
+        "创造运气",
+        "React Suspense",
+        "开发者职业"
+      ],
+      "topics": [
+        "career",
+        "developer-community",
+        "content-creation",
+        "ai-industry"
+      ],
+      "models": [],
+      "detailZh": "Latent Space 发布了一期年度回顾节目，标题为《Creating Luck and Latent Space ft Gergely Orosz and 2026 Greatest Hits (Year in Review)》，嘉宾为 Gergely Orosz（@GergelyOrosz）。\n\n节目以一段个人经历作为引子：作者表示自己花了一年时间在推特上发布关于 JavaScript、TypeScript 和 React 的内容，却没有得到任何回应；之后他在家观看了 JSConf Iceland，写下了 Dan Abramov 的 React Suspense 演示内容，Dan 随后转发了这篇文章。节目由此提出“这是运气吗”的问题，并围绕“创造运气”与“潜在空间”展开讨论。\n\n除上述开场故事和嘉宾信息外，现有素材未提供节目中的其他具体观点、数据或结论，因此无法进一步还原讨论细节。",
+      "keyPointsZh": [
+        "Latent Space 发布年度回顾节目，嘉宾为 Gergely Orosz。",
+        "节目以作者一年发推无人回应、后因撰写 React Suspense 演示文章获 Dan Abramov 转发的经历开场。",
+        "节目围绕“这是运气吗”以及“创造运气”与“潜在空间”的主题展开讨论。",
+        "现有素材未包含节目中的其他具体观点或数据。"
+      ],
+      "impactZh": "该节目属于开发者社区与职业话题的讨论，对技术选型或行业格局没有直接影响，主要价值在于为内容创作者和开发者提供关于曝光与机会的思考角度。",
+      "readerImpactZh": "",
+      "userImpactZh": "",
+      "howItWorksZh": "",
+      "interpretationZh": "可确认的事实是：这是一期 Latent Space 年度回顾节目，嘉宾为 Gergely Orosz，开场讲述了一段关于内容曝光与机会的个人经历。至于节目对“创造运气”的具体论述和结论，现有素材未提供，无法判断。",
+      "limitationsZh": "现有素材仅为节目标题、简介和开场故事，缺少节目正文内容、具体观点与数据，无法核实讨论的完整内容。",
+      "actionStepsZh": [],
+      "detailCompleteness": "limited",
+      "visual": null,
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "latent-space",
+          "name": "Latent Space",
+          "type": "community",
+          "url": "https://latent.space/p/2026-recap/",
+          "publishedAt": "2026-12-31T21:37:40.000Z",
+          "title": "Creating Luck and Latent Space ft Gergely Orosz and 2026 Greatest Hits (Year in Review)",
+          "authority": 84,
+          "sourcePriority": 82,
+          "publishedPrecision": "minute",
+          "images": [
+            "https://i.ytimg.com/vi/yqnEXp6Zsi0/maxresdefault.jpg"
+          ],
+          "resourceLinks": [
+            "https://x.com/GergelyOrosz",
+            "https://www.youtube.com/watch?v=yqnEXp6Zsi0",
+            "https://youtu.be/yqnEXp6Zsi0?t=1133",
+            "https://youtu.be/yqnEXp6Zsi0?t=0",
+            "https://youtu.be/yqnEXp6Zsi0?t=107",
+            "https://www.givedirectly.org/latent",
+            "https://www.givedirectly.org/legacy-giving/",
+            "https://youtu.be/yqnEXp6Zsi0?t=171",
+            "https://youtu.be/iz4N7v1awbY",
+            "https://youtu.be/yqnEXp6Zsi0?t=185",
+            "https://learninpublic.org/",
+            "https://thetechresume.com/"
+          ]
+        }
+      ],
+      "heat": {
+        "startedAt": "2026-12-31T21:37:40.000Z",
+        "endedAt": "2027-01-01T01:39:03.775Z",
+        "current": 41,
+        "peak": 41,
+        "history": [
+          {
+            "at": "2026-12-31T21:37:40.000Z",
+            "label": "1/1 05:37",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2026-12-31T22:25:56.755Z",
+            "label": "1/1 06:25",
+            "value": 19,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-31T23:14:13.510Z",
+            "label": "1/1 07:14",
+            "value": 25,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-01T00:02:30.265Z",
+            "label": "1/1 08:02",
+            "value": 30,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-01T00:50:47.020Z",
+            "label": "1/1 08:50",
+            "value": 35,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-01T01:39:03.775Z",
+            "label": "1/1 09:39",
+            "value": 41,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
     {
       "id": "0a9da094656c9387",
       "normalizedUrl": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange",
@@ -37,40 +571,40 @@
           "resourceLinks": []
         }
       ],
-      "importance": 45,
-      "importanceReasonZh": "该报道提出了 AI 可能自主产生新数学概念的说法，但来源材料非常有限，缺少具体模型、论文或可验证细节，因此重要性中等偏低。",
-      "importanceReasonEn": "The report claims AI may be generating novel mathematical ideas, but the source material is very limited and lacks specific models, papers, or verifiable details, so importance is moderate-low.",
+      "importance": 35,
+      "importanceReasonZh": "该报道提出AI可能正在产生新的数学想法，但来源材料非常有限，缺少具体模型、方法、验证结果或专家细节，因此重要性评分较低。",
+      "importanceReasonEn": "The report suggests AI may be generating new mathematical ideas, but the source material is very limited, lacking specific models, methods, verification results, or expert details, so the importance score is low.",
       "scoringMode": "ai",
-      "titleZh": "AI 正在提出连专家都觉得陌生的数学",
-      "titleEn": "AI is coming up with math that even experts find strange",
-      "summaryZh": "AI 可能正在产生自己的新想法，其中包括一种陌生的新数学。",
+      "titleZh": "AI正在提出连专家都觉得陌生的数学",
+      "titleEn": "AI Is Coming Up with Math That Even Experts Find Strange",
+      "summaryZh": "AI可能正在产生自己的新想法，其中包括一种陌生的新数学。",
       "summaryEn": "AI may be coming up with ideas of its own now, including a strange new kind of math.",
       "keywords": [
         "AI",
         "数学",
         "新数学",
         "专家",
-        "自主想法"
+        "研究"
       ],
       "topics": [
-        "AI for math",
-        "AI research",
-        "mathematical discovery"
+        "AI数学研究",
+        "AI创造力",
+        "数学发现"
       ],
       "models": [],
-      "detailZh": "TechCrunch AI 的一篇报道称，AI 可能正在提出自己的新想法，其中包括一种连专家都觉得陌生的新数学。报道的标题和摘要都强调“专家觉得奇怪”，暗示这种数学形式或概念超出了现有数学家的直觉范围。\n\n目前可确认的信息仅限于标题和摘要：文章没有在给定材料中说明是哪一个 AI 系统、使用了什么方法、产生了什么具体数学对象，也没有提供论文、实验数据或专家姓名。因此，无法判断这是经过同行评审的数学发现、模型生成的候选猜想，还是对某种非标准数学表达的概括性描述。\n\n从背景看，AI 辅助数学研究近年来受到关注，包括用模型探索猜想、生成证明思路或发现模式。但“AI 提出新数学”这一说法需要区分：是模型生成了可验证的新定理，还是生成了人类难以理解但尚未证明有效的形式化结构。现有材料不足以作出区分。\n\n由于发布时间标注为 2026 年 12 月 31 日，且来源仅为一条简短摘要，本文只能作为线索性信息，不能据此确认具体成果或影响。",
+      "detailZh": "TechCrunch AI 的一篇报道称，AI 可能正在提出自己的新想法，其中包括一种连专家都觉得陌生的新数学。报道的标题和摘要都使用了“可能”这一措辞，表明相关说法尚未被当作确定事实呈现。\n\n目前可获得的材料只有标题和一句摘要，没有说明涉及哪些 AI 系统、使用了什么方法、所谓“新数学”具体指什么，也没有给出专家姓名、论文、实验过程或验证结果。\n\n因此，现有信息只能确认这是一则关于 AI 与数学发现关系的报道，无法进一步判断其技术细节或可信程度。",
       "keyPointsZh": [
-        "TechCrunch AI 报道称 AI 可能正在产生自己的新想法。",
-        "报道提到一种连专家都觉得陌生的“新数学”。",
-        "给定材料未提供具体模型、论文、实验数据或专家姓名。",
-        "无法确认该数学成果是否经过验证或同行评审。"
+        "报道称AI可能正在产生自己的新想法。",
+        "报道提到一种连专家都觉得陌生的新数学。",
+        "标题和摘要均使用“可能”，未将说法表述为确定事实。",
+        "来源材料未提供具体模型、方法或验证细节。"
       ],
-      "impactZh": "如果该说法得到具体研究支持，可能意味着 AI 开始参与数学概念的提出，而不仅是证明辅助；但当前材料不足以确认其实际影响。",
+      "impactZh": "如果相关说法得到验证，可能引发对AI能否参与数学发现以及如何评估其产出的讨论；但目前材料不足以确认其实际影响。",
       "readerImpactZh": "",
       "userImpactZh": "",
       "howItWorksZh": "",
-      "interpretationZh": "报道的核心说法是 AI 可能提出了专家感到陌生的新数学。这是报道中的表述，而非已核实事实；由于缺少模型、方法和验证信息，目前只能将其视为一个待确认的研究线索，不能推断 AI 已具备自主数学发现能力。",
-      "limitationsZh": "来源仅为标题和摘要，缺少模型名称、论文链接、实验设置、专家评论和验证结果；发布时间为未来日期，内容真实性无法从给定材料确认。",
+      "interpretationZh": "报道事实层面只说明TechCrunch AI提出了AI可能产生新数学想法的说法；至于AI是否真的创造了新数学、这种数学是否有意义，现有材料无法确认，需要等待具体研究或验证信息。",
+      "limitationsZh": "来源仅有标题和一句摘要，缺少模型名称、研究方法、数学内容、专家身份、论文或实验验证等关键信息，相关说法未经核实。",
       "actionStepsZh": [],
       "detailCompleteness": "limited",
       "visual": null,
@@ -93,9 +627,9 @@
       ],
       "heat": {
         "startedAt": "2026-12-31T19:27:58.000Z",
-        "endedAt": "2026-12-31T20:12:24.068Z",
-        "current": 50,
-        "peak": 50,
+        "endedAt": "2027-01-01T01:39:03.775Z",
+        "current": 44,
+        "peak": 44,
         "history": [
           {
             "at": "2026-12-31T19:27:58.000Z",
@@ -104,9 +638,45 @@
             "reports": 0
           },
           {
-            "at": "2026-12-31T20:12:24.068Z",
-            "label": "1/1 04:12",
-            "value": 50,
+            "at": "2026-12-31T20:20:58.825Z",
+            "label": "1/1 04:20",
+            "value": 18,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-31T21:13:59.650Z",
+            "label": "1/1 05:13",
+            "value": 23,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-31T22:07:00.475Z",
+            "label": "1/1 06:07",
+            "value": 27,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-31T23:00:01.300Z",
+            "label": "1/1 07:00",
+            "value": 31,
+            "reports": 1
+          },
+          {
+            "at": "2026-12-31T23:53:02.125Z",
+            "label": "1/1 07:53",
+            "value": 36,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-01T00:46:02.950Z",
+            "label": "1/1 08:46",
+            "value": 40,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-01T01:39:03.775Z",
+            "label": "1/1 09:39",
+            "value": 44,
             "reports": 1
           }
         ],
@@ -187,42 +757,41 @@
           "resourceLinks": []
         }
       ],
-      "importance": 28,
-      "importanceReasonZh": "这是一篇行业盘点类文章，汇总已关停或未达预期的AI项目，对判断行业周期和产品风险有参考价值，但缺乏单一重大事件和可验证细节。",
-      "importanceReasonEn": "This is an industry roundup of shut-down or under-delivering AI projects; useful for judging cycles and product risk, but lacks a single major event or verifiable detail.",
+      "importance": 35,
+      "importanceReasonZh": "该文是一份持续更新的 AI 失败项目清单，对行业观察有参考价值，但源材料仅提供标题和摘要，缺少具体项目细节、数据与时间线，信息量有限。",
+      "importanceReasonEn": "This is a running list of failed AI projects with reference value for industry observers, but the source only provides a title and summary without specific project details, data, or timelines, limiting its informational value.",
       "scoringMode": "ai",
-      "titleZh": "AI坟场：一份持续更新的失败项目与初创公司清单",
+      "titleZh": "AI 坟场：未能成功的项目与初创公司持续清单",
       "titleEn": "The AI graveyard: a running list of projects and startups that didn't make it",
-      "summaryZh": "从苹果多次推迟的Siri AI到OpenAI混乱的“超级应用”发布，本文梳理了已关停或未达预期的AI项目。",
+      "summaryZh": "从苹果多次推迟的 Siri AI 到 OpenAI 混乱的“超级应用”发布，本文梳理了已关停或未达预期的 AI 项目。",
       "summaryEn": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
       "keywords": [
-        "AI坟场",
-        "项目关停",
+        "AI 坟场",
         "Siri AI",
+        "OpenAI",
         "超级应用",
-        "预期落空"
+        "项目关停",
+        "未达预期"
       ],
       "topics": [
-        "AI项目失败",
-        "行业复盘",
-        "产品预期管理"
+        "AI 行业动态",
+        "项目失败案例",
+        "初创公司"
       ],
-      "models": [
-        "GPT / Codex"
-      ],
-      "detailZh": "TechCrunch AI发布了一篇题为“AI坟场”的持续更新清单，主题是汇总那些已经关停或未能达到预期的AI项目与初创公司。文章在摘要中给出的两个例子是：苹果多次推迟的Siri AI，以及OpenAI一次被形容为“混乱”的“超级应用”发布。\n\n从现有信息看，这篇文章属于行业复盘性质的盘点，而非针对某一事件的独家报道。它把不同公司、不同阶段的失败或延期案例放在同一份清单里，便于读者横向观察AI产品落地过程中的常见问题。\n\n需要说明的是，输入材料只提供了标题和一句摘要，没有给出清单的完整条目、各项目的具体时间线、关停原因或数据来源。因此本文无法核实每个案例的细节，也无法确认清单的更新频率和收录标准。\n\n可以确定的事实仅限于：文章存在、由TechCrunch AI发布、发布于2026年11月14日，并以苹果Siri AI延期和OpenAI“超级应用”发布作为示例。其余内容均需以原文为准。",
+      "models": [],
+      "detailZh": "TechCrunch AI 发布了一份题为“AI 坟场”的持续更新清单，旨在记录那些已关停或未能达到预期的 AI 项目与初创公司。根据现有摘要，清单中提到了两个代表性案例：苹果公司多次推迟的 Siri AI，以及 OpenAI 一次被描述为“混乱”的“超级应用”发布。\n\n文章将这两类情况并列呈现：一类是产品发布严重延期、未能兑现承诺；另一类是发布过程出现问题、未达市场预期。摘要表明，该清单的收录标准包括“已关停”或“未达预期”的 AI 项目。\n\n由于源材料仅包含标题与简短摘要，未提供各项目的具体关停时间、原因、涉及团队规模或财务数据，也无法确认清单的完整项目数量与更新频率。因此，目前只能确认该清单的存在及其收录方向，无法对单个案例做进一步的事实性展开。",
       "keyPointsZh": [
-        "TechCrunch AI发布了一份持续更新的“AI坟场”清单，收录关停或未达预期的AI项目与初创公司。",
-        "文中举例包括苹果多次推迟的Siri AI，以及OpenAI被形容为混乱的“超级应用”发布。",
-        "文章属于行业盘点，而非单一事件的深度报道。",
-        "输入材料未提供清单完整条目、时间线和关停原因等细节。"
+        "TechCrunch AI 维护一份记录已关停或未达预期的 AI 项目与初创公司的持续清单。",
+        "清单中提及苹果多次推迟的 Siri AI 作为未达预期的案例。",
+        "清单中提及 OpenAI 一次被描述为“混乱”的“超级应用”发布。",
+        "源材料仅提供标题和摘要，未包含具体项目细节、数据或时间线。"
       ],
-      "impactZh": "这类盘点有助于行业观察者识别AI产品从发布到落地之间的常见风险点，例如交付延期、产品定位不清和发布节奏失控，但单篇文章本身不构成对市场走向的直接推动。",
+      "impactZh": "该清单为观察 AI 行业的项目失败模式提供了一个汇总视角，有助于从业者和投资者识别产品延期、发布混乱等常见风险信号。但由于缺乏具体数据和案例细节，其分析深度有限。",
       "readerImpactZh": "",
       "userImpactZh": "",
       "howItWorksZh": "",
-      "interpretationZh": "可确认的事实是：TechCrunch AI刊发了这份清单，并以Siri AI延期和OpenAI“超级应用”发布作为示例。合理推断是：文章意在通过案例集合呈现AI项目失败或延期的共性模式。但清单的收录标准、条目数量和具体结论均未在输入材料中体现，不宜据此对个别公司下判断。",
-      "limitationsZh": "输入仅含标题与一句摘要，缺少清单完整内容、各案例的时间线与原因、数据来源及更新机制；文中对OpenAI发布的“混乱”描述属于媒体措辞，未提供具体依据，相关细节均未核实。",
+      "interpretationZh": "已报道的事实是：TechCrunch AI 发布了一份持续更新的 AI 失败项目清单，并点名了苹果 Siri AI 的多次推迟和 OpenAI“超级应用”的混乱发布。合理推断是：该清单可能用于追踪 AI 行业中的产品延期、发布失误和项目关停现象，但具体收录标准和完整名单在现有材料中无法确认。",
+      "limitationsZh": "源材料仅有标题和摘要，缺少各项目的具体关停时间、原因、团队规模、财务数据及清单的完整项目数量与更新频率，无法核实单个案例的细节。",
       "actionStepsZh": [],
       "detailCompleteness": "limited",
       "visual": null,
@@ -284,9 +853,9 @@
       ],
       "heat": {
         "startedAt": "2026-12-31T18:30:00.000Z",
-        "endedAt": "2026-12-31T20:12:24.068Z",
-        "current": 99,
-        "peak": 99,
+        "endedAt": "2027-01-01T01:39:03.775Z",
+        "current": 100,
+        "peak": 100,
         "history": [
           {
             "at": "2026-12-31T18:30:00.000Z",
@@ -295,15 +864,51 @@
             "reports": 0
           },
           {
-            "at": "2026-12-31T19:21:12.034Z",
-            "label": "1/1 03:21",
-            "value": 72,
+            "at": "2026-12-31T19:23:37.971Z",
+            "label": "1/1 03:23",
+            "value": 52,
             "reports": 4
           },
           {
-            "at": "2026-12-31T20:12:24.068Z",
-            "label": "1/1 04:12",
-            "value": 99,
+            "at": "2026-12-31T20:17:15.943Z",
+            "label": "1/1 04:17",
+            "value": 59,
+            "reports": 4
+          },
+          {
+            "at": "2026-12-31T21:10:53.915Z",
+            "label": "1/1 05:10",
+            "value": 67,
+            "reports": 4
+          },
+          {
+            "at": "2026-12-31T22:04:31.887Z",
+            "label": "1/1 06:04",
+            "value": 74,
+            "reports": 4
+          },
+          {
+            "at": "2026-12-31T22:58:09.859Z",
+            "label": "1/1 06:58",
+            "value": 81,
+            "reports": 4
+          },
+          {
+            "at": "2026-12-31T23:51:47.831Z",
+            "label": "1/1 07:51",
+            "value": 88,
+            "reports": 4
+          },
+          {
+            "at": "2027-01-01T00:45:25.803Z",
+            "label": "1/1 08:45",
+            "value": 95,
+            "reports": 4
+          },
+          {
+            "at": "2027-01-01T01:39:03.775Z",
+            "label": "1/1 09:39",
+            "value": 100,
             "reports": 4
           }
         ],
