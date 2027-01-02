@@ -1,7 +1,504 @@
 {
-  "generatedAt": "2027-01-02T00:06:24.958Z",
+  "generatedAt": "2027-01-02T05:59:36.093Z",
   "date": "2027-01-02",
   "items": [
+    {
+      "id": "485af53fde999bc4",
+      "normalizedUrl": "https://arxiv.org/abs/2612.49216",
+      "originalUrl": "https://arxiv.org/abs/2612.49216",
+      "titleOriginal": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
+      "summaryOriginal": "arXiv:2612.49216v1 Announce Type: new Abstract: Small language models (SLMs) have emerged as a promising solution for privacy-preserving, low-latency artificial intelligence on edge devices. However, SLM inference remains constrained by memory footprint and data-movement overhead, with the vocabulary-dependent language modeling head (LM-head) constituting a substantial bottleneck. Existing vocabulary-reduction methods reduce these costs but typically treat queries independently, overlooking the temporal locality inherent in multi-turn interactions and missing opportunities to reuse LM-head rows across turns. To address this limitation, we formulate the cross-turn LM-head caching problem and introduce SLMCoach, a context-adaptive framework for efficient multi-turn SLM inference. By exploiting contextual continuity across dialogue turns, SLMCoach selectively retains LM-head rows with high reuse potential and incrementally updates a budget-constrained cache, reducing redundant parameter movement across consecutive queries. Empirical evaluations on a multi-turn dialogue benchmark demonstrate that SLMCoach reduces the LM-head footprint by 99.2% and peak GPU memory by 51.5% while maintai",
+      "originalLanguage": "en",
+      "author": "Shih-Hsuan Chiu, Ming-Syan Chen",
+      "category": "research",
+      "sourceType": "paper",
+      "authority": 92,
+      "sourcePriority": 60,
+      "images": [],
+      "resourceLinks": [],
+      "publishedAt": "2027-01-02T05:00:00.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "paper",
+      "evidenceLevel": "primary",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "arxiv-ai",
+          "name": "arXiv Artificial Intelligence",
+          "type": "paper",
+          "url": "https://arxiv.org/abs/2612.49216",
+          "publishedAt": "2027-01-02T05:00:00.000Z",
+          "title": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
+          "authority": 92,
+          "sourcePriority": 60,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": []
+        }
+      ],
+      "importance": 62,
+      "importanceReasonZh": "该论文针对边缘设备上小语言模型推理的LM-head内存与数据移动瓶颈，提出跨轮复用缓存机制，并在多轮对话基准上报告了显著的内存占用下降，对边缘端多轮对话部署有实际参考价值；但摘要被截断，精度保持情况与实验细节未完整披露。",
+      "importanceReasonEn": "The paper targets the LM-head memory and data-movement bottleneck in edge SLM inference with a cross-turn reuse caching mechanism, reporting substantial memory reductions on a multi-turn dialogue benchmark; it is practically relevant for edge multi-turn deployment, though the abstract is truncated a",
+      "scoringMode": "ai",
+      "titleZh": "SLMCoach：面向高效小语言模型推理的上下文自适应LM-Head缓存与跨轮复用",
+      "titleEn": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
+      "summaryZh": "arXiv:2612.49216v1 新论文摘要：小语言模型（SLM）已成为边缘设备上隐私保护、低延迟人工智能的有前景方案。然而，SLM推理仍受内存占用和数据移动开销制约，其中依赖词表的语言建模头（LM-head）构成显著瓶颈。现有词表缩减方法降低了这些成本，但通常独立处理每个查询，忽视了多轮交互中固有的时间局部性，错失了跨轮复用LM-head行的机会。为解决这一局限，作者形式化了跨轮LM-head缓存问题，并提出SLMCoach——一个面向高效多轮SLM推理的上下文自适应框架。通过利用对话轮次间的上下文连续性，SLMCoach选择性保留具有高复用潜力的LM-head行，并增量更新预算受限的缓存，从而减少连续查询间的冗余参数移动。在多轮对话基准上的实证评估表明，SLMCoach将LM-head内存占用降低99.2%，峰值GPU内存降低51.5%，同时保持（摘要在此处截断）。",
+      "summaryEn": "arXiv:2612.49216v1 Announce Type: new Abstract: Small language models (SLMs) have emerged as a promising solution for privacy-preserving, low-latency artificial intelligence on edge devices. However, SLM inference remains constrained by memory footprint and data-movement overhead, with the vocabulary-dependent language modeling head (LM-head) constituting a substantial bottleneck. Existing vocabulary-reduction methods reduce these costs but typically treat queries independently, overlooking the temporal locality inherent in multi-turn interactions and missing opportunities to reuse LM-head rows across turns. To address this limitation, we formulate the cross-turn LM-head caching problem and introduce SLMCoach, a context-adaptive framework for efficient multi-turn SLM inference. By exploiti",
+      "keywords": [
+        "SLM",
+        "LM-head",
+        "跨轮缓存",
+        "词表缩减",
+        "GPU内存",
+        "多轮对话"
+      ],
+      "topics": [
+        "小语言模型",
+        "边缘推理",
+        "多轮对话",
+        "内存优化",
+        "LM-head缓存"
+      ],
+      "models": [
+        "SLMCoach"
+      ],
+      "detailZh": "该论文来自arXiv（编号2612.49216v1），属于新提交论文。作者指出，小语言模型（SLM）适合在边缘设备上提供隐私保护、低延迟的AI能力，但推理过程受内存占用和数据移动开销限制，其中与词表规模相关的语言建模头（LM-head）是主要瓶颈之一。\n\n现有词表缩减方法虽然能降低这部分成本，但通常把每个查询独立处理，忽略了多轮交互中存在的时序局部性，因而错过了在不同对话轮次之间复用LM-head行的机会。\n\n针对这一问题，论文形式化了“跨轮LM-head缓存”问题，并提出SLMCoach框架。其核心思路是利用对话轮次之间的上下文连续性，选择性保留具有较高复用潜力的LM-head行，并在预算约束下增量更新缓存，从而减少连续查询之间重复的参数搬运。\n\n在多轮对话基准上的实证评估显示，SLMCoach将LM-head内存占用降低99.2%，峰值GPU内存降低51.5%。摘要在此处被截断，关于精度保持情况以及具体实验设置的后续描述未在输入中给出。",
+      "keyPointsZh": [
+        "论文形式化了跨轮LM-head缓存问题，指出既有词表缩减方法按单次查询独立处理，忽略了多轮对话的时序局部性。",
+        "SLMCoach利用对话轮次间的上下文连续性，选择性保留高复用潜力的LM-head行，并在预算约束下增量更新缓存。",
+        "在多轮对话基准上，SLMCoach报告LM-head内存占用降低99.2%、峰值GPU内存降低51.5%。",
+        "摘要被截断，精度保持情况与完整实验细节未在输入中披露。"
+      ],
+      "impactZh": "该工作把优化对象从单次查询的词表缩减扩展到多轮对话中的跨轮复用，为边缘设备上内存受限的SLM多轮推理提供了一种新的缓存思路；若精度保持得到验证，可降低边缘端部署LM-head的内存与数据移动成本。",
+      "readerImpactZh": "",
+      "userImpactZh": "对在边缘设备或内存受限环境中部署小语言模型、且应用场景为多轮对话的开发者与团队，该框架提供了一种在预算约束下缓存LM-head行以减少重复参数搬运的思路；但摘要未给出精度保持数据，实际采用前需核对完整论文中的精度与延迟结果。",
+      "howItWorksZh": "根据摘要，SLMCoach的工作方式为：利用多轮对话中上下文连续所带来的时序局部性，判断哪些LM-head行具有较高的跨轮复用潜力并将其选择性保留；缓存受预算约束，并随对话轮次增量更新，从而在连续查询之间减少冗余的LM-head参数移动。摘要未披露具体的缓存替换策略、预算设定方式或实现细节。",
+      "interpretationZh": "论文报告的事实是：SLMCoach在多轮对话基准上将LM-head内存占用降低99.2%、峰值GPU内存降低51.5%。合理推断是：这些收益来自跨轮复用LM-head行、减少重复参数搬运；但由于摘要截断，精度是否保持、基准规模与硬件条件等均无法从输入中确认。",
+      "limitationsZh": "输入仅为被截断的论文摘要：精度保持情况、基准名称与规模、对比基线、硬件环境、缓存预算设置及实现细节均未披露；99.2%与51.5%的降幅仅来自作者自述的单篇论文评估，尚未经过独立复现。",
+      "actionStepsZh": [
+        "查阅完整论文，确认SLMCoach在精度保持方面的具体结果及所用多轮对话基准。",
+        "关注其缓存预算设定与增量更新策略，评估是否适配自身边缘部署的内存约束。"
+      ],
+      "detailCompleteness": "summary",
+      "visual": {
+        "type": "bar",
+        "titleZh": "数据对比",
+        "unit": "",
+        "noteZh": "",
+        "insightZh": "论文报告LM-head内存占用降幅（99.2%）明显大于峰值GPU内存降幅（51.5%），说明优化主要作用于LM-head这一局部瓶颈，而非整体显存占用。",
+        "data": [
+          {
+            "label": "LM-head内存占用降幅",
+            "value": 99.2,
+            "display": ""
+          },
+          {
+            "label": "峰值GPU内存降幅",
+            "value": 51.5,
+            "display": ""
+          }
+        ]
+      },
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "arxiv-ai",
+          "name": "arXiv Artificial Intelligence",
+          "type": "paper",
+          "url": "https://arxiv.org/abs/2612.49216",
+          "publishedAt": "2027-01-02T05:00:00.000Z",
+          "title": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
+          "authority": 92,
+          "sourcePriority": 60,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": []
+        }
+      ],
+      "heat": {
+        "startedAt": "2027-01-02T05:00:00.000Z",
+        "endedAt": "2027-01-02T05:59:36.093Z",
+        "current": 59,
+        "peak": 59,
+        "history": [
+          {
+            "at": "2027-01-02T05:00:00.000Z",
+            "label": "1/2 13:00",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2027-01-02T05:59:36.093Z",
+            "label": "1/2 13:59",
+            "value": 59,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "ba0a228608fda3dd",
+      "normalizedUrl": "https://arxiv.org/abs/2612.49247",
+      "originalUrl": "https://arxiv.org/abs/2612.49247",
+      "titleOriginal": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
+      "summaryOriginal": "arXiv:2612.49247v1 Announce Type: new Abstract: Organisations that run AI agents in regulated work must keep automatic records of what the agents did (EU AI Act Art. 12), protect them against tampering and deletion (DORA), erase personal data on request (GDPR Art. 17), keep people in control of the agents (AI Act Art. 14), and report incidents on fixed clocks. This paper evaluates every core feature of ZizkaDB, an agent-native compliance database, against those obligations, with eleven experiments on the released software. Of 17 classes of change by a database writer, the server's own check caught 7, the offline verifier 9, and the offline verifier given an export the auditor kept 15; we state the two attacks no check can catch and why. An erasure removed a person from rows, indexes, vectors, caches, logs and later exports, while their bytes stayed in the database files until VACUUM FULL, in the write-ahead log and in earlier backups; we quantify each. Causal chains and past states were rebuilt exactly in all sampled cases. A suspended agent started no further action in 50 trials and stopped within 5 ms at the median; access ended within 8 ms of an identity provider's deprovisionin",
+      "originalLanguage": "en",
+      "author": "Mir Arshad Ali Talpur",
+      "category": "research",
+      "sourceType": "paper",
+      "authority": 92,
+      "sourcePriority": 60,
+      "images": [],
+      "resourceLinks": [],
+      "publishedAt": "2027-01-02T05:00:00.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "paper",
+      "evidenceLevel": "primary",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "arxiv-ai",
+          "name": "arXiv Artificial Intelligence",
+          "type": "paper",
+          "url": "https://arxiv.org/abs/2612.49247",
+          "publishedAt": "2027-01-02T05:00:00.000Z",
+          "title": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
+          "authority": 92,
+          "sourcePriority": 60,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": []
+        }
+      ],
+      "importance": 72,
+      "importanceReasonZh": "该论文针对受监管行业中运行AI智能体的组织所面临的合规记录、防篡改、数据擦除与人类监督等核心义务，提出了一个可验证的数据库方案，并给出了11项实验的量化结果，包括不同验证层级的篡改检测覆盖率、擦除后残留位置及智能体暂停响应时间。这些结果对理解AI智能体合规基础设施的实际能力边界具有参考价值，但论文为预印本，且部分结论（如两种无法检测的攻击）提示了方案局限。",
+      "importanceReasonEn": "The paper addresses core compliance obligations for organizations running AI agents in regulated work—verifiable records, tamper protection, erasure, and human oversight—and provides quantitative results from eleven experiments, including tamper-detection coverage across verification tiers, residual",
+      "scoringMode": "ai",
+      "titleZh": "面向智能体的合规数据库：在欧盟AI法案、DORA与GDPR下为AI智能体提供可验证记录、数据擦除与监督",
+      "titleEn": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
+      "summaryZh": "该论文评估了ZizkaDB这一面向智能体的合规数据库，对照欧盟AI法案第12条（自动记录）、DORA（防篡改与删除）、GDPR第17条（应请求擦除个人数据）、AI法案第14条（人类控制）及固定时限事件报告等义务，在已发布软件上进行了11项实验。在17类数据库写入者变更中，服务器自检捕获7类，离线验证器捕获9类，审计员保留导出副本后离线验证器可捕获15类；论文还说明了两种任何检查都无法捕获的攻击。擦除操作将个人数据从行、索引、向量、缓存、日志及后续导出中移除，但其字节仍留在数据库文件（直至VACUUM FULL）、预写日志和早期备份中，论文对此进行了量化。因果链与历史状态在所有抽样案例中均被精确重建。被暂停的智能体在50次试验中未再发起任何操作，中位停止时间在5毫秒内；身份提供商撤销权限后，访问在8毫秒内终止。",
+      "summaryEn": "This paper evaluates ZizkaDB, an agent-native compliance database, against obligations including EU AI Act Art. 12 (automatic records), DORA (tamper and deletion protection), GDPR Art. 17 (erasure on request), AI Act Art. 14 (human control), and fixed-clock incident reporting, through eleven experiments on released software. Of 17 classes of change by a database writer, the server's own check caught 7, the offline verifier 9, and the offline verifier given an auditor-kept export 15; the paper states two attacks no check can catch and why. An erasure removed a person from rows, indexes, vectors, caches, logs and later exports, while their bytes stayed in database files until VACUUM FULL, in the write-ahead log and in earlier backups; each is quantified. Causal chains and past states were re",
+      "keywords": [
+        "ZizkaDB",
+        "agent-native database",
+        "EU AI Act Art. 12",
+        "DORA",
+        "GDPR Art. 17",
+        "tamper-evident records",
+        "erasure",
+        "offline verifier"
+      ],
+      "topics": [
+        "AI合规",
+        "智能体治理",
+        "数据擦除",
+        "可验证审计",
+        "欧盟AI法案",
+        "DORA",
+        "GDPR"
+      ],
+      "models": [],
+      "detailZh": "该论文（arXiv:2612.49247v1）研究的是在受监管工作中运行AI智能体的组织如何满足多项合规义务：欧盟AI法案第12条要求自动记录智能体的行为，DORA要求保护记录免受篡改和删除，GDPR第17条要求应请求擦除个人数据，AI法案第14条要求人类保持对智能体的控制，此外还有固定时限的事件报告要求。论文对ZizkaDB这一“面向智能体的合规数据库”的每一项核心功能对照上述义务进行了评估，并在已发布软件上开展了11项实验。\n\n在防篡改方面，论文考察了数据库写入者可能进行的17类变更。结果显示，服务器自身的检查捕获了其中7类，离线验证器捕获了9类，而如果审计员保留了一份导出副本，离线验证器可捕获15类。论文同时说明了有两种攻击是任何检查都无法捕获的，并解释了原因。\n\n在数据擦除方面，实验显示一次擦除操作将某个人从行、索引、向量、缓存、日志以及后续导出中移除，但其字节仍留在数据库文件中，直到执行VACUUM FULL；此外，预写日志（WAL）和早期备份中也存在残留。论文对每一处残留进行了量化。\n\n在可追溯性方面，因果链和历史状态在所有抽样案例中都被精确重建。在监督控制方面，被暂停的智能体在50次试验中未再发起任何后续操作，停止时间的中位数为5毫秒以内；当身份提供商撤销权限后，访问在8毫秒内终止。",
+      "keyPointsZh": [
+        "论文对照欧盟AI法案第12条与第14条、DORA和GDPR第17条，评估了ZizkaDB这一面向智能体的合规数据库。",
+        "在17类数据库写入者变更中，服务器自检捕获7类，离线验证器捕获9类，审计员保留导出副本后离线验证器捕获15类；另有两种攻击任何检查都无法捕获。",
+        "擦除操作将个人数据从行、索引、向量、缓存、日志和后续导出中移除，但字节仍残留在数据库文件（直至VACUUM FULL）、预写日志和早期备份中，论文对此进行了量化。",
+        "因果链与历史状态在所有抽样案例中均被精确重建。",
+        "被暂停的智能体在50次试验中未再发起操作，中位停止时间在5毫秒内；身份提供商撤销权限后访问在8毫秒内终止。"
+      ],
+      "impactZh": "该研究为受监管行业中部署AI智能体的组织提供了一套可验证的合规记录与监督方案，并量化了不同验证层级的检测能力与擦除残留风险，有助于组织理解合规基础设施的实际保障范围与盲区。",
+      "readerImpactZh": "",
+      "userImpactZh": "对于在受监管环境中使用或开发AI智能体的团队，该论文提示：仅依赖数据库服务器自检不足以覆盖多数篡改类型，审计员保留独立导出副本可显著提升可验证性；数据擦除后仍需关注数据库文件、预写日志和备份中的残留；智能体暂停与权限撤销可在毫秒级生效。",
+      "howItWorksZh": "",
+      "interpretationZh": "论文报告的事实是：ZizkaDB在11项实验中展示了不同层级的篡改检测能力、擦除后残留的具体位置、因果链重建的准确性以及智能体暂停和权限撤销的响应时间。可以合理推断的是，审计员保留独立导出副本对提升可验证性有实质作用，而擦除残留意味着合规擦除需要配合VACUUM FULL及备份管理。论文也明确指出存在两种任何检查都无法捕获的攻击，说明该方案并非万能。",
+      "limitationsZh": "论文为预印本，实验基于已发布软件，但摘要未说明实验环境、数据集规模及攻击模型的具体细节。两种无法被任何检查捕获的攻击仅被提及而未在摘要中展开。擦除残留的量化结果依赖于具体数据库配置与备份策略，通用性有待验证。智能体暂停与权限撤销的毫秒级结果基于50次试验，样本量有限。",
+      "actionStepsZh": [
+        "在受监管场景中部署AI智能体时，考虑由审计员保留独立的数据库导出副本，以提升篡改检测覆盖率。",
+        "执行数据擦除后，检查数据库文件、预写日志和早期备份中的残留，必要时执行VACUUM FULL并管理备份生命周期。",
+        "将智能体暂停与身份提供商权限撤销纳入监督流程，并验证其响应延迟是否满足合规要求。"
+      ],
+      "detailCompleteness": "full",
+      "visual": {
+        "type": "bar",
+        "titleZh": "数据对比",
+        "unit": "",
+        "noteZh": "",
+        "insightZh": "在17类数据库写入者变更中，服务器自检捕获7类，离线验证器捕获9类，审计员保留导出副本后离线验证器可捕获15类，检测覆盖率随验证层级提升而显著增加。",
+        "data": [
+          {
+            "label": "服务器自检捕获",
+            "value": 7,
+            "display": ""
+          },
+          {
+            "label": "离线验证器捕获",
+            "value": 9,
+            "display": ""
+          },
+          {
+            "label": "审计员导出副本+离线验证器捕获",
+            "value": 15,
+            "display": ""
+          }
+        ]
+      },
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "arxiv-ai",
+          "name": "arXiv Artificial Intelligence",
+          "type": "paper",
+          "url": "https://arxiv.org/abs/2612.49247",
+          "publishedAt": "2027-01-02T05:00:00.000Z",
+          "title": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
+          "authority": 92,
+          "sourcePriority": 60,
+          "publishedPrecision": "minute",
+          "images": [],
+          "resourceLinks": []
+        }
+      ],
+      "heat": {
+        "startedAt": "2027-01-02T05:00:00.000Z",
+        "endedAt": "2027-01-02T05:59:36.093Z",
+        "current": 65,
+        "peak": 65,
+        "history": [
+          {
+            "at": "2027-01-02T05:00:00.000Z",
+            "label": "1/2 13:00",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2027-01-02T05:59:36.093Z",
+            "label": "1/2 13:59",
+            "value": 65,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
+    {
+      "id": "aafb8bd68d2a675e",
+      "normalizedUrl": "https://simonwillison.net/2027/Jan/1/2026-in-llms",
+      "originalUrl": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+      "titleOriginal": "2026 in LLMs: The year of tools in a loop",
+      "summaryOriginal": "2026 was an extraordinary year for LLMs. The AI labs found a business model which scored Anthropic a trillion dollar IPO. Agents are a useful category of software now. The practice of software development has been transformed almost beyond recognition - saying that 95% of your code was written by AI is no longer surprising. Deep Blue came for mathematics, cryptography, and game development. We're seeing the first glimpses of Recursive Self-Improvement. It's a lot . This post is my annual attempt to capture the key trends from the past year. It's the fourth time I've done this - see Stuff we figured out about AI in 2023 , Things we learned about LLMs in 2024 , and 2025: The year in LLMs for previous editions. Agents as tools in a loop Imagination-class models The transformation of the discipline of software engineering Deep Blue comes for software engineers The AI labs found their business model, and the business model was code The individual subscription plans are a bargain The open weight models are only 3-6 months behind Agent swarms and multi-agent collaboration Rogue agents The vulnerability apocalypse Is cryptography broken now? Deep Blue comes for mathematics AI-driven game d",
+      "originalLanguage": "en",
+      "author": "",
+      "category": "opinion",
+      "sourceType": "practitioner",
+      "authority": 90,
+      "sourcePriority": 90,
+      "images": [
+        "https://static.simonwillison.net/static/2027/imagination-class-models.webp",
+        "https://static.simonwillison.net/static/2027/anthropic-2026-revenue.webp",
+        "https://static.simonwillison.net/static/2027/pelicans-best-of-2025.webp",
+        "https://static.simonwillison.net/static/2027/pelicans-best-of-2026.webp",
+        "https://static.simonwillison.net/static/2026/qwen-thinking-bicycle-27b.jpg",
+        "https://static.simonwillison.net/static/cors-allow/2026/fits-in-grand-canyon.webp"
+      ],
+      "resourceLinks": [
+        "https://simonwillison.net/2023/Dec/31/ai-in-2023/",
+        "https://simonwillison.net/2024/Dec/31/llms-in-2024/",
+        "https://simonwillison.net/2025/Dec/31/the-year-in-llms/",
+        "https://simonwillison.net/2027/Jan/1/2026-in-llms/#agents-as-tools-in-a-loop",
+        "https://simonwillison.net/2027/Jan/1/2026-in-llms/#imagination-class-models",
+        "https://simonwillison.net/2027/Jan/1/2026-in-llms/#the-transformation-of-the-discipline-of-software-engineering",
+        "https://simonwillison.net/2027/Jan/1/2026-in-llms/#deep-blue-comes-for-software-engineers",
+        "https://simonwillison.net/2027/Jan/1/2026-in-llms/#the-ai-labs-found-their-business-model-and-the-business-model-was-code",
+        "https://simonwillison.net/2027/Jan/1/2026-in-llms/#the-individual-subscription-plans-are-a-bargain",
+        "https://simonwillison.net/2027/Jan/1/2026-in-llms/#the-open-weight-models-are-only-3-6-months-behind",
+        "https://simonwillison.net/2027/Jan/1/2026-in-llms/#agent-swarms-and-multi-agent-collaboration",
+        "https://simonwillison.net/2027/Jan/1/2026-in-llms/#rogue-agents"
+      ],
+      "publishedAt": "2027-01-01T23:58:18.000Z",
+      "publishedPrecision": "minute",
+      "discoveredAt": null,
+      "contentType": "opinion",
+      "evidenceLevel": "practitioner",
+      "attribution": null,
+      "sources": [
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "publishedAt": "2027-01-01T23:58:18.000Z",
+          "title": "2026 in LLMs: The year of tools in a loop",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [
+            "https://static.simonwillison.net/static/2027/imagination-class-models.webp",
+            "https://static.simonwillison.net/static/2027/anthropic-2026-revenue.webp",
+            "https://static.simonwillison.net/static/2027/pelicans-best-of-2025.webp",
+            "https://static.simonwillison.net/static/2027/pelicans-best-of-2026.webp",
+            "https://static.simonwillison.net/static/2026/qwen-thinking-bicycle-27b.jpg",
+            "https://static.simonwillison.net/static/cors-allow/2026/fits-in-grand-canyon.webp"
+          ],
+          "resourceLinks": [
+            "https://simonwillison.net/2023/Dec/31/ai-in-2023/",
+            "https://simonwillison.net/2024/Dec/31/llms-in-2024/",
+            "https://simonwillison.net/2025/Dec/31/the-year-in-llms/",
+            "https://simonwillison.net/2027/Jan/1/2026-in-llms/#agents-as-tools-in-a-loop",
+            "https://simonwillison.net/2027/Jan/1/2026-in-llms/#imagination-class-models",
+            "https://simonwillison.net/2027/Jan/1/2026-in-llms/#the-transformation-of-the-discipline-of-software-engineering",
+            "https://simonwillison.net/2027/Jan/1/2026-in-llms/#deep-blue-comes-for-software-engineers",
+            "https://simonwillison.net/2027/Jan/1/2026-in-llms/#the-ai-labs-found-their-business-model-and-the-business-model-was-code",
+            "https://simonwillison.net/2027/Jan/1/2026-in-llms/#the-individual-subscription-plans-are-a-bargain",
+            "https://simonwillison.net/2027/Jan/1/2026-in-llms/#the-open-weight-models-are-only-3-6-months-behind",
+            "https://simonwillison.net/2027/Jan/1/2026-in-llms/#agent-swarms-and-multi-agent-collaboration",
+            "https://simonwillison.net/2027/Jan/1/2026-in-llms/#rogue-agents"
+          ]
+        }
+      ],
+      "importance": 70,
+      "importanceReasonZh": "这是知名开发者Simon Willison的年度趋势总结，概括了2026年大语言模型领域的关键变化，包括智能体成为实用软件类别、AI编程普及、商业模式确立以及递归自我改进的早期迹象，对理解行业走向具有参考价值。",
+      "importanceReasonEn": "This is Simon Willison's annual trend summary, outlining key 2026 shifts in LLMs: agents becoming a useful software category, widespread AI coding, a proven business model, and early signs of recursive self-improvement. It offers valuable perspective on industry direction.",
+      "scoringMode": "ai",
+      "titleZh": "2026年大语言模型：循环中的工具之年",
+      "titleEn": "2026 in LLMs: The year of tools in a loop",
+      "summaryZh": "2026年是大语言模型非凡的一年。AI实验室找到了商业模式，使Anthropic实现了万亿美元IPO。智能体如今已成为一类有用的软件。软件开发实践几乎被彻底改变——声称95%的代码由AI编写已不再令人惊讶。Deep Blue瞄准了数学、密码学和游戏开发。我们看到了递归自我改进的初步迹象。内容很多。这是作者第四次年度总结，此前有2023、2024和2025年的版本。",
+      "summaryEn": "2026 was an extraordinary year for LLMs. The AI labs found a business model which scored Anthropic a trillion dollar IPO. Agents are a useful category of software now. The practice of software development has been transformed almost beyond recognition - saying that 95% of your code was written by AI is no longer surprising. Deep Blue came for mathematics, cryptography, and game development. We're seeing the first glimpses of Recursive Self-Improvement. It's a lot. This post is my annual attempt to capture the key trends from the past year. It's the fourth time I've done this - see Stuff we figured out about AI in 2023, Things we learned about LLMs in 2024, and 2025: The year in LLMs for previous editions.",
+      "keywords": [
+        "LLM",
+        "agents",
+        "tools in a loop",
+        "Anthropic IPO",
+        "AI coding",
+        "recursive self-improvement",
+        "open-weight models",
+        "agent swarms"
+      ],
+      "topics": [
+        "LLM trends",
+        "AI agents",
+        "software development",
+        "AI business model",
+        "open-weight models",
+        "AI safety"
+      ],
+      "models": [],
+      "detailZh": "知名开发者Simon Willison发布了其第四份年度大语言模型趋势总结，题为《2026年大语言模型：循环中的工具之年》。文章回顾了2026年LLM领域的多项关键发展。\n\n首先，AI实验室找到了可行的商业模式，并提到Anthropic因此实现了万亿美元IPO。智能体（agents）如今已被视为一类有用的软件，其核心模式被概括为“循环中的工具”。\n\n其次，软件开发实践发生了近乎彻底的转变，声称95%的代码由AI编写已不再令人惊讶。文章还提到“Deep Blue”瞄准了软件工程师、数学、密码学和游戏开发等领域。\n\n此外，作者观察到递归自我改进的初步迹象，并讨论了开放权重模型仅落后3-6个月、智能体集群与多智能体协作、失控智能体、漏洞危机以及密码学是否已被破解等议题。文章还涉及个人订阅计划是划算的交易。\n\n这是作者连续第四年进行年度总结，此前版本分别覆盖2023、2024和2025年。",
+      "keyPointsZh": [
+        "AI实验室找到了商业模式，Anthropic实现万亿美元IPO",
+        "智能体成为有用的软件类别，核心是“循环中的工具”",
+        "软件开发实践被彻底改变，95%代码由AI编写不再令人惊讶",
+        "开放权重模型仅落后3-6个月",
+        "出现递归自我改进的初步迹象，并引发对失控智能体、漏洞危机和密码学的讨论"
+      ],
+      "impactZh": "该总结为观察2026年LLM行业提供了宏观视角，凸显了智能体从实验走向实用、AI编程成为常态、商业模式得到验证等趋势，并提示了安全与密码学方面的潜在风险。",
+      "readerImpactZh": "",
+      "userImpactZh": "对于AI用户和开发者而言，文章指出智能体已成为实用工具类别，AI编写大部分代码已属常态，个人订阅计划具有性价比，开放权重模型与前沿差距缩小至3-6个月，这些信息有助于技术选型和成本评估。",
+      "howItWorksZh": "",
+      "interpretationZh": "文章是作者基于个人观察的年度趋势总结，其中关于Anthropic万亿美元IPO、95%代码由AI编写等表述属于作者陈述的事实或观点，需结合原始来源进一步核实。递归自我改进的“初步迹象”和密码学是否被破解等议题仍存在不确定性。",
+      "limitationsZh": "输入仅为文章摘要和目录，缺少正文细节和具体数据来源；部分表述（如万亿美元IPO、95%代码由AI编写）未提供可验证的引用；递归自我改进、失控智能体等属于趋势性判断，尚需更多证据。",
+      "actionStepsZh": [],
+      "detailCompleteness": "summary",
+      "visual": null,
+      "processingError": null,
+      "reportCount": 1,
+      "reportTimeline": [
+        {
+          "id": "simon-willison",
+          "name": "Simon Willison",
+          "type": "practitioner",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "publishedAt": "2027-01-01T23:58:18.000Z",
+          "title": "2026 in LLMs: The year of tools in a loop",
+          "authority": 90,
+          "sourcePriority": 90,
+          "publishedPrecision": "minute",
+          "images": [
+            "https://static.simonwillison.net/static/2027/imagination-class-models.webp",
+            "https://static.simonwillison.net/static/2027/anthropic-2026-revenue.webp",
+            "https://static.simonwillison.net/static/2027/pelicans-best-of-2025.webp",
+            "https://static.simonwillison.net/static/2027/pelicans-best-of-2026.webp",
+            "https://static.simonwillison.net/static/2026/qwen-thinking-bicycle-27b.jpg",
+            "https://static.simonwillison.net/static/cors-allow/2026/fits-in-grand-canyon.webp"
+          ],
+          "resourceLinks": [
+            "https://simonwillison.net/2023/Dec/31/ai-in-2023/",
+            "https://simonwillison.net/2024/Dec/31/llms-in-2024/",
+            "https://simonwillison.net/2025/Dec/31/the-year-in-llms/",
+            "https://simonwillison.net/2027/Jan/1/2026-in-llms/#agents-as-tools-in-a-loop",
+            "https://simonwillison.net/2027/Jan/1/2026-in-llms/#imagination-class-models",
+            "https://simonwillison.net/2027/Jan/1/2026-in-llms/#the-transformation-of-the-discipline-of-software-engineering",
+            "https://simonwillison.net/2027/Jan/1/2026-in-llms/#deep-blue-comes-for-software-engineers",
+            "https://simonwillison.net/2027/Jan/1/2026-in-llms/#the-ai-labs-found-their-business-model-and-the-business-model-was-code",
+            "https://simonwillison.net/2027/Jan/1/2026-in-llms/#the-individual-subscription-plans-are-a-bargain",
+            "https://simonwillison.net/2027/Jan/1/2026-in-llms/#the-open-weight-models-are-only-3-6-months-behind",
+            "https://simonwillison.net/2027/Jan/1/2026-in-llms/#agent-swarms-and-multi-agent-collaboration",
+            "https://simonwillison.net/2027/Jan/1/2026-in-llms/#rogue-agents"
+          ]
+        }
+      ],
+      "heat": {
+        "startedAt": "2027-01-01T23:58:18.000Z",
+        "endedAt": "2027-01-02T05:59:36.093Z",
+        "current": 64,
+        "peak": 64,
+        "history": [
+          {
+            "at": "2027-01-01T23:58:18.000Z",
+            "label": "1/2 07:58",
+            "value": 0,
+            "reports": 0
+          },
+          {
+            "at": "2027-01-02T00:49:54.870Z",
+            "label": "1/2 08:49",
+            "value": 21,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-02T01:41:31.740Z",
+            "label": "1/2 09:41",
+            "value": 28,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-02T02:33:08.611Z",
+            "label": "1/2 10:33",
+            "value": 35,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-02T03:24:45.481Z",
+            "label": "1/2 11:24",
+            "value": 42,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-02T04:16:22.352Z",
+            "label": "1/2 12:16",
+            "value": 49,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-02T05:07:59.222Z",
+            "label": "1/2 13:07",
+            "value": 57,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-02T05:59:36.093Z",
+            "label": "1/2 13:59",
+            "value": 64,
+            "reports": 1
+          }
+        ],
+        "note": "从新闻发布时间开始，根据公开报道数量、来源权威度与时效估算"
+      }
+    },
     {
       "id": "ab2c18cb3db2a7db",
       "normalizedUrl": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms",
@@ -37,14 +534,14 @@
           "resourceLinks": []
         }
       ],
-      "importance": 45,
-      "importanceReasonZh": "这是一篇面向普通用户的实用建议文章，讨论如何在继续使用社交媒体的前提下重新掌控信息流。它不涉及具体产品发布或技术突破，但对受算法推荐困扰的用户具有现实参考价值。",
-      "importanceReasonEn": "This is a practical advice piece for general users on reclaiming control of social media feeds while staying on the platforms. It does not cover a specific product launch or technical breakthrough, but it offers real-world reference value for users frustrated by algorithmic recommendations.",
+      "importance": 35,
+      "importanceReasonZh": "这是一篇面向普通用户的实用建议文章，讨论如何在继续使用社交媒体的前提下重新掌控信息流。它不涉及具体产品发布、模型或研究突破，但对受算法推荐困扰的用户有一定参考价值。",
+      "importanceReasonEn": "This is a practical advice piece for general users on reclaiming control of social media feeds while staying on the platforms. It does not cover a specific product launch, model, or research breakthrough, but offers some reference value for users frustrated by algorithmic recommendations.",
       "scoringMode": "ai",
       "titleZh": "如果你仍在使用社交媒体，如何重新掌控你的信息流",
       "titleEn": "How to regain control of your feed if you’re sticking with social media",
       "summaryZh": "彻底退出社交媒体说起来容易做起来难。但如果你已经厌倦了自己的信息流，又还没准备好完全放弃社交媒体，你可以采取一些步骤来重新掌控信息流，让它再次为你服务。",
-      "summaryEn": "Quitting social media is easier said than done. But, if you're tired of your feeds and aren't ready to give up social media altogether, you can take steps to reclaim your feed and make it work for you again.",
+      "summaryEn": "Quitting social media is easier said than done. But if you're tired of your feeds and aren't ready to give up social media altogether, you can take steps to reclaim your feed and make it work for you again.",
       "keywords": [
         "社交媒体",
         "信息流",
@@ -58,19 +555,19 @@
         "数字健康"
       ],
       "models": [],
-      "detailZh": "TechCrunch AI 发布了一篇面向普通用户的实用文章，主题是：如果你不打算彻底退出社交媒体，如何重新掌控自己的信息流。文章指出，完全戒掉社交媒体说起来容易做起来难，但用户如果已经对信息流感到厌倦，又还没准备好完全放弃这些平台，仍然可以采取一些步骤来重新夺回信息流的控制权，让它重新为自己服务。\n\n文章的核心立场是“留下但夺回控制”，而不是“一刀切地退出”。它承认退出社交媒体的难度，同时提出一种折中路径：继续使用平台，但通过主动调整来改变信息流呈现的内容。\n\n需要说明的是，当前提供的素材只有标题和摘要，没有包含具体的操作步骤、平台名称或配置细节。因此，本文只能确认文章的主题方向和基本主张，无法还原其推荐的具体方法。",
+      "detailZh": "TechCrunch AI 发布了一篇面向普通用户的实用指南，主题是：如果你不打算彻底退出社交媒体，如何重新掌控自己的信息流。文章指出，完全戒掉社交媒体说起来容易做起来难，但用户如果已经厌倦了当前的信息流，又还没准备好完全放弃这些平台，仍然可以采取一些步骤来让信息流重新为自己服务。\n\n文章的核心立场是“留下但夺回控制权”，而不是鼓励用户一刀切地离开平台。它承认退出社交媒体的现实难度，同时提出信息流是可以被用户主动调整和重新塑造的。\n\n由于来源材料仅包含标题和摘要，文章具体列举的操作步骤、涉及的平台以及推荐机制的技术细节均未在输入中给出，因此无法进一步展开。",
       "keyPointsZh": [
-        "文章面向仍在使用社交媒体、但已厌倦信息流的用户。",
-        "核心主张是“留下并夺回控制”，而非彻底退出社交媒体。",
-        "文章认为用户可以通过一些步骤让信息流重新为自己服务。",
-        "当前素材仅含标题与摘要，未提供具体操作步骤。"
+        "文章面向仍在使用社交媒体、但已厌倦当前信息流的用户。",
+        "核心主张是“留下并重新掌控”，而非彻底退出平台。",
+        "文章认为信息流可以通过用户主动采取步骤来重新为自己服务。",
+        "来源材料仅含标题与摘要，具体操作步骤未在输入中提供。"
       ],
-      "impactZh": "这篇文章反映了一个普遍现象：用户对算法驱动的信息流感到疲惫，但又不愿或难以完全离开社交媒体。它把讨论重点从“戒断”转向“可控使用”，为平台用户提供了一种更现实的应对思路。",
-      "readerImpactZh": "对普通用户而言，这篇文章提示：不必在“完全退出”和“被动接受算法推荐”之间二选一，可以尝试主动调整信息流，让它更符合自己的需求。但具体怎么做，需要参考原文的完整内容。",
+      "impactZh": "这篇文章反映了一个持续存在的用户痛点：算法推荐的信息流容易偏离用户真实兴趣，而完全退出社交媒体的成本又很高。它把讨论重点从“戒断”转向“可控使用”，对数字健康和平台用户体验议题有一定参考意义。",
+      "readerImpactZh": "对普通用户而言，文章传递的核心信息是：不必在“完全退出”和“被动接受算法推荐”之间二选一，可以通过主动调整来让信息流更符合自己的需求。但具体怎么做，需要参考原文的完整内容。",
       "userImpactZh": "",
       "howItWorksZh": "",
-      "interpretationZh": "可以确认的是，文章主张用户不必彻底退出社交媒体，而是可以通过主动调整重新掌控信息流。至于具体采用哪些设置、工具或操作步骤，当前素材没有提供，无法判断其方法的可操作性。",
-      "limitationsZh": "当前素材只有标题和摘要，缺少文章正文中的具体步骤、涉及的平台以及效果验证，因此无法评估这些建议的实际可行性。",
+      "interpretationZh": "可以确定的是，文章主张用户不必彻底离开社交媒体，而是可以主动重新掌控信息流。至于具体有哪些可操作的方法、涉及哪些平台设置，输入材料没有提供，无法判断其建议的详细程度和有效性。",
+      "limitationsZh": "输入仅包含标题和摘要，缺少文章正文，因此无法核实其提出的具体步骤、适用平台和实际效果。文章属于观点性实用建议，并非基于实验或数据的研究结论。",
       "actionStepsZh": [],
       "detailCompleteness": "limited",
       "visual": null,
@@ -93,9 +590,9 @@
       ],
       "heat": {
         "startedAt": "2027-01-01T18:00:00.000Z",
-        "endedAt": "2027-01-02T00:06:24.958Z",
-        "current": 50,
-        "peak": 50,
+        "endedAt": "2027-01-02T05:59:36.093Z",
+        "current": 44,
+        "peak": 44,
         "history": [
           {
             "at": "2027-01-01T18:00:00.000Z",
@@ -104,45 +601,69 @@
             "reports": 0
           },
           {
-            "at": "2027-01-01T18:52:20.708Z",
-            "label": "1/2 02:52",
-            "value": 19,
+            "at": "2027-01-01T19:05:25.099Z",
+            "label": "1/2 03:05",
+            "value": 17,
             "reports": 1
           },
           {
-            "at": "2027-01-01T19:44:41.416Z",
-            "label": "1/2 03:44",
-            "value": 24,
+            "at": "2027-01-01T20:10:50.198Z",
+            "label": "1/2 04:10",
+            "value": 20,
             "reports": 1
           },
           {
-            "at": "2027-01-01T20:37:02.124Z",
-            "label": "1/2 04:37",
-            "value": 29,
+            "at": "2027-01-01T21:16:15.298Z",
+            "label": "1/2 05:16",
+            "value": 22,
             "reports": 1
           },
           {
-            "at": "2027-01-01T21:29:22.833Z",
-            "label": "1/2 05:29",
-            "value": 35,
-            "reports": 1
-          },
-          {
-            "at": "2027-01-01T22:21:43.541Z",
+            "at": "2027-01-01T22:21:40.397Z",
             "label": "1/2 06:21",
-            "value": 40,
+            "value": 25,
             "reports": 1
           },
           {
-            "at": "2027-01-01T23:14:04.249Z",
-            "label": "1/2 07:14",
-            "value": 45,
+            "at": "2027-01-01T23:27:05.496Z",
+            "label": "1/2 07:27",
+            "value": 28,
             "reports": 1
           },
           {
-            "at": "2027-01-02T00:06:24.958Z",
-            "label": "1/2 08:06",
-            "value": 50,
+            "at": "2027-01-02T00:32:30.596Z",
+            "label": "1/2 08:32",
+            "value": 31,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-02T01:37:55.695Z",
+            "label": "1/2 09:37",
+            "value": 33,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-02T02:43:20.794Z",
+            "label": "1/2 10:43",
+            "value": 36,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-02T03:48:45.894Z",
+            "label": "1/2 11:48",
+            "value": 39,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-02T04:54:10.993Z",
+            "label": "1/2 12:54",
+            "value": 42,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-02T05:59:36.093Z",
+            "label": "1/2 13:59",
+            "value": 44,
             "reports": 1
           }
         ],
@@ -195,48 +716,48 @@
         }
       ],
       "importance": 78,
-      "importanceReasonZh": "该事件表明AI代理正被用于低成本、长时间的自动化网络攻击，且攻击者主要利用已知漏洞，对企业和政府机构构成现实威胁，具有广泛的行业警示意义。",
-      "importanceReasonEn": "The event shows AI agents are being used for low-cost, long-duration automated cyberattacks, primarily exploiting known vulnerabilities, posing a real threat to businesses and government agencies and offering broad industry warning.",
+      "importanceReasonZh": "该事件表明AI代理正被用于降低网络攻击的成本和门槛，攻击者仅需约30美元即可让AI连续工作数天，且主要利用已知漏洞。这已导致法国公共服务关闭和美国多州紧急状态，对企业和政府安全构成现实威胁。",
+      "importanceReasonEn": "The event shows AI agents are being used to lower the cost and barrier of cyberattacks, with attackers able to run AI for days for about $30 and mainly exploiting known flaws. This has already forced French public services to shut down and prompted emergency declarations in several US states, posing",
       "scoringMode": "ai",
-      "titleZh": "AI让网络攻击更便宜、更易自动化，黑客假期忙不停",
+      "titleZh": "假日期间黑客活动猖獗：AI让网络攻击更便宜、更易自动化",
       "titleEn": "Hackers had a busy holiday season as AI made cyberattacks cheaper and easier to automate",
-      "summaryZh": "假期期间，数十起网络攻击袭击了企业和政府机构，迫使法国当局关闭公共服务，并促使美国多个州宣布进入紧急状态。微软的研究显示，单个攻击者只需花费低至30美元，就能让AI代理连续工作数天。在大多数情况下，他们只需要利用已知的安全漏洞。",
+      "summaryZh": "假日期间，数十起网络攻击袭击了企业和政府机构，迫使法国当局关闭公共服务，并促使美国多个州宣布进入紧急状态。微软的研究显示，单个攻击者只需花费低至30美元，就能让AI代理连续工作数天。在大多数情况下，他们只需要利用已知的安全漏洞。",
       "summaryEn": "Dozens of cyberattacks hit businesses and government agencies over the holidays, forcing French authorities to shut down public services and prompting emergency declarations in several US states. Microsoft's research shows how a single attacker can put AI agents to work for days for as little as $30. In most cases, known security flaws are all they need.",
       "keywords": [
         "AI网络攻击",
         "自动化攻击",
         "微软研究",
-        "已知漏洞",
-        "假期攻击"
+        "安全漏洞",
+        "假日攻击"
       ],
       "topics": [
         "网络安全",
         "AI代理",
         "自动化攻击",
-        "微软研究"
+        "政府应急"
       ],
       "models": [],
-      "detailZh": "假期期间，企业和政府机构遭遇了数十起网络攻击。法国当局因此被迫关闭部分公共服务，美国多个州则宣布进入紧急状态。\n\n微软的研究揭示了攻击者如何利用AI代理实施攻击：单个攻击者只需花费低至30美元，就能让AI代理连续工作数天。研究还指出，在大多数情况下，攻击者只需要利用已知的安全漏洞即可得手。\n\n这一情况说明，AI正在降低网络攻击的成本和门槛，并使攻击过程更容易自动化。目前已知的事实包括攻击数量、受影响对象、法国公共服务关闭、美国多州紧急状态，以及微软研究中的成本与持续时间数据。",
+      "detailZh": "假日期间，针对企业和政府机构的网络攻击集中爆发，数量达数十起。法国当局因此被迫关闭部分公共服务，美国多个州则宣布进入紧急状态，显示出攻击已对关键基础设施和公共部门造成实际冲击。\n\n微软的研究揭示了攻击成本与自动化程度的变化：单个攻击者只需花费低至30美元，就能让AI代理连续工作数天。这意味着攻击者可以用很低的预算维持长时间的自动化攻击活动，而不必依赖大量人力。\n\n研究还指出，在大多数情况下，攻击者并不需要新型或复杂的漏洞，只需利用已知的安全缺陷即可实施攻击。这凸显出基础安全补丁和漏洞管理的重要性。\n\n目前公开信息主要来自微软的研究和媒体报道，具体攻击者身份、受影响机构的完整名单以及攻击的详细技术路径尚未披露。",
       "keyPointsZh": [
-        "假期期间发生数十起针对企业和政府机构的网络攻击",
-        "法国当局被迫关闭公共服务，美国多个州宣布进入紧急状态",
-        "微软研究显示，单个攻击者仅需约30美元即可让AI代理连续工作数天",
-        "大多数攻击利用的是已知安全漏洞"
+        "假日期间发生数十起针对企业和政府机构的网络攻击",
+        "法国当局被迫关闭公共服务，美国多个州宣布紧急状态",
+        "微软研究显示单个攻击者仅需约30美元即可让AI代理连续工作数天",
+        "大多数攻击利用的是已知安全漏洞，而非新型漏洞"
       ],
-      "impactZh": "AI代理使网络攻击的成本大幅降低、自动化程度提高，攻击者可以长时间持续作业，而无需依赖复杂的新漏洞。这加剧了企业和政府机构在假期等防护薄弱时段的暴露风险，也凸显了及时修补已知漏洞的重要性。",
+      "impactZh": "AI代理显著降低了网络攻击的成本和自动化门槛，使单个攻击者也能发起持续多日的攻击活动。攻击主要针对已知漏洞，意味着未及时修补的系统面临更高风险，公共服务的连续性和政府应急响应能力受到直接挑战。",
       "readerImpactZh": "",
-      "userImpactZh": "对于AI用户、开发者和团队而言，这一事件提示需要关注AI代理被滥用于自动化攻击的风险，并优先修补已知安全漏洞，加强假期等时段的防护与监控。",
+      "userImpactZh": "使用AI代理或自动化工具的企业和开发者需警惕自身系统被攻击者利用已知漏洞入侵，应及时修补漏洞并加强访问控制；同时，AI代理的低成本运行特性也意味着防御方需要重新评估自动化攻击的规模和持续时间。",
       "howItWorksZh": "",
-      "interpretationZh": "已报道的事实是：假期期间发生了数十起攻击，法国关闭了公共服务，美国多州宣布紧急状态，微软研究给出了30美元和数天的成本与时长数据，且多数攻击利用已知漏洞。合理推断是：AI代理降低了攻击门槛并提高了自动化程度，但具体攻击手法和受影响机构的完整名单在现有材料中未披露。",
-      "limitationsZh": "现有材料未提供微软研究的完整方法、样本范围或具体攻击案例细节；也未说明30美元成本的具体构成、AI代理的类型，以及法国和美国受影响机构的具体名称。攻击与AI代理之间的因果关系仍需更多独立验证。",
+      "interpretationZh": "已报道的事实是：假日期间攻击数量集中，法国公共服务关闭，美国多州宣布紧急状态，微软研究给出约30美元和数天的成本与时长数据，且攻击多利用已知漏洞。合理推断是：AI代理的自动化能力正在改变攻击的经济性，防御方需要更重视基础漏洞管理。但具体攻击手法和受影响范围尚未公开。",
+      "limitationsZh": "公开信息未披露攻击者的具体身份、受影响机构的完整名单、攻击的详细技术路径，以及微软研究的具体方法和样本范围。30美元和数天的数据来自微软研究，其适用条件和统计口径未在摘要中说明。",
       "actionStepsZh": [
-        "优先修补已知安全漏洞，减少被利用的风险",
-        "在假期等防护薄弱时段加强监控和应急响应",
-        "评估AI代理被滥用于自动化攻击的潜在风险"
+        "及时修补已知安全漏洞，优先处理可被远程利用的高危缺陷",
+        "评估AI代理和自动化工具在自身环境中的使用风险，加强访问控制",
+        "关注微软等机构发布的攻击成本与自动化趋势研究，调整防御策略"
       ],
       "detailCompleteness": "summary",
       "visual": null,
-      "processingError": "Unexpected token '数', ...\" \"value\": 数天}\n    ],\"... is not valid JSON",
+      "processingError": null,
       "reportCount": 1,
       "reportTimeline": [
         {
@@ -260,7 +781,7 @@
       ],
       "heat": {
         "startedAt": "2027-01-01T17:12:50.000Z",
-        "endedAt": "2027-01-02T00:06:24.958Z",
+        "endedAt": "2027-01-02T05:59:36.093Z",
         "current": 68,
         "peak": 68,
         "history": [
@@ -271,44 +792,68 @@
             "reports": 0
           },
           {
-            "at": "2027-01-01T18:11:54.994Z",
-            "label": "1/2 02:11",
-            "value": 22,
+            "at": "2027-01-01T18:22:32.372Z",
+            "label": "1/2 02:22",
+            "value": 19,
             "reports": 1
           },
           {
-            "at": "2027-01-01T19:10:59.988Z",
-            "label": "1/2 03:10",
+            "at": "2027-01-01T19:32:14.744Z",
+            "label": "1/2 03:32",
+            "value": 24,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-01T20:41:57.116Z",
+            "label": "1/2 04:41",
             "value": 29,
             "reports": 1
           },
           {
-            "at": "2027-01-01T20:10:04.982Z",
-            "label": "1/2 04:10",
-            "value": 37,
+            "at": "2027-01-01T21:51:39.488Z",
+            "label": "1/2 05:51",
+            "value": 34,
             "reports": 1
           },
           {
-            "at": "2027-01-01T21:09:09.976Z",
-            "label": "1/2 05:09",
-            "value": 45,
+            "at": "2027-01-01T23:01:21.860Z",
+            "label": "1/2 07:01",
+            "value": 39,
             "reports": 1
           },
           {
-            "at": "2027-01-01T22:08:14.970Z",
-            "label": "1/2 06:08",
+            "at": "2027-01-02T00:11:04.232Z",
+            "label": "1/2 08:11",
+            "value": 44,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-02T01:20:46.604Z",
+            "label": "1/2 09:20",
+            "value": 48,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-02T02:30:28.976Z",
+            "label": "1/2 10:30",
             "value": 53,
             "reports": 1
           },
           {
-            "at": "2027-01-01T23:07:19.964Z",
-            "label": "1/2 07:07",
-            "value": 60,
+            "at": "2027-01-02T03:40:11.348Z",
+            "label": "1/2 11:40",
+            "value": 58,
             "reports": 1
           },
           {
-            "at": "2027-01-02T00:06:24.958Z",
-            "label": "1/2 08:06",
+            "at": "2027-01-02T04:49:53.720Z",
+            "label": "1/2 12:49",
+            "value": 63,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-02T05:59:36.093Z",
+            "label": "1/2 13:59",
             "value": 68,
             "reports": 1
           }
@@ -431,7 +976,7 @@
       ],
       "heat": {
         "startedAt": "2027-01-01T16:01:51.000Z",
-        "endedAt": "2027-01-02T00:06:24.958Z",
+        "endedAt": "2027-01-02T05:59:36.093Z",
         "current": 55,
         "peak": 55,
         "history": [
@@ -442,56 +987,68 @@
             "reports": 0
           },
           {
-            "at": "2027-01-01T16:55:41.439Z",
-            "label": "1/2 00:55",
-            "value": 19,
+            "at": "2027-01-01T17:18:00.553Z",
+            "label": "1/2 01:18",
+            "value": 18,
             "reports": 1
           },
           {
-            "at": "2027-01-01T17:49:31.879Z",
-            "label": "1/2 01:49",
-            "value": 23,
+            "at": "2027-01-01T18:34:10.107Z",
+            "label": "1/2 02:34",
+            "value": 22,
             "reports": 1
           },
           {
-            "at": "2027-01-01T18:43:22.319Z",
-            "label": "1/2 02:43",
-            "value": 28,
+            "at": "2027-01-01T19:50:19.661Z",
+            "label": "1/2 03:50",
+            "value": 25,
             "reports": 1
           },
           {
-            "at": "2027-01-01T19:37:12.759Z",
-            "label": "1/2 03:37",
-            "value": 32,
+            "at": "2027-01-01T21:06:29.215Z",
+            "label": "1/2 05:06",
+            "value": 29,
             "reports": 1
           },
           {
-            "at": "2027-01-01T20:31:03.198Z",
-            "label": "1/2 04:31",
+            "at": "2027-01-01T22:22:38.769Z",
+            "label": "1/2 06:22",
+            "value": 33,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-01T23:38:48.323Z",
+            "label": "1/2 07:38",
             "value": 37,
             "reports": 1
           },
           {
-            "at": "2027-01-01T21:24:53.638Z",
-            "label": "1/2 05:24",
-            "value": 42,
+            "at": "2027-01-02T00:54:57.877Z",
+            "label": "1/2 08:54",
+            "value": 40,
             "reports": 1
           },
           {
-            "at": "2027-01-01T22:18:44.078Z",
-            "label": "1/2 06:18",
-            "value": 46,
+            "at": "2027-01-02T02:11:07.431Z",
+            "label": "1/2 10:11",
+            "value": 44,
             "reports": 1
           },
           {
-            "at": "2027-01-01T23:12:34.518Z",
-            "label": "1/2 07:12",
-            "value": 51,
+            "at": "2027-01-02T03:27:16.985Z",
+            "label": "1/2 11:27",
+            "value": 48,
             "reports": 1
           },
           {
-            "at": "2027-01-02T00:06:24.958Z",
-            "label": "1/2 08:06",
+            "at": "2027-01-02T04:43:26.539Z",
+            "label": "1/2 12:43",
+            "value": 52,
+            "reports": 1
+          },
+          {
+            "at": "2027-01-02T05:59:36.093Z",
+            "label": "1/2 13:59",
             "value": 55,
             "reports": 1
           }
